@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Strip any AI attribution from commit messages.
+sed -i -E '/^[[:space:]]*Co-authored-by:.*([Cc]laude|[Aa]nthropic)/d;/[Gg]enerated with.*[Cc]laude/d;/^[[:space:]]*Claude-Session:/d' "$1"
+if grep -qiE 'claude|anthropic' <<<"$(git var GIT_AUTHOR_IDENT) $(git var GIT_COMMITTER_IDENT)"; then
+  echo "Refusing: author or committer is not 0xkinno" >&2; exit 1
+fi

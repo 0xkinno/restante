@@ -1,0 +1,13 @@
+{
+  "name": "@restante/post-office",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "tsx src/server.ts",
+    "typecheck": "tsc -p .",
+    "test": "node --test --import tsx test/*.test.ts"
+  },
+  "dependencies": { "@restante/fiber": "workspace:*", "@restante/relay": "workspace:*", "ws": "^8.18.0" },
+  "devDependencies": { "tsx": "^4.20.0", "typescript": "^5.8.0", "@types/node": "^22.15.0", "@types/ws": "^8.5.0" }
+}

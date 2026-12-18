@@ -1,0 +1,21 @@
+{
+  "network": "testnet",
+  "currency": "Fibt",
+  "nodes": [
+    { "name": "post",    "role": "post-office",  "rpc": 8227, "p2p": 8228, "faucet": ["100000"] },
+    { "name": "ifeoma",  "role": "sender",       "rpc": 8237, "p2p": 8238, "faucet": ["10000"] },
+    { "name": "sender2", "role": "sender",       "rpc": 8247, "p2p": 8248, "faucet": ["10000"] },
+    { "name": "mama",    "role": "phone",        "rpc": 8257, "p2p": 8258, "faucet": ["10000"] },
+    { "name": "guest1",  "role": "phone",        "rpc": 8267, "p2p": 8268, "faucet": ["10000"] },
+    { "name": "guest2",  "role": "phone",        "rpc": 8277, "p2p": 8278, "faucet": ["10000"] },
+    { "name": "guest3",  "role": "phone",        "rpc": 8287, "p2p": 8288, "faucet": ["10000"] }
+  ],
+  "channels": [
+    { "from": "ifeoma",  "to": "post",   "ckb": 3000 },
+    { "from": "sender2", "to": "post",   "ckb": 3000 },
+    { "from": "post",    "to": "mama",   "ckb": 3000 },
+    { "from": "post",    "to": "guest1", "ckb": 1500 },
+    { "from": "post",    "to": "guest2", "ckb": 1500 },
+    { "from": "post",    "to": "guest3", "ckb": 1500 }
+  ]
+}

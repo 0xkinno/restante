@@ -1,0 +1,61 @@
+{
+  "network": "testnet",
+  "nodes": [
+    {
+      "name": "post",
+      "role": "post-office",
+      "rpc": 8227,
+      "p2p": 8228,
+      "address": "ckt1qzda0cr08m85hc8jlnfp3zer7xulejywt49kt2rr0vthywaa50xwsqvj72cfy8v5ewqtf0tdcr9ejh589hegqks6ga6r9",
+      "lockArgs": "0x92f2b0921d94cb80b4bd6dc0cb995e872df2805a"
+    },
+    {
+      "name": "ifeoma",
+      "role": "sender",
+      "rpc": 8237,
+      "p2p": 8238,
+      "address": "ckt1qzda0cr08m85hc8jlnfp3zer7xulejywt49kt2rr0vthywaa50xwsqd0y79frr0xkum288j7pffnccqnznpfvhsly55sp",
+      "lockArgs": "0xaf278a918de6b736a39e5e0a533c601314c2965e"
+    },
+    {
+      "name": "sender2",
+      "role": "sender",
+      "rpc": 8247,
+      "p2p": 8248,
+      "address": "ckt1qzda0cr08m85hc8jlnfp3zer7xulejywt49kt2rr0vthywaa50xwsqf2jyege99ew96rt5jgrlt0w8auwjyszrs3pq55c",
+      "lockArgs": "0x2a91328c94b9717435d2481fd6f71fbc7489010e"
+    },
+    {
+      "name": "mama",
+      "role": "phone",
+      "rpc": 8257,
+      "p2p": 8258,
+      "address": "ckt1qzda0cr08m85hc8jlnfp3zer7xulejywt49kt2rr0vthywaa50xwsqg6pdlxjxqkv4c7z6j2ldn4cxzac220dlqz9v66n",
+      "lockArgs": "0x1a0b7e6918166571e16a4afb675c185dc294f6fc"
+    },
+    {
+      "name": "guest1",
+      "role": "phone",
+      "rpc": 8267,
+      "p2p": 8268,
+      "address": "ckt1qzda0cr08m85hc8jlnfp3zer7xulejywt49kt2rr0vthywaa50xwsq2lxad8aekualcqqjcecavz2q8uar4f83qyxl4a7",
+      "lockArgs": "0x5f375a7ee6dceff0004b19c7582500fce8ea93c4"
+    },
+    {
+      "name": "guest2",
+      "role": "phone",
+      "rpc": 8277,
+      "p2p": 8278,
+      "address": "ckt1qzda0cr08m85hc8jlnfp3zer7xulejywt49kt2rr0vthywaa50xwsqdtdw77vefv394ul067q5rfnxvj8y5fzeqd9pjxd",
+      "lockArgs": "0xab6bbde6652c896bcfbf5e050699999239289164"
+    },
+    {
+      "name": "guest3",
+      "role": "phone",
+      "rpc": 8287,
+      "p2p": 8288,
+      "address": "ckt1qzda0cr08m85hc8jlnfp3zer7xulejywt49kt2rr0vthywaa50xwsq2ugcwkue4t3m5q60u6p78clexshce74jc45w640",
+      "lockArgs": "0x5c461d6e66ab8ee80d3f9a0f8f8fe4d0be33eacb"
+    }
+  ]
+}

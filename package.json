@@ -1,0 +1,27 @@
+{
+  "name": "restante",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.3.4",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "test": "pnpm -r --if-present test",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "post": "pnpm --filter @restante/post-office start",
+    "web": "pnpm --filter @restante/web dev",
+    "nodes": "tsx scripts/nodes.ts",
+    "facts": "node scripts/facts.mjs",
+    "check": "node scripts/check-copy.mjs && node scripts/check-facts.mjs && node scripts/check-names.mjs"
+  },
+  "devDependencies": {
+    "tsx": "^4.20.0",
+    "typescript": "^5.8.0",
+    "@types/node": "^22.15.0",
+    "@ckb-ccc/core": "^1.12.0",
+    "@restante/fiber": "workspace:*",
+    "@restante/relay": "workspace:*",
+    "ws": "^8.18.0"
+  }
+}

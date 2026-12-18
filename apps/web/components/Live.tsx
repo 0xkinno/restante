@@ -113,7 +113,7 @@ export function Pigeonholes({ compact = false }: { compact?: boolean }) {
                   boxShadow: d.state === "Succeeded" ? "var(--glow)" : undefined }}>
                 <span className="mono block text-[10px] uppercase tracking-[.12em]" style={{ color: tone }}>{ps.word}</span>
                 <span className="display block text-[24px] leading-tight">{fmtCkb(d.amountCkb)} <span className="text-[14px]">CKB</span></span>
-                <span className="mono block truncate text-[10.5px] text-ink-2">{d.phone} · {waiting ? `till ${fmtWhen(d.returnAt, { hour: "2-digit", minute: "2-digit" })}` : fmtWhen(d.createdAt, { hour: "2-digit", minute: "2-digit" })}</span>
+                <span suppressHydrationWarning className="mono block truncate text-[10.5px] text-ink-2">{d.phone} · {waiting ? `till ${fmtWhen(d.returnAt, { hour: "2-digit", minute: "2-digit" })}` : fmtWhen(d.createdAt, { hour: "2-digit", minute: "2-digit" })}</span>
               </Link>
             </li>
           );
@@ -140,7 +140,7 @@ export function ClockDial({ d }: { d?: Pick<DeliveryView, "createdAt" | "returnA
   const hand = (a: number, r: number) => [150 + r * Math.cos((a * Math.PI) / 180), 150 + r * Math.sin((a * Math.PI) / 180)];
   const [hx, hy] = hand(ang(ret), 104);
   return (
-    <svg viewBox="0 0 300 300" className="h-auto w-full max-w-[360px]" role="img" aria-label={`Return clock: waits until ${fmtWhen(ret)}; the channel's TLC expires ${fmtWhen(expiry)}`}>
+    <svg suppressHydrationWarning viewBox="0 0 300 300" className="h-auto w-full max-w-[360px]" role="img" aria-label={`Return clock: waits until ${fmtWhen(ret)}; the channel's TLC expires ${fmtWhen(expiry)}`}>
       <circle cx="150" cy="150" r="138" fill="var(--paper-2)" stroke="var(--brass)" strokeWidth="3" />
       <circle cx="150" cy="150" r="126" fill="none" stroke="var(--brass)" strokeWidth="1" opacity=".5" />
       {Array.from({ length: 31 }, (_, i) => { const a = -90 + i * 10; const [x0, y0] = hand(a, 118); const [x1, y1] = hand(a, i % 5 === 0 ? 106 : 112); return <line key={i} x1={x0} y1={y0} x2={x1} y2={y1} stroke="var(--brass)" strokeWidth={i % 5 === 0 ? 2 : 1} />; })}
@@ -150,7 +150,7 @@ export function ClockDial({ d }: { d?: Pick<DeliveryView, "createdAt" | "returnA
       <line x1="150" y1="150" x2={hx} y2={hy} stroke="var(--ink)" strokeWidth="3" strokeLinecap="round" />
       <circle cx="150" cy="150" r="7" fill="var(--ink)" />
       <text x="150" y="196" textAnchor="middle" className="mono" fontSize="10" letterSpacing=".14em" fill="var(--ink-2)">RETURNS</text>
-      <text x="150" y="220" textAnchor="middle" className="display" fontSize="22" fill="var(--ink)">{fmtWhen(ret)}</text>
+      <text suppressHydrationWarning x="150" y="220" textAnchor="middle" className="display" fontSize="22" fill="var(--ink)">{fmtWhen(ret)}</text>
     </svg>
   );
 }

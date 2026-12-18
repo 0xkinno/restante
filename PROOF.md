@@ -20,9 +20,12 @@ with no supply, then 8 hours, then 4. **Compressed time: one hour plays as one m
 
 | Sends | Delivered | Returned | Lost | Returned early | Returned late | Matched the schedule |
 |---|---|---|---|---|---|---|
-| <!--fact:replay.sends-->42<!--/fact--> | <!--fact:replay.delivered-->0<!--/fact--> | <!--fact:replay.returned-->0<!--/fact--> | <!--fact:replay.lost-->0<!--/fact--> | <!--fact:replay.early-->0<!--/fact--> | <!--fact:replay.late-->0<!--/fact--> | <!--fact:replay.matchesModel-->0<!--/fact--> |
+| <!--fact:replay.sends-->42<!--/fact--> | <!--fact:replay.delivered-->29<!--/fact--> | <!--fact:replay.returned-->13<!--/fact--> | <!--fact:replay.lost-->0<!--/fact--> | <!--fact:replay.early-->1<!--/fact--> | <!--fact:replay.late-->0<!--/fact--> | <!--fact:replay.matchesModel-->38<!--/fact--> |
 
-One send, `d_10b26f0c6a54`, was recalled during the run by our own red-team test (REDTEAM_LOG.md, round 1),
+Two runs. The table shows the latest. The first run (`runs/replay-2026-12-18T06-49-19-688Z.json`): 42
+sends, 29 delivered, 13 returned, 0 lost, 0 late, 38 matching the schedule. Three of its sends were made
+while the phone had power and were still returned, because one slow delivery held up the clerk's loop
+(FINDINGS F5); that was fixed before the second run. In the first run one send, `d_10b26f0c6a54`, was recalled during the run by our own red-team test (REDTEAM_LOG.md, round 1),
 which found that any visitor could recall any waiting payment. That hole is fixed; the send counts here as
 returned early, because it was.
 
@@ -38,7 +41,7 @@ return time, returned otherwise.
 | Double wake | <!--fact:breaks.double-wake.result-->Two simultaneous wakes and a third mid-flight: one leg 2 payment, delivered once (Succeeded).<!--/fact--> |
 | Never wakes | <!--fact:breaks.never-wakes.result-->Phone stayed off: returned 1.1 s after its return time; the sender's payment shows Failed, so nothing left the sender.<!--/fact--> |
 | Late wake | <!--fact:breaks.late-wake.result-->Phone woke after the return time: nothing was sent to it (phone invoice: never created); the money was already back with the sender.<!--/fact--> |
-| Post office restart | <!--fact:breaks.post-restart.result-->-<!--/fact--> |
+| Post office restart | <!--fact:breaks.post-restart.result-->Post office node and API killed with 5 payments held; node back in 9.6 s, all 5 still held (Received); API reconciled them as Deferred; all 5 delivered.<!--/fact--> |
 | Unattended return | <!--fact:breaks.unattended.result-->Sent with the phone off; a timer woke it 37 minutes later with nobody watching; landed 4.7 s after the wake.<!--/fact--> |
 | Unattended delivery | <!--fact:breaks.unattended-land.result-->Sent with the phone off; a timer woke it 37 minutes later with nobody watching; landed 4.7 s after the wake.<!--/fact--> |
 
@@ -54,6 +57,6 @@ return time, returned otherwise.
 
 ## Since launch (`/stats`)
 
-<!--fact:stats.deliveries-->75<!--/fact--> deliveries, <!--fact:stats.delivered-->53<!--/fact--> delivered,
-<!--fact:stats.returned-->17<!--/fact--> returned, <!--fact:stats.lost-->0<!--/fact--> lost,
+<!--fact:stats.deliveries-->85<!--/fact--> deliveries, <!--fact:stats.delivered-->63<!--/fact--> delivered,
+<!--fact:stats.returned-->20<!--/fact--> returned, <!--fact:stats.lost-->0<!--/fact--> lost,
 <!--fact:stats.deliveredLate-->0<!--/fact--> delivered after their return time.

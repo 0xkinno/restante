@@ -1,0 +1,570 @@
+{
+  "startedAt": "2026-12-18T05:31:10.954Z",
+  "phoneNode": "guest1",
+  "windows": [
+    [
+      6,
+      10
+    ],
+    [
+      18,
+      22
+    ],
+    [
+      55,
+      63
+    ],
+    [
+      78,
+      82
+    ]
+  ],
+  "log": [
+    {
+      "h": 6.01,
+      "power": true
+    },
+    {
+      "h": 10.01,
+      "power": false
+    },
+    {
+      "h": 18,
+      "power": true
+    },
+    {
+      "h": 22.02,
+      "power": false
+    },
+    {
+      "h": 55.01,
+      "power": true
+    },
+    {
+      "h": 63.01,
+      "power": false
+    },
+    {
+      "h": 78,
+      "power": true
+    }
+  ],
+  "rows": [
+    {
+      "i": 0,
+      "id": "d_3f7c080e7f53",
+      "sentAtH": 0,
+      "waitH": 12,
+      "expect": "Succeeded",
+      "state": "Succeeded",
+      "reason": null,
+      "returnAt": 1797572590966,
+      "finalAt": 1797572236523,
+      "lateMs": null
+    },
+    {
+      "i": 1,
+      "id": "d_d831428fcab5",
+      "sentAtH": 1.67,
+      "waitH": 24,
+      "expect": "Succeeded",
+      "state": "Succeeded",
+      "reason": null,
+      "returnAt": 1797573411211,
+      "finalAt": 1797572236524,
+      "lateMs": null
+    },
+    {
+      "i": 2,
+      "id": "d_212c8055c47f",
+      "sentAtH": 3.33,
+      "waitH": 12,
+      "expect": "Succeeded",
+      "state": "Succeeded",
+      "reason": null,
+      "returnAt": 1797572790767,
+      "finalAt": 1797572236532,
+      "lateMs": null
+    },
+    {
+      "i": 3,
+      "id": "d_0105b3d2cd22",
+      "sentAtH": 5,
+      "waitH": 24,
+      "expect": "Succeeded",
+      "state": "Succeeded",
+      "reason": null,
+      "returnAt": 1797573610965,
+      "finalAt": 1797572236555,
+      "lateMs": null
+    },
+    {
+      "i": 4,
+      "id": "d_79551123b285",
+      "sentAtH": 6.67,
+      "waitH": 12,
+      "expect": "Succeeded",
+      "state": "Succeeded",
+      "reason": null,
+      "returnAt": 1797572991171,
+      "finalAt": 1797572272855,
+      "lateMs": null
+    },
+    {
+      "i": 5,
+      "id": "d_391200a652e0",
+      "sentAtH": 8.33,
+      "waitH": 24,
+      "expect": "Succeeded",
+      "state": "Succeeded",
+      "reason": null,
+      "returnAt": 1797573810761,
+      "finalAt": 1797572372943,
+      "lateMs": null
+    },
+    {
+      "i": 6,
+      "id": "d_3c7f90786999",
+      "sentAtH": 10,
+      "waitH": 12,
+      "expect": "Succeeded",
+      "state": "Succeeded",
+      "reason": null,
+      "returnAt": 1797573190963,
+      "finalAt": 1797572956569,
+      "lateMs": null
+    },
+    {
+      "i": 7,
+      "id": "d_0198760005db",
+      "sentAtH": 11.67,
+      "waitH": 24,
+      "expect": "Succeeded",
+      "state": "Succeeded",
+      "reason": null,
+      "returnAt": 1797574011156,
+      "finalAt": 1797572956574,
+      "lateMs": null
+    },
+    {
+      "i": 8,
+      "id": "d_3947fd3a3971",
+      "sentAtH": 13.33,
+      "waitH": 12,
+      "expect": "Succeeded",
+      "state": "Succeeded",
+      "reason": null,
+      "returnAt": 1797573390766,
+      "finalAt": 1797572956579,
+      "lateMs": null
+    },
+    {
+      "i": 9,
+      "id": "d_b5979d4bb403",
+      "sentAtH": 15,
+      "waitH": 24,
+      "expect": "Succeeded",
+      "state": "Succeeded",
+      "reason": null,
+      "returnAt": 1797574210960,
+      "finalAt": 1797572956619,
+      "lateMs": null
+    },
+    {
+      "i": 10,
+      "id": "d_98fb1d7b65eb",
+      "sentAtH": 16.67,
+      "waitH": 12,
+      "expect": "Succeeded",
+      "state": "Succeeded",
+      "reason": null,
+      "returnAt": 1797573591166,
+      "finalAt": 1797572956657,
+      "lateMs": null
+    },
+    {
+      "i": 11,
+      "id": "d_089d76ed23c8",
+      "sentAtH": 18.33,
+      "waitH": 24,
+      "expect": "Succeeded",
+      "state": "Succeeded",
+      "reason": null,
+      "returnAt": 1797574410758,
+      "finalAt": 1797572971640,
+      "lateMs": null
+    },
+    {
+      "i": 12,
+      "id": "d_77068b112c49",
+      "sentAtH": 20,
+      "waitH": 12,
+      "expect": "Succeeded",
+      "state": "Failed",
+      "reason": "clock",
+      "returnAt": 1797573790972,
+      "finalAt": 1797573792315,
+      "lateMs": 1343
+    },
+    {
+      "i": 13,
+      "id": "d_f1206aca1e35",
+      "sentAtH": 21.67,
+      "waitH": 24,
+      "expect": "Succeeded",
+      "state": "Failed",
+      "reason": "clock",
+      "returnAt": 1797574611170,
+      "finalAt": 1797574613731,
+      "lateMs": 2561
+    },
+    {
+      "i": 14,
+      "id": "d_65420120dcdc",
+      "sentAtH": 23.33,
+      "waitH": 12,
+      "expect": "Failed",
+      "state": "Failed",
+      "reason": "clock",
+      "returnAt": 1797573990757,
+      "finalAt": 1797573993753,
+      "lateMs": 2996
+    },
+    {
+      "i": 15,
+      "id": "d_450e8fe079f0",
+      "sentAtH": 25,
+      "waitH": 24,
+      "expect": "Failed",
+      "state": "Failed",
+      "reason": "clock",
+      "returnAt": 1797574810978,
+      "finalAt": 1797574812119,
+      "lateMs": 1141
+    },
+    {
+      "i": 16,
+      "id": "d_5d0042dfc08e",
+      "sentAtH": 26.67,
+      "waitH": 12,
+      "expect": "Failed",
+      "state": "Failed",
+      "reason": "clock",
+      "returnAt": 1797574191161,
+      "finalAt": 1797574192810,
+      "lateMs": 1649
+    },
+    {
+      "i": 17,
+      "id": "d_eeff2f1eeefc",
+      "sentAtH": 28.33,
+      "waitH": 24,
+      "expect": "Failed",
+      "state": "Failed",
+      "reason": "clock",
+      "returnAt": 1797575010772,
+      "finalAt": 1797575013558,
+      "lateMs": 2786
+    },
+    {
+      "i": 18,
+      "id": "d_2add5c5644da",
+      "sentAtH": 30,
+      "waitH": 12,
+      "expect": "Failed",
+      "state": "Failed",
+      "reason": "clock",
+      "returnAt": 1797574390964,
+      "finalAt": 1797574391303,
+      "lateMs": 339
+    },
+    {
+      "i": 19,
+      "id": "d_c9bf44f1c690",
+      "sentAtH": 31.67,
+      "waitH": 24,
+      "expect": "Succeeded",
+      "state": "Succeeded",
+      "reason": null,
+      "returnAt": 1797575211158,
+      "finalAt": 1797575176164,
+      "lateMs": null
+    },
+    {
+      "i": 20,
+      "id": "d_3312c426eff6",
+      "sentAtH": 33.33,
+      "waitH": 12,
+      "expect": "Failed",
+      "state": "Failed",
+      "reason": "clock",
+      "returnAt": 1797574590765,
+      "finalAt": 1797574592711,
+      "lateMs": 1946
+    },
+    {
+      "i": 21,
+      "id": "d_de434d0943bb",
+      "sentAtH": 35,
+      "waitH": 24,
+      "expect": "Succeeded",
+      "state": "Succeeded",
+      "reason": null,
+      "returnAt": 1797575410966,
+      "finalAt": 1797575176205,
+      "lateMs": null
+    },
+    {
+      "i": 22,
+      "id": "d_3aafbf798afe",
+      "sentAtH": 36.67,
+      "waitH": 12,
+      "expect": "Failed",
+      "state": "Failed",
+      "reason": "clock",
+      "returnAt": 1797574791158,
+      "finalAt": 1797574794084,
+      "lateMs": 2926
+    },
+    {
+      "i": 23,
+      "id": "d_f01e3f0afbbb",
+      "sentAtH": 38.33,
+      "waitH": 24,
+      "expect": "Succeeded",
+      "state": "Succeeded",
+      "reason": null,
+      "returnAt": 1797575610769,
+      "finalAt": 1797575176251,
+      "lateMs": null
+    },
+    {
+      "i": 24,
+      "id": "d_e7ed56b82213",
+      "sentAtH": 40,
+      "waitH": 12,
+      "expect": "Failed",
+      "state": "Failed",
+      "reason": "clock",
+      "returnAt": 1797574990959,
+      "finalAt": 1797574992531,
+      "lateMs": 1572
+    },
+    {
+      "i": 25,
+      "id": "d_db7f4382b46e",
+      "sentAtH": 41.67,
+      "waitH": 24,
+      "expect": "Succeeded",
+      "state": "Succeeded",
+      "reason": null,
+      "returnAt": 1797575811163,
+      "finalAt": 1797575176436,
+      "lateMs": null
+    },
+    {
+      "i": 26,
+      "id": "d_5ee404f242ef",
+      "sentAtH": 43.33,
+      "waitH": 12,
+      "expect": "Succeeded",
+      "state": "Succeeded",
+      "reason": null,
+      "returnAt": 1797575190764,
+      "finalAt": 1797575176438,
+      "lateMs": null
+    },
+    {
+      "i": 27,
+      "id": "d_291bc87414f0",
+      "sentAtH": 45,
+      "waitH": 24,
+      "expect": "Succeeded",
+      "state": "Succeeded",
+      "reason": null,
+      "returnAt": 1797576010966,
+      "finalAt": 1797575176468,
+      "lateMs": null
+    },
+    {
+      "i": 28,
+      "id": "d_31e822f87999",
+      "sentAtH": 46.67,
+      "waitH": 12,
+      "expect": "Succeeded",
+      "state": "Succeeded",
+      "reason": null,
+      "returnAt": 1797575391164,
+      "finalAt": 1797575176502,
+      "lateMs": null
+    },
+    {
+      "i": 29,
+      "id": "d_d91e38f055a0",
+      "sentAtH": 48.33,
+      "waitH": 24,
+      "expect": "Succeeded",
+      "state": "Succeeded",
+      "reason": null,
+      "returnAt": 1797576210767,
+      "finalAt": 1797575176532,
+      "lateMs": null
+    },
+    {
+      "i": 30,
+      "id": "d_b7192002648d",
+      "sentAtH": 50,
+      "waitH": 12,
+      "expect": "Succeeded",
+      "state": "Succeeded",
+      "reason": null,
+      "returnAt": 1797575590968,
+      "finalAt": 1797575176559,
+      "lateMs": null
+    },
+    {
+      "i": 31,
+      "id": "d_1167eef9880c",
+      "sentAtH": 51.67,
+      "waitH": 24,
+      "expect": "Succeeded",
+      "state": "Succeeded",
+      "reason": null,
+      "returnAt": 1797576411171,
+      "finalAt": 1797575176584,
+      "lateMs": null
+    },
+    {
+      "i": 32,
+      "id": "d_2d87b31ba4af",
+      "sentAtH": 53.33,
+      "waitH": 12,
+      "expect": "Succeeded",
+      "state": "Succeeded",
+      "reason": null,
+      "returnAt": 1797575790758,
+      "finalAt": 1797575176635,
+      "lateMs": null
+    },
+    {
+      "i": 33,
+      "id": "d_7434ab9afc44",
+      "sentAtH": 55,
+      "waitH": 24,
+      "expect": "Succeeded",
+      "state": "Succeeded",
+      "reason": null,
+      "returnAt": 1797576610958,
+      "finalAt": 1797575176699,
+      "lateMs": null
+    },
+    {
+      "i": 34,
+      "id": "d_330cf5501387",
+      "sentAtH": 56.67,
+      "waitH": 12,
+      "expect": "Succeeded",
+      "state": "Failed",
+      "reason": "clock",
+      "returnAt": 1797575991161,
+      "finalAt": 1797575993710,
+      "lateMs": 2549
+    },
+    {
+      "i": 35,
+      "id": "d_e0db5990b5dd",
+      "sentAtH": 58.33,
+      "waitH": 24,
+      "expect": "Succeeded",
+      "state": "Succeeded",
+      "reason": null,
+      "returnAt": 1797576810766,
+      "finalAt": 1797576555602,
+      "lateMs": null
+    },
+    {
+      "i": 36,
+      "id": "d_168258dca01d",
+      "sentAtH": 60,
+      "waitH": 12,
+      "expect": "Succeeded",
+      "state": "Failed",
+      "reason": "clock",
+      "returnAt": 1797576190967,
+      "finalAt": 1797576192147,
+      "lateMs": 1180
+    },
+    {
+      "i": 37,
+      "id": "d_11d04d094a9e",
+      "sentAtH": 61.67,
+      "waitH": 24,
+      "expect": "Succeeded",
+      "state": "Succeeded",
+      "reason": null,
+      "returnAt": 1797577011168,
+      "finalAt": 1797576555603,
+      "lateMs": null
+    },
+    {
+      "i": 38,
+      "id": "d_10b26f0c6a54",
+      "sentAtH": 63.33,
+      "waitH": 12,
+      "expect": "Failed",
+      "state": "Failed",
+      "reason": "recall",
+      "returnAt": 1797576390773,
+      "finalAt": 1797575759783,
+      "lateMs": -630990
+    },
+    {
+      "i": 39,
+      "id": "d_24c14606915d",
+      "sentAtH": 65,
+      "waitH": 24,
+      "expect": "Succeeded",
+      "state": "Succeeded",
+      "reason": null,
+      "returnAt": 1797577210966,
+      "finalAt": 1797576555634,
+      "lateMs": null
+    },
+    {
+      "i": 40,
+      "id": "d_6c7b4c026583",
+      "sentAtH": 66.67,
+      "waitH": 12,
+      "expect": "Succeeded",
+      "state": "Succeeded",
+      "reason": null,
+      "returnAt": 1797576591170,
+      "finalAt": 1797576555650,
+      "lateMs": null
+    },
+    {
+      "i": 41,
+      "id": "d_c60a9dbd78ac",
+      "sentAtH": 68.33,
+      "waitH": 24,
+      "expect": "Succeeded",
+      "state": "Succeeded",
+      "reason": null,
+      "returnAt": 1797577410771,
+      "finalAt": 1797576555650,
+      "lateMs": null
+    }
+  ],
+  "summary": {
+    "sends": 42,
+    "delivered": 29,
+    "returned": 13,
+    "lost": 0,
+    "early": 1,
+    "late": 0,
+    "matchesModel": 38,
+    "maxReturnLagMs": 2996,
+    "hourMs": 60000,
+    "schedule": "06-10 and 18-22, then a day with no supply, then 07-15, then 06-10"
+  }
+}

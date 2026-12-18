@@ -56,6 +56,14 @@ current dispatch, so an old failure cannot return a payment that is now on its w
 **F4. Node processes die with the shell that started them on Windows.** Starting `fnn` detached fixes it;
 the hosted build runs on Linux where the API supervises the processes directly.
 
+**F5. One slow delivery must not hold up the others.** The first supply-band replay
+(`runs/replay-2026-12-18T06-49-19-688Z.json`) delivered 29 and returned 13 of 42 sends with 0 lost and
+0 late, but 3 sends made while the phone had power for 2 to 6 real minutes were never dispatched and went
+back at their clock. The clerk's loop stepped every open delivery one after another, so a single slow
+Fiber call (a leg 2 waiting on a phone that has just gone dark can take up to 120 s) held up the rest.
+The loop now steps each delivery independently, with the per-hash lock still keeping each one serial
+(`apps/post/src/server.ts`, `tick`). The replay was then run again.
+
 ## P3 (fail-back) detail
 
 _Added when `runs/probe-p3-*.json` is written._

@@ -1,0 +1,31 @@
+{
+  "startedAt": "2026-12-18T06:51:03.480Z",
+  "phoneNode": "guest2",
+  "summary": {
+    "pass": true,
+    "nodeBackMs": 9627,
+    "apiBackMs": 11703,
+    "heldAfterRestart": [
+      "Received",
+      "Received",
+      "Received",
+      "Received",
+      "Received"
+    ],
+    "stateAfterApiRestart": [
+      "Deferred",
+      "Deferred",
+      "Deferred",
+      "Deferred",
+      "Deferred"
+    ],
+    "finals": [
+      "Succeeded",
+      "Succeeded",
+      "Succeeded",
+      "Succeeded",
+      "Succeeded"
+    ],
+    "result": "Post office node and API killed with 5 payments held; node back in 9.6 s, all 5 still held (Received); API reconciled them as Deferred; all 5 delivered."
+  }
+}

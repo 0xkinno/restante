@@ -129,11 +129,17 @@ async function stepSafe(d: Delivery): Promise<Delivery> {
     return d;
   }
 }
-let ticking = false;
+// Each open delivery is stepped on its own, so one slow Fiber call (a leg 2 waiting on a phone that just went
+// dark can take up to two minutes) never holds up the others. The relay's per-hash lock keeps each one serial.
+const stepping = new Set<string>();
 async function tick() {
-  if (ticking) return;
-  ticking = true;
-  try { for (const d of activeDeliveries()) await stepSafe(d); } finally { ticking = false; }
+  const jobs: Promise<unknown>[] = [];
+  for (const d of activeDeliveries()) {
+    if (stepping.has(d.id)) continue;
+    stepping.add(d.id);
+    jobs.push(stepSafe(d).finally(() => stepping.delete(d.id)));
+  }
+  await Promise.allSettled(jobs);
 }
 
 // ---------- deliveries ----------

@@ -39,7 +39,7 @@
 ## Phase 6: proof (MUST)
 - [x] counterfactual run
 - [ ] supply-band replay (40+ sends), NERC bands cited (running)
-- [ ] never wakes, late wake, post restart, wrong secret, double wake runs; all except post restart PASS; post restart runs after the replay
+- [x] never wakes, late wake, post restart, wrong secret, double wake runs; all PASS (post restart: node and API killed with 5 held, all 5 delivered)
 - [x] fault switch documented
 - [ ] unattended overnight delivery recorded; unattended delivery (37 min, nobody watching) and 60 min unattended return PASS; not overnight
 - [ ] real-user validation collected (from Kinnoski) into EVIDENCE.md

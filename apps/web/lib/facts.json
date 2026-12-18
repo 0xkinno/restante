@@ -1,94 +1,94 @@
 {
-  "generatedAt": "2026-12-18T06:35:42.336Z",
+  "generatedAt": "2026-12-18T06:52:23.173Z",
   "network": "testnet",
   "fnn": "v0.10.1 (d9b6bbd)",
   "stats": {
     "since": 1797570586854,
-    "deliveries": 75,
-    "delivered": 53,
-    "returned": 17,
-    "returnedByClock": 16,
-    "recalled": 1,
+    "deliveries": 85,
+    "delivered": 63,
+    "returned": 20,
+    "returnedByClock": 18,
+    "recalled": 2,
     "refusedLate": 0,
-    "waiting": 5,
+    "waiting": 2,
     "lost": 0,
     "deliveredLate": 0,
     "wakeToLandedMs": {
-      "p50": 1722,
-      "p95": 2071,
-      "n": 53
+      "p50": 1608,
+      "p95": 2067,
+      "n": 63
     },
     "fiberCalls": {
-      "total": 22245,
+      "total": 24633,
       "byMethod": [
         {
           "method": "get_invoice",
-          "c": 10629,
-          "ok": 10572
+          "c": 12187,
+          "ok": 12119
         },
         {
           "method": "list_channels",
-          "c": 4623,
-          "ok": 4623
+          "c": 4971,
+          "ok": 4971
         },
         {
           "method": "list_peers",
-          "c": 4485,
-          "ok": 4485
+          "c": 4823,
+          "ok": 4823
         },
         {
           "method": "get_payment",
-          "c": 1705,
-          "ok": 1704
+          "c": 1767,
+          "ok": 1766
         },
         {
           "method": "send_payment",
-          "c": 277,
-          "ok": 129
+          "c": 298,
+          "ok": 150
         },
         {
           "method": "node_info",
-          "c": 223,
-          "ok": 222
+          "c": 236,
+          "ok": 235
         },
         {
           "method": "new_invoice",
-          "c": 129,
-          "ok": 129
+          "c": 150,
+          "ok": 150
         },
         {
           "method": "settle_invoice",
-          "c": 123,
-          "ok": 121
+          "c": 143,
+          "ok": 141
         },
         {
           "method": "connect_peer",
-          "c": 33,
-          "ok": 33
+          "c": 37,
+          "ok": 37
         },
         {
           "method": "cancel_invoice",
-          "c": 18,
-          "ok": 17
+          "c": 21,
+          "ok": 20
         }
       ]
     }
   },
   "lastDelivery": {
-    "id": "d_7434ab9afc44",
+    "id": "d_8ab43c17ddbd",
     "state": "Succeeded",
     "amount_ckb": 1,
-    "phone": "guest1",
-    "returns_at": "2026-12-18T06:50Z",
-    "hash": "0x630254332acb..."
+    "phone": "guest2",
+    "returns_at": "2026-12-19T06:51Z",
+    "hash": "0xe31c8aa63cd4..."
   },
   "clockExample": {
-    "id": "d_7434ab9afc44",
-    "createdAt": 1797575170958,
-    "returnAt": 1797576610958,
-    "lastDispatchAt": 1797594610967,
-    "leg1TlcExpiry": 1797609910967,
-    "failBackAt": 1797600250967
+    "id": "d_8ab43c17ddbd",
+    "createdAt": 1797576664901,
+    "returnAt": 1797663064901,
+    "lastDispatchAt": 1797681064911,
+    "leg1TlcExpiry": 1797696364911,
+    "failBackAt": 1797686704911
   },
   "probes": {
     "plainSendToOffPhone": {
@@ -125,7 +125,18 @@
     "plainError": "Build payment route error: Failed to build route, PathFind error: no path found",
     "wakeToAllSettledMs": 5677
   },
-  "replay": null,
+  "replay": {
+    "sends": 42,
+    "delivered": 29,
+    "returned": 13,
+    "lost": 0,
+    "early": 1,
+    "late": 0,
+    "matchesModel": 38,
+    "maxReturnLagMs": 2996,
+    "hourMs": 60000,
+    "schedule": "06-10 and 18-22, then a day with no supply, then 07-15, then 06-10"
+  },
   "breaks": {
     "never-wakes": {
       "pass": true,
@@ -142,7 +153,33 @@
       "phoneInvoice": null,
       "result": "Phone woke after the return time: nothing was sent to it (phone invoice: never created); the money was already back with the sender."
     },
-    "post-restart": null,
+    "post-restart": {
+      "pass": true,
+      "nodeBackMs": 9627,
+      "apiBackMs": 11703,
+      "heldAfterRestart": [
+        "Received",
+        "Received",
+        "Received",
+        "Received",
+        "Received"
+      ],
+      "stateAfterApiRestart": [
+        "Deferred",
+        "Deferred",
+        "Deferred",
+        "Deferred",
+        "Deferred"
+      ],
+      "finals": [
+        "Succeeded",
+        "Succeeded",
+        "Succeeded",
+        "Succeeded",
+        "Succeeded"
+      ],
+      "result": "Post office node and API killed with 5 payments held; node back in 9.6 s, all 5 still held (Received); API reconciled them as Deferred; all 5 delivered."
+    },
     "wrong-secret": {
       "pass": true,
       "apiErr": "/deliveries/d_c03e5f78987f/release 409: Hash mismatch: that secret does not open this payment",

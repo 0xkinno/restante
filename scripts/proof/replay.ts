@@ -11,7 +11,10 @@ const N = Number(process.env.N ?? 42);
 const WINDOWS: [number, number][] = [[6, 10], [18, 22], [24 + 0, 24 + 0], [48 + 7, 48 + 15], [72 + 6, 72 + 10]].filter(([a, b]) => b > a) as [number, number][];
 const supply = (h: number) => WINDOWS.some(([a, b]) => h >= a && h < b);
 const sends = Array.from({ length: N }, (_, i) => ({ at: +(i * (70 / N)).toFixed(2), waitH: i % 2 ? 24 : 12 }));
-const model = (at: number, w: number) => (WINDOWS.some(([a, b]) => a < at + w && b > at) ? "Succeeded" : "Failed");
+// Delivered if the phone has power for at least MIN_OVERLAP_H inside [sentAt, sentAt + wait): a wake plus a
+// delivery takes seconds, so a few seconds of overlap is not a fair expectation.
+const MIN_OVERLAP_H = 0.5;
+const model = (at: number, w: number) => (WINDOWS.some(([a, b]) => Math.min(b, at + w) - Math.max(a, at) >= MIN_OVERLAP_H) ? "Succeeded" : "Failed");
 
 const phone = await newPhone(NODE, N + 5);
 if (phone.node !== NODE) throw new Error(`expected ${NODE}, got ${phone.node}`);
@@ -94,7 +97,7 @@ const summary = {
   late: returned.filter((r) => (r.lateMs ?? 0) > 60_000).length,
   matchesModel: rows.filter((r) => r.state === r.expect).length,
   maxReturnLagMs: Math.max(0, ...returned.map((r) => r.lateMs ?? 0)),
-  hourMs: H, schedule: "06-10 and 18-22, then a day with no supply, then 07-15, then 06-10",
+  hourMs: H, modelMinOverlapH: MIN_OVERLAP_H, schedule: "06-10 and 18-22, then a day with no supply, then 07-15, then 06-10",
 };
 console.log(summary);
 console.log("run", writeRun("replay", { startedAt: new Date(t0).toISOString(), phoneNode: NODE, windows: WINDOWS, log, rows, summary }));

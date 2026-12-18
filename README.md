@@ -209,17 +209,17 @@ every one failing with `PathFind error: no path found`. Restante:
 **Supply-band replay.** The phone is switched on and off on a schedule built from NERC supply bands
 (8 hours of supply a day, then a day with none, as on a grid collapse day). Time is compressed: one hour
 plays as one minute. <!--fact:replay.sends-->42<!--/fact--> sends:
-<!--fact:replay.delivered-->0<!--/fact--> delivered, <!--fact:replay.returned-->0<!--/fact--> returned
-at their clock, <!--fact:replay.lost-->0<!--/fact--> lost, <!--fact:replay.early-->0<!--/fact--> returned
+<!--fact:replay.delivered-->29<!--/fact--> delivered, <!--fact:replay.returned-->13<!--/fact--> returned
+at their clock, <!--fact:replay.lost-->0<!--/fact--> lost, <!--fact:replay.early-->1<!--/fact--> returned
 early, <!--fact:replay.late-->0<!--/fact--> returned late;
-<!--fact:replay.matchesModel-->0<!--/fact--> matched what the schedule predicted.
+<!--fact:replay.matchesModel-->38<!--/fact--> matched what the schedule predicted.
 
-**Since launch** (durable totals, `/stats`): <!--fact:stats.deliveries-->75<!--/fact--> deliveries,
-<!--fact:stats.delivered-->53<!--/fact--> delivered, <!--fact:stats.returned-->17<!--/fact--> returned,
+**Since launch** (durable totals, `/stats`): <!--fact:stats.deliveries-->85<!--/fact--> deliveries,
+<!--fact:stats.delivered-->63<!--/fact--> delivered, <!--fact:stats.returned-->20<!--/fact--> returned,
 <!--fact:stats.lost-->0<!--/fact--> lost, <!--fact:stats.deliveredLate-->0<!--/fact--> delivered after
 their return time. From the post office sending leg 2 to delivered: p50
-<!--fact:stats.wakeToLandedMs.p50-->1,722<!--/fact--> ms, p95
-<!--fact:stats.wakeToLandedMs.p95-->2,071<!--/fact--> ms. Power button to delivered, measured once end
+<!--fact:stats.wakeToLandedMs.p50-->1,608<!--/fact--> ms, p95
+<!--fact:stats.wakeToLandedMs.p95-->2,067<!--/fact--> ms. Power button to delivered, measured once end
 to end: <!--fact:probes.wakeToLandedMs-->5,332<!--/fact--> ms.
 
 **Both error directions.** A payment that should have landed but came back: counted in the replay as a

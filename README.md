@@ -214,12 +214,12 @@ at their clock, <!--fact:replay.lost-->0<!--/fact--> lost, <!--fact:replay.early
 early, <!--fact:replay.late-->0<!--/fact--> returned late;
 <!--fact:replay.matchesModel-->0<!--/fact--> matched what the schedule predicted.
 
-**Since launch** (durable totals, `/stats`): <!--fact:stats.deliveries-->40<!--/fact--> deliveries,
-<!--fact:stats.delivered-->28<!--/fact--> delivered, <!--fact:stats.returned-->3<!--/fact--> returned,
+**Since launch** (durable totals, `/stats`): <!--fact:stats.deliveries-->75<!--/fact--> deliveries,
+<!--fact:stats.delivered-->53<!--/fact--> delivered, <!--fact:stats.returned-->17<!--/fact--> returned,
 <!--fact:stats.lost-->0<!--/fact--> lost, <!--fact:stats.deliveredLate-->0<!--/fact--> delivered after
 their return time. From the post office sending leg 2 to delivered: p50
-<!--fact:stats.wakeToLandedMs.p50-->1,827<!--/fact--> ms, p95
-<!--fact:stats.wakeToLandedMs.p95-->2,072<!--/fact--> ms. Power button to delivered, measured once end
+<!--fact:stats.wakeToLandedMs.p50-->1,722<!--/fact--> ms, p95
+<!--fact:stats.wakeToLandedMs.p95-->2,071<!--/fact--> ms. Power button to delivered, measured once end
 to end: <!--fact:probes.wakeToLandedMs-->5,332<!--/fact--> ms.
 
 **Both error directions.** A payment that should have landed but came back: counted in the replay as a

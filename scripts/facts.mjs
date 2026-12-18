@@ -67,7 +67,7 @@ console.log("FACTS:", JSON.stringify({ stats: facts.stats && { d: facts.stats.de
   const fmt = (v) => (typeof v === "number" ? (Number.isInteger(v) ? v.toLocaleString("en-US") : String(+v.toFixed(1))) : String(v));
   for (const f of ["README.md", "PROOF.md", "JUDGE.md"]) {
     const p = join(ROOT, f); if (!ex(p)) continue;
-    const s = rd(p, "utf8").replace(/<!--fact:([\w.]+)-->(.*?)<!--\/fact-->/g, (m, k, old) => { const v = get(k); return v === undefined || v === null ? m : `<!--fact:${k}-->${fmt(v)}<!--/fact-->`; });
+    const s = rd(p, "utf8").replace(/<!--fact:([\w.-]+)-->(.*?)<!--\/fact-->/g, (m, k, old) => { const v = get(k); return v === undefined || v === null ? m : `<!--fact:${k}-->${fmt(v)}<!--/fact-->`; });
     writeFileSync(p, s);
   }
 }

@@ -1,7 +1,7 @@
 // The Restante post office API. Public JSON over node:http, next to the Fiber nodes it drives.
 // Node RPC ports stay on 127.0.0.1; only this API is reachable from outside.
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
-import { randomBytes } from "node:crypto";
+import { randomBytes, createHash } from "node:crypto";
 import { feeFor, ckbToShannons, shannonsToCkb, isHash32, type Hex } from "@restante/fiber";
 import { Relay, planLeg1, failBackAt, FINAL, MIN, HOUR, DAY, transition, type Delivery } from "@restante/relay";
 import { db, getMeta, setMeta, saveDelivery, getDelivery, activeDeliveries, deliveriesFor, recentDeliveries, backup } from "./db.ts";
@@ -318,7 +318,10 @@ async function route(req: IncomingMessage, res: ServerResponse) {
   if (method === "POST" && p === "/deliveries") {
     limit(req, "send", 12);
     const d = await createDelivery(await readJson(req), isAdmin(req));
-    return send(res, 201, publicDelivery(d));
+    // Only whoever sent it can recall it: the recall key is shown once, here, and stored only as a hash.
+    const recallKey = randomBytes(16).toString("hex");
+    setMeta(`recall:${d.id}`, createHash("sha256").update(recallKey).digest("hex"));
+    return send(res, 201, { ...publicDelivery(d), recallKey });
   }
   if (method === "GET" && p === "/deliveries") {
     const phone = url.searchParams.get("phone");
@@ -331,6 +334,10 @@ async function route(req: IncomingMessage, res: ServerResponse) {
   }
   if (method === "POST" && (mm = m(/^\/deliveries\/([\w-]+)\/recall$/))) {
     const d = getDelivery(mm[1]); if (!d) throw new HttpError(404, "no such delivery");
+    const b = await readJson(req);
+    const want = getMeta(`recall:${d.id}`);
+    const ok = isAdmin(req) || (!!want && typeof b.recallKey === "string" && createHash("sha256").update(b.recallKey).digest("hex") === want);
+    if (!ok) throw new HttpError(403, "only the sender can recall this payment");
     try { return send(res, 200, publicDelivery(await relay.recall(d))); } catch (e) { throw new HttpError(409, (e as Error).message); }
   }
   if (method === "POST" && (mm = m(/^\/deliveries\/([\w-]+)\/release$/))) {

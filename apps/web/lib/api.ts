@@ -3,6 +3,7 @@ export const API = (process.env.NEXT_PUBLIC_API_URL ?? "http://127.0.0.1:8790").
 
 export interface TimelineEntry { state: string; at: number; note?: string }
 export interface DeliveryView {
+  recallKey?: string;
   id: string; hash: string; phoneId: string; phone: string; phoneNode: string; sender: string;
   amountCkb: string; feeCkb: string; feeCharged: boolean; state: string; reason: string | null;
   waitMs: number; waitUntil: number; returnAt: number | null; lastDispatchAt: number | null; boundBy: string | null;

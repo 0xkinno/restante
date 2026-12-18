@@ -7,7 +7,7 @@ const fmt = (v) => (typeof v === "number" ? (Number.isInteger(v) ? v.toLocaleStr
 const bad = []; let n = 0;
 for (const f of ["README.md", "PROOF.md", "JUDGE.md"]) {
   if (!existsSync(ROOT + f)) continue;
-  for (const m of readFileSync(ROOT + f, "utf8").matchAll(/<!--fact:([\w.]+)-->(.*?)<!--\/fact-->/g)) {
+  for (const m of readFileSync(ROOT + f, "utf8").matchAll(/<!--fact:([\w.-]+)-->(.*?)<!--\/fact-->/g)) {
     n++;
     const want = get(m[1]);
     if (want === undefined) bad.push(`${f}: fact ${m[1]} missing from FACTS.json`);

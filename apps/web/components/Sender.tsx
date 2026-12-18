@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { api, fmtWhen, fmtCkb, plainState, type DeliveryView } from "@/lib/api";
 
@@ -12,6 +12,7 @@ const WAITS = [
 ];
 
 export function SenderPanel({ phoneId, recipient, onSent, compact = false }: { phoneId: string | null; recipient: string; onSent?: (d: DeliveryView) => void; compact?: boolean }) {
+  const recallKeys = useRef(new Map<string, string>());
   const [amount, setAmount] = useState("1");
   const [wait, setWait] = useState("1d");
   const [busy, setBusy] = useState(false);
@@ -34,6 +35,7 @@ export function SenderPanel({ phoneId, recipient, onSent, compact = false }: { p
       const r = await api<DeliveryView>("/deliveries", { phoneId, amountCkb: amount, wait, from: "ifeoma" });
       clearTimeout(t1);
       setProgress((p) => [...p, r.state === "Deferred" ? "Held at the post office. Clock read off the channel." : "Sent"]);
+      if (r.recallKey) recallKeys.current.set(r.id, r.recallKey);
       setD(r); onSent?.(r);
     } catch (e) { clearTimeout(t1); setErr((e as Error).message); setProgress([]); }
     finally { setBusy(false); }
@@ -41,7 +43,7 @@ export function SenderPanel({ phoneId, recipient, onSent, compact = false }: { p
   const recall = async () => {
     if (!d) return;
     setBusy(true);
-    try { setD(await api<DeliveryView>(`/deliveries/${d.id}/recall`, {})); } catch (e) { setErr((e as Error).message); }
+    try { setD(await api<DeliveryView>(`/deliveries/${d.id}/recall`, { recallKey: recallKeys.current.get(d.id) })); } catch (e) { setErr((e as Error).message); }
     finally { setBusy(false); }
   };
 

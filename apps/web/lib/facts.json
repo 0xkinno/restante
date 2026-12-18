@@ -1,94 +1,94 @@
 {
-  "generatedAt": "2026-12-18T05:36:54.751Z",
+  "generatedAt": "2026-12-18T06:35:42.336Z",
   "network": "testnet",
   "fnn": "v0.10.1 (d9b6bbd)",
   "stats": {
     "since": 1797570586854,
-    "deliveries": 40,
-    "delivered": 28,
-    "returned": 3,
-    "returnedByClock": 2,
+    "deliveries": 75,
+    "delivered": 53,
+    "returned": 17,
+    "returnedByClock": 16,
     "recalled": 1,
     "refusedLate": 0,
-    "waiting": 9,
+    "waiting": 5,
     "lost": 0,
     "deliveredLate": 0,
     "wakeToLandedMs": {
-      "p50": 1827,
-      "p95": 2072,
-      "n": 28
+      "p50": 1722,
+      "p95": 2071,
+      "n": 53
     },
     "fiberCalls": {
-      "total": 3718,
+      "total": 22245,
       "byMethod": [
         {
           "method": "get_invoice",
-          "c": 1187,
-          "ok": 1155
+          "c": 10629,
+          "ok": 10572
         },
         {
           "method": "list_channels",
-          "c": 806,
-          "ok": 806
+          "c": 4623,
+          "ok": 4623
         },
         {
           "method": "list_peers",
-          "c": 766,
-          "ok": 766
+          "c": 4485,
+          "ok": 4485
         },
         {
           "method": "get_payment",
-          "c": 541,
-          "ok": 540
+          "c": 1705,
+          "ok": 1704
         },
         {
           "method": "send_payment",
-          "c": 217,
-          "ok": 69
-        },
-        {
-          "method": "settle_invoice",
-          "c": 72,
-          "ok": 71
-        },
-        {
-          "method": "new_invoice",
-          "c": 69,
-          "ok": 69
-        },
-        {
-          "method": "connect_peer",
-          "c": 29,
-          "ok": 29
+          "c": 277,
+          "ok": 129
         },
         {
           "method": "node_info",
-          "c": 28,
-          "ok": 27
+          "c": 223,
+          "ok": 222
+        },
+        {
+          "method": "new_invoice",
+          "c": 129,
+          "ok": 129
+        },
+        {
+          "method": "settle_invoice",
+          "c": 123,
+          "ok": 121
+        },
+        {
+          "method": "connect_peer",
+          "c": 33,
+          "ok": 33
         },
         {
           "method": "cancel_invoice",
-          "c": 3,
-          "ok": 3
+          "c": 18,
+          "ok": 17
         }
       ]
     }
   },
   "lastDelivery": {
-    "id": "d_7c05fd5f3e19",
+    "id": "d_7434ab9afc44",
     "state": "Succeeded",
     "amount_ckb": 1,
-    "phone": "guest2",
-    "returns_at": "2026-12-19T05:31Z",
-    "hash": "0x1f0a0992182d..."
+    "phone": "guest1",
+    "returns_at": "2026-12-18T06:50Z",
+    "hash": "0x630254332acb..."
   },
   "clockExample": {
-    "id": "d_7c05fd5f3e19",
-    "createdAt": 1797571919538,
-    "returnAt": 1797658319538,
-    "lastDispatchAt": 1797676319549,
-    "leg1TlcExpiry": 1797691619549,
-    "failBackAt": 1797681959549
+    "id": "d_7434ab9afc44",
+    "createdAt": 1797575170958,
+    "returnAt": 1797576610958,
+    "lastDispatchAt": 1797594610967,
+    "leg1TlcExpiry": 1797609910967,
+    "failBackAt": 1797600250967
   },
   "probes": {
     "plainSendToOffPhone": {
@@ -195,8 +195,22 @@
       ],
       "result": "Two simultaneous wakes and a third mid-flight: one leg 2 payment, delivered once (Succeeded)."
     },
-    "unattended": null,
-    "unattended-land": null
+    "unattended": {
+      "pass": true,
+      "sentAt": "2026-12-18T05:33:25.439Z",
+      "wokeAt": "2026-12-18T06:10:21.020Z",
+      "landedAt": "2026-12-18T06:10:25.756Z",
+      "final": "Succeeded",
+      "result": "Sent with the phone off; a timer woke it 37 minutes later with nobody watching; landed 4.7 s after the wake."
+    },
+    "unattended-land": {
+      "pass": true,
+      "sentAt": "2026-12-18T05:33:25.439Z",
+      "wokeAt": "2026-12-18T06:10:21.020Z",
+      "landedAt": "2026-12-18T06:10:25.756Z",
+      "final": "Succeeded",
+      "result": "Sent with the phone off; a timer woke it 37 minutes later with nobody watching; landed 4.7 s after the wake."
+    }
   },
   "channels": [
     {

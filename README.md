@@ -1,10 +1,8 @@
 <div align="center">
 
-<img src="docs/media/banner.png" alt="Restante: send money to a phone that's switched off" width="100%">
-
 # Restante
 
-**Send money to a phone that's switched off.**
+### Send money to a phone that's switched off.
 
 It waits at a Fiber node like a letter at the post office counter, lands the moment the phone wakes,
 and comes back to the sender if it never does.
@@ -13,7 +11,20 @@ and comes back to the sender if it never does.
 
 [![CI](https://github.com/0xkinno/restante/actions/workflows/ci.yml/badge.svg)](https://github.com/0xkinno/restante/actions/workflows/ci.yml)
 [![Fiber testnet](https://img.shields.io/badge/Fiber-testnet%20%C2%B7%20fnn%20v0.10.1-00655A)](https://www.fiber.world/docs)
+[![Hold invoices](https://img.shields.io/badge/hold%20invoices-two%20legs%2C%20one%20hash-0B1B3A)](#under-the-hood)
+[![Lost](https://img.shields.io/badge/payments%20lost-0-00655A)](PROOF.md)
 [![MIT](https://img.shields.io/badge/licence-MIT-735619)](LICENSE)
+
+<img src="docs/media/banner.jpg" alt="The Restante landing page: an isometric post office of pigeonholes beside the headline 'Send money to a phone that's switched off'" width="100%">
+
+<table>
+  <tr>
+    <td align="center" width="25%"><b><!--fact:stats.delivered-->95<!--/fact--></b><br><sub>delivered to phones that were off</sub></td>
+    <td align="center" width="25%"><b><!--fact:stats.lost-->0<!--/fact--></b><br><sub>payments lost</sub></td>
+    <td align="center" width="25%"><b>0 / <!--fact:counterfactual.sends-->20<!--/fact--> vs <!--fact:counterfactual.restanteDelivered-->20<!--/fact--> / <!--fact:counterfactual.sends-->20<!--/fact--></b><br><sub>plain Fiber vs Restante, phone off</sub></td>
+    <td align="center" width="25%"><b>6</b><br><sub>measured findings about Fiber</sub></td>
+  </tr>
+</table>
 
 </div>
 
@@ -42,12 +53,12 @@ product exists.
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/media/try.png" alt="Try: send 1 CKB to a phone whose Fiber node is stopped" width="100%"><br><sub><b>Try.</b> Send to Mama while her phone's Fiber node is really stopped.</sub></td>
-    <td width="50%"><img src="docs/media/track.png" alt="Track: every state of one delivery with its return clock" width="100%"><br><sub><b>Track.</b> Every state of one delivery, the return clock, the lock and the receipt.</sub></td>
+    <td width="50%"><img src="docs/media/try.jpg" alt="Try: send 1 CKB to a phone whose Fiber node is stopped" width="100%"><br><sub><b>Try.</b> Send to Mama while her phone's Fiber node is really stopped.</sub></td>
+    <td width="50%"><img src="docs/media/track.jpg" alt="Track: every state of one delivery with its return clock" width="100%"><br><sub><b>Track.</b> Every state of one delivery, the return clock, the lock and the receipt.</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="docs/media/post-office.png" alt="The post office: every waiting payment as a pigeonhole" width="100%"><br><sub><b>Post office.</b> Every payment that reached the counter, live from the node.</sub></td>
-    <td width="50%"><img src="docs/media/proof.png" alt="Proof: every number with the run that made it" width="100%"><br><sub><b>Proof.</b> Every number with the raw run that produced it.</sub></td>
+    <td width="50%"><img src="docs/media/post-office.jpg" alt="The post office: every waiting payment as a pigeonhole" width="100%"><br><sub><b>Post office.</b> Every payment that reached the counter, live from the node.</sub></td>
+    <td width="50%"><img src="docs/media/proof.jpg" alt="Proof: every number with the run that made it" width="100%"><br><sub><b>Proof.</b> Every number with the raw run that produced it.</sub></td>
   </tr>
 </table>
 
@@ -96,13 +107,13 @@ sequenceDiagram
   participant I as Ifeoma's wallet
   participant P as Post office (fnn)
   participant N as Mama's node (fnn)
-  M->>M: make secret S, keep it; H = ckb_hash(S)
+  M->>M: make secret S and keep it, H = ckb_hash(S)
   M->>P: register receive slot H (hash only)
   Note over M,N: power cut: phone and node go dark
   I->>P: leg 1: pay a hold invoice on H
   P->>P: Received. Read the TLC expiry off the channel. Deferred
   alt the phone wakes before the return time
-    M->>P: I'm back
+    M->>P: back online
     P->>N: leg 2: hold invoice on the same H, send_payment
     M->>N: settle with S
     N-->>P: Success, preimage S
@@ -129,6 +140,20 @@ return_at         = min(the sender's chosen wait, last_dispatch_at)
 
 It returns the payment at `return_at` and refuses to start leg 2 after `last_dispatch_at`.
 Code: [`packages/post/src/clock.ts`](packages/post/src/clock.ts), with unit tests.
+
+```mermaid
+stateDiagram-v2
+  direction LR
+  [*] --> Addressed: phone registers a hash
+  Addressed --> Deferred: leg 1 held at the post office
+  Deferred --> Dispatching: phone wakes before the last dispatch time
+  Dispatching --> InFlight: leg 2 sent on the same hash
+  InFlight --> SettlingUpstream: phone settles with its secret
+  SettlingUpstream --> Succeeded: leg 1 settled with the same secret
+  Deferred --> Failed: return time, or recall
+  Succeeded --> [*]
+  Failed --> [*]
+```
 
 **A clerk that cannot lose a payment.** Each delivery moves through `Addressed`, `Deferred`,
 `Dispatching`, `InFlight`, `SettlingUpstream` and ends `Succeeded` or `Failed`; the names follow the
@@ -178,12 +203,12 @@ record and [`runs/`](runs/) by `pnpm facts`, and CI fails if they disagree.
 
 | Since launch | |
 |---|---|
-| Deliveries | <!--fact:stats.deliveries-->130<!--/fact--> |
-| Delivered to a phone that was off when it was sent | <!--fact:stats.delivered-->92<!--/fact--> |
-| Returned to the sender | <!--fact:stats.returned-->25<!--/fact--> |
+| Deliveries | <!--fact:stats.deliveries-->143<!--/fact--> |
+| Delivered to a phone that was off when it was sent | <!--fact:stats.delivered-->95<!--/fact--> |
+| Returned to the sender | <!--fact:stats.returned-->30<!--/fact--> |
 | Lost | <!--fact:stats.lost-->0<!--/fact--> |
 | Delivered after its return time | <!--fact:stats.deliveredLate-->0<!--/fact--> |
-| Leg 2 sent to delivered, p50 / p95 | <!--fact:stats.wakeToLandedMs.p50-->1,512<!--/fact--> ms / <!--fact:stats.wakeToLandedMs.p95-->2,055<!--/fact--> ms |
+| Leg 2 sent to delivered, p50 / p95 | <!--fact:stats.wakeToLandedMs.p50-->1,491<!--/fact--> ms / <!--fact:stats.wakeToLandedMs.p95-->2,055<!--/fact--> ms |
 | Power button to delivered, end to end | <!--fact:probes.wakeToLandedMs-->5,332<!--/fact--> ms |
 
 **Supply-band replay.** The phone follows a power schedule built from NERC supply bands: 8 hours a day,

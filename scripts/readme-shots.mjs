@@ -9,13 +9,17 @@ const shots = [
   ["banner", "/", 0], ["try", "/try", 0], ["track", `/track/${delivered}`, 0], ["post-office", "/post-office", 0], ["proof", "/proof", 0],
 ];
 const b = await chromium.launch();
-const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2, reducedMotion: "no-preference" });
+const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2, reducedMotion: "reduce" });
 for (const [name, path] of shots) {
   const p = await ctx.newPage();
   await p.goto(WEB + path, { waitUntil: "networkidle" });
-  // let reveals run, then come back to the top
-  for (let i = 0; i < 6; i++) { await p.mouse.wheel(0, 500); await p.waitForTimeout(120); }
-  await p.evaluate(() => window.scrollTo(0, 0)); await p.waitForTimeout(name === "banner" ? 6200 : 1500);
+  await p.waitForTimeout(1500);
+  if (name === "banner") {
+    // hold the hero loop on the moment Mama's phone has woken and the postmark has landed
+    await p.evaluate(() => { const s = document.getElementById("hero-svg"); s.pauseAnimations(); s.setCurrentTime(8.2); });
+    await p.waitForTimeout(400);
+  }
+  if (await p.evaluate(() => window.scrollY) !== 0) throw new Error(`${name}: page is not at the top`);
   await p.screenshot({ path: `docs/media/${name}.png` });
   console.log(name, path);
   await p.close();

@@ -1,96 +1,176 @@
 {
-  "generatedAt": "2026-12-18T10:49:23.211Z",
+  "generatedAt": "2026-12-18T11:05:18.174Z",
   "network": "testnet",
   "fnn": "v0.10.1 (d9b6bbd)",
   "stats": {
     "since": 1797570586854,
-    "deliveries": 130,
-    "delivered": 92,
-    "returned": 25,
-    "returnedByClock": 23,
-    "recalled": 2,
+    "deliveries": 143,
+    "delivered": 95,
+    "returned": 30,
+    "returnedByClock": 27,
+    "recalled": 3,
     "refusedLate": 0,
-    "waiting": 8,
+    "waiting": 13,
     "lost": 0,
     "deliveredLate": 0,
     "wakeToLandedMs": {
-      "p50": 1512,
+      "p50": 1491,
       "p95": 2055,
-      "n": 92
+      "n": 95
     },
     "fiberCalls": {
-      "total": 34328,
+      "total": 44650,
       "byMethod": [
         {
           "method": "get_invoice",
-          "c": 14799,
-          "ok": 14701
+          "c": 17944,
+          "ok": 17843
         },
         {
           "method": "list_channels",
-          "c": 7841,
-          "ok": 7841
+          "c": 11230,
+          "ok": 11230
         },
         {
           "method": "list_peers",
-          "c": 7615,
-          "ok": 7615
+          "c": 10969,
+          "ok": 10969
         },
         {
           "method": "get_payment",
-          "c": 2831,
-          "ok": 2830
-        },
-        {
-          "method": "send_payment",
-          "c": 374,
-          "ok": 220
+          "c": 3156,
+          "ok": 3155
         },
         {
           "method": "node_info",
-          "c": 367,
-          "ok": 366
+          "c": 430,
+          "ok": 429
+        },
+        {
+          "method": "send_payment",
+          "c": 390,
+          "ok": 236
         },
         {
           "method": "new_invoice",
-          "c": 225,
-          "ok": 225
+          "c": 241,
+          "ok": 241
         },
         {
           "method": "settle_invoice",
-          "c": 201,
-          "ok": 199
+          "c": 207,
+          "ok": 205
         },
         {
           "method": "connect_peer",
-          "c": 43,
-          "ok": 43
+          "c": 46,
+          "ok": 46
         },
         {
           "method": "cancel_invoice",
-          "c": 32,
-          "ok": 30
+          "c": 37,
+          "ok": 35
         }
       ]
     }
   },
   "lastDelivery": {
-    "id": "d_ecb04ac32b01",
+    "id": "d_d0e57471313d",
     "state": "Succeeded",
     "amount_ckb": 1,
-    "phone": "guest1",
-    "returns_at": "2026-12-18T10:49Z",
-    "hash": "0x68c1462b096f..."
+    "phone": "guest2",
+    "returns_at": "2026-12-19T11:03Z",
+    "hash": "0xa882873fcea6..."
   },
   "clockExample": {
-    "id": "d_ecb04ac32b01",
-    "createdAt": 1797590239077,
-    "returnAt": 1797590959077,
-    "lastDispatchAt": 1797608959093,
-    "leg1TlcExpiry": 1797624259093,
-    "failBackAt": 1797614599093
+    "id": "d_d0e57471313d",
+    "createdAt": 1797591803344,
+    "returnAt": 1797678203344,
+    "lastDispatchAt": 1797696203364,
+    "leg1TlcExpiry": 1797711503364,
+    "failBackAt": 1797701843364
   },
   "recent": [
+    {
+      "id": "d_78ef0fccb1ca",
+      "state": "Failed",
+      "reason": "recall",
+      "amountCkb": "1",
+      "phone": "Guest phone 2",
+      "createdAt": 1797591814573,
+      "returnAt": 1797678214573,
+      "updatedAt": 1797591815472
+    },
+    {
+      "id": "d_d0e57471313d",
+      "state": "Succeeded",
+      "reason": null,
+      "amountCkb": "1",
+      "phone": "Guest phone 2",
+      "createdAt": 1797591803344,
+      "returnAt": 1797678203344,
+      "updatedAt": 1797591813312
+    },
+    {
+      "id": "d_d75374fa706a",
+      "state": "Failed",
+      "reason": "clock",
+      "amountCkb": "1",
+      "phone": "Guest phone 1",
+      "createdAt": 1797591038878,
+      "returnAt": 1797591758878,
+      "updatedAt": 1797591760650
+    },
+    {
+      "id": "d_4ae52a5510fc",
+      "state": "Succeeded",
+      "reason": null,
+      "amountCkb": "1",
+      "phone": "Guest phone 3",
+      "createdAt": 1797591692338,
+      "returnAt": 1797678092338,
+      "updatedAt": 1797591701257
+    },
+    {
+      "id": "d_d7d07e2187e4",
+      "state": "Failed",
+      "reason": "clock",
+      "amountCkb": "1",
+      "phone": "Guest phone 1",
+      "createdAt": 1797590839088,
+      "returnAt": 1797591559088,
+      "updatedAt": 1797591561972
+    },
+    {
+      "id": "d_5e352f7ef82d",
+      "state": "Succeeded",
+      "reason": null,
+      "amountCkb": "1",
+      "phone": "Guest phone 2",
+      "createdAt": 1797591525675,
+      "returnAt": 1797677925675,
+      "updatedAt": 1797591533655
+    },
+    {
+      "id": "d_3bbf961fb083",
+      "state": "Failed",
+      "reason": "clock",
+      "amountCkb": "1",
+      "phone": "Guest phone 1",
+      "createdAt": 1797590639276,
+      "returnAt": 1797591359276,
+      "updatedAt": 1797591360459
+    },
+    {
+      "id": "d_e2f044e432f9",
+      "state": "Failed",
+      "reason": "clock",
+      "amountCkb": "1",
+      "phone": "Guest phone 1",
+      "createdAt": 1797590580446,
+      "returnAt": 1797591300446,
+      "updatedAt": 1797591303302
+    },
     {
       "id": "d_ecb04ac32b01",
       "state": "Succeeded",
@@ -250,86 +330,6 @@
       "createdAt": 1797578431590,
       "returnAt": 1797579871590,
       "updatedAt": 1797588139186
-    },
-    {
-      "id": "d_c599ee94c94b",
-      "state": "Failed",
-      "reason": "clock",
-      "amountCkb": "1",
-      "phone": "Guest phone 1",
-      "createdAt": 1797578331995,
-      "returnAt": 1797579051995,
-      "updatedAt": 1797588139171
-    },
-    {
-      "id": "d_c74af6d5ed09",
-      "state": "Failed",
-      "reason": "clock",
-      "amountCkb": "1",
-      "phone": "Guest phone 1",
-      "createdAt": 1797578131602,
-      "returnAt": 1797578851602,
-      "updatedAt": 1797588139165
-    },
-    {
-      "id": "d_b3575435155b",
-      "state": "Failed",
-      "reason": "clock",
-      "amountCkb": "1",
-      "phone": "Guest phone 1",
-      "createdAt": 1797578231794,
-      "returnAt": 1797579671794,
-      "updatedAt": 1797588139158
-    },
-    {
-      "id": "d_137a09215baf",
-      "state": "Succeeded",
-      "reason": null,
-      "amountCkb": "1",
-      "phone": "Guest phone 1",
-      "createdAt": 1797578031995,
-      "returnAt": 1797579471995,
-      "updatedAt": 1797578033299
-    },
-    {
-      "id": "d_45671d210e98",
-      "state": "Succeeded",
-      "reason": null,
-      "amountCkb": "1",
-      "phone": "Guest phone 1",
-      "createdAt": 1797577931802,
-      "returnAt": 1797578651802,
-      "updatedAt": 1797577933025
-    },
-    {
-      "id": "d_44af1ef5bad4",
-      "state": "Succeeded",
-      "reason": null,
-      "amountCkb": "1",
-      "phone": "Guest phone 1",
-      "createdAt": 1797577831596,
-      "returnAt": 1797579271596,
-      "updatedAt": 1797577832788
-    },
-    {
-      "id": "d_cea283306d91",
-      "state": "Succeeded",
-      "reason": null,
-      "amountCkb": "1",
-      "phone": "Guest phone 1",
-      "createdAt": 1797577432002,
-      "returnAt": 1797578872002,
-      "updatedAt": 1797577819066
-    },
-    {
-      "id": "d_1e85b6d3ff81",
-      "state": "Succeeded",
-      "reason": null,
-      "amountCkb": "1",
-      "phone": "Guest phone 1",
-      "createdAt": 1797577531595,
-      "returnAt": 1797578251595,
-      "updatedAt": 1797577819066
     }
   ],
   "probes": {

@@ -1,6 +1,6 @@
 // The verifier. Runs in the browser on /verify and in CI: given a delivery's public record, it recomputes
 // the hash from the revealed secret and the return clock from the recorded TLC expiry.
-import { paymentHash, type Hex } from "@restante/fiber";
+import { paymentHash, type Hex } from "@restante/fiber/hash";
 import { clock } from "./clock.ts";
 
 export interface PublicRecord {

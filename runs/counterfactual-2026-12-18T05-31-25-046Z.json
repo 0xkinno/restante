@@ -1,0 +1,237 @@
+{
+  "startedAt": "2026-12-18T05:31:10.595Z",
+  "phoneNode": "guest3",
+  "n": 20,
+  "plain": [
+    {
+      "status": "Failed",
+      "error": "Build payment route error: Failed to build route, PathFind error: no path found",
+      "ms": 533
+    },
+    {
+      "status": "Rejected",
+      "error": "send_payment: Send payment error: Failed to build route, PathFind error: no path found",
+      "ms": 3
+    },
+    {
+      "status": "Rejected",
+      "error": "send_payment: Send payment error: Failed to build route, PathFind error: no path found",
+      "ms": 3
+    },
+    {
+      "status": "Rejected",
+      "error": "send_payment: Send payment error: Failed to build route, PathFind error: no path found",
+      "ms": 2
+    },
+    {
+      "status": "Rejected",
+      "error": "send_payment: Send payment error: Failed to build route, PathFind error: no path found",
+      "ms": 2
+    },
+    {
+      "status": "Rejected",
+      "error": "send_payment: Send payment error: Failed to build route, PathFind error: no path found",
+      "ms": 2
+    },
+    {
+      "status": "Rejected",
+      "error": "send_payment: Send payment error: Failed to build route, PathFind error: no path found",
+      "ms": 2
+    },
+    {
+      "status": "Rejected",
+      "error": "send_payment: Send payment error: Failed to build route, PathFind error: no path found",
+      "ms": 2
+    },
+    {
+      "status": "Rejected",
+      "error": "send_payment: Send payment error: Failed to build route, PathFind error: no path found",
+      "ms": 2
+    },
+    {
+      "status": "Rejected",
+      "error": "send_payment: Send payment error: Failed to build route, PathFind error: no path found",
+      "ms": 2
+    },
+    {
+      "status": "Rejected",
+      "error": "send_payment: Send payment error: Failed to build route, PathFind error: no path found",
+      "ms": 2
+    },
+    {
+      "status": "Rejected",
+      "error": "send_payment: Send payment error: Failed to build route, PathFind error: no path found",
+      "ms": 2
+    },
+    {
+      "status": "Rejected",
+      "error": "send_payment: Send payment error: Failed to build route, PathFind error: no path found",
+      "ms": 2
+    },
+    {
+      "status": "Rejected",
+      "error": "send_payment: Send payment error: Failed to build route, PathFind error: no path found",
+      "ms": 3
+    },
+    {
+      "status": "Rejected",
+      "error": "send_payment: Send payment error: Failed to build route, PathFind error: no path found",
+      "ms": 2
+    },
+    {
+      "status": "Rejected",
+      "error": "send_payment: Send payment error: Failed to build route, PathFind error: no path found",
+      "ms": 3
+    },
+    {
+      "status": "Rejected",
+      "error": "send_payment: Send payment error: Failed to build route, PathFind error: no path found",
+      "ms": 2
+    },
+    {
+      "status": "Rejected",
+      "error": "send_payment: Send payment error: Failed to build route, PathFind error: no path found",
+      "ms": 2
+    },
+    {
+      "status": "Rejected",
+      "error": "send_payment: Send payment error: Failed to build route, PathFind error: no path found",
+      "ms": 3
+    },
+    {
+      "status": "Rejected",
+      "error": "send_payment: Send payment error: Failed to build route, PathFind error: no path found",
+      "ms": 2
+    }
+  ],
+  "restante": [
+    {
+      "id": "d_f00855400a1c",
+      "state": "Succeeded",
+      "reason": null,
+      "leg1Settled": null
+    },
+    {
+      "id": "d_529bd2398fae",
+      "state": "Succeeded",
+      "reason": null,
+      "leg1Settled": null
+    },
+    {
+      "id": "d_e28ff776d498",
+      "state": "Succeeded",
+      "reason": null,
+      "leg1Settled": null
+    },
+    {
+      "id": "d_0d2c8a9841ed",
+      "state": "Succeeded",
+      "reason": null,
+      "leg1Settled": null
+    },
+    {
+      "id": "d_96c6cda25a70",
+      "state": "Succeeded",
+      "reason": null,
+      "leg1Settled": null
+    },
+    {
+      "id": "d_929621ce1ffd",
+      "state": "Succeeded",
+      "reason": null,
+      "leg1Settled": null
+    },
+    {
+      "id": "d_73f3d97850dc",
+      "state": "Succeeded",
+      "reason": null,
+      "leg1Settled": null
+    },
+    {
+      "id": "d_c90e8937149b",
+      "state": "Succeeded",
+      "reason": null,
+      "leg1Settled": null
+    },
+    {
+      "id": "d_d720fc2edf58",
+      "state": "Succeeded",
+      "reason": null,
+      "leg1Settled": null
+    },
+    {
+      "id": "d_55bddd4bd85c",
+      "state": "Succeeded",
+      "reason": null,
+      "leg1Settled": null
+    },
+    {
+      "id": "d_92d9729ba8a1",
+      "state": "Succeeded",
+      "reason": null,
+      "leg1Settled": null
+    },
+    {
+      "id": "d_e9a8dc116c72",
+      "state": "Succeeded",
+      "reason": null,
+      "leg1Settled": null
+    },
+    {
+      "id": "d_0e1e89a1c698",
+      "state": "Succeeded",
+      "reason": null,
+      "leg1Settled": null
+    },
+    {
+      "id": "d_3a036972c53f",
+      "state": "Succeeded",
+      "reason": null,
+      "leg1Settled": null
+    },
+    {
+      "id": "d_c81f26bc5cb4",
+      "state": "Succeeded",
+      "reason": null,
+      "leg1Settled": null
+    },
+    {
+      "id": "d_c62505144f04",
+      "state": "Succeeded",
+      "reason": null,
+      "leg1Settled": null
+    },
+    {
+      "id": "d_72052a4893b7",
+      "state": "Succeeded",
+      "reason": null,
+      "leg1Settled": null
+    },
+    {
+      "id": "d_989e45ca5f02",
+      "state": "Succeeded",
+      "reason": null,
+      "leg1Settled": null
+    },
+    {
+      "id": "d_d6b8f4037c69",
+      "state": "Succeeded",
+      "reason": null,
+      "leg1Settled": null
+    },
+    {
+      "id": "d_c297728577e6",
+      "state": "Succeeded",
+      "reason": null,
+      "leg1Settled": null
+    }
+  ],
+  "wakeToAllSettledMs": 5677,
+  "summary": {
+    "sends": 20,
+    "plainDelivered": 0,
+    "restanteDelivered": 20,
+    "plainError": "Build payment route error: Failed to build route, PathFind error: no path found",
+    "wakeToAllSettledMs": 5677
+  }
+}

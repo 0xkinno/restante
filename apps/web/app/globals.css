@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+/* ---------- Tokens (DESIGN.md) ---------- */
+:root {
+  --paper: #F3EFE6;
+  --paper-2: #E9E3D6;
+  --paper-3: #DDD5C4;
+  --ink: #0B1B3A;
+  --ink-2: #4A5670;
+  --fiber: #007E6D;          /* text-safe on paper (4.6:1); the glow uses --fiber-glow */
+  --fiber-glow: #00C2A8;
+  --postmark: #C23A22;
+  --brass: #8E6C28;
+  --brass-glow: #B08A3E;
+  --rule: color-mix(in oklab, var(--ink) 14%, transparent);
+  --rule-strong: color-mix(in oklab, var(--ink) 28%, transparent);
+  --shadow: 0 1px 0 color-mix(in oklab, var(--ink) 6%, transparent), 0 18px 50px -30px color-mix(in oklab, var(--ink) 40%, transparent);
+  --glow: 0 0 0 1px color-mix(in oklab, var(--fiber-glow) 40%, transparent), 0 10px 40px -10px color-mix(in oklab, var(--fiber-glow) 55%, transparent);
+  --font-display: var(--font-instrument), "Times New Roman", serif;
+  --font-sans: var(--font-geist-sans), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  --paper: #0A1426;
+  --paper-2: #0F1C33;
+  --paper-3: #16284A;
+  --ink: #E9E4D8;
+  --ink-2: #97A3BA;
+  --fiber: #2EF2D0;
+  --fiber-glow: #2EF2D0;
+  --postmark: #FF6A4D;
+  --brass: #D8B46A;
+  --brass-glow: #D8B46A;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-paper-3: var(--paper-3);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-fiber: var(--fiber);
+  --color-postmark: var(--postmark);
+  --color-brass: var(--brass);
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+}
+
+html { background: var(--paper); color: var(--ink); -webkit-text-size-adjust: 100%; }
+body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.55;
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+/* paper grain over everything, 3.5% */
+body::before {
+  content: "";
+  position: fixed; inset: 0; pointer-events: none; z-index: 60; opacity: .035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+[data-theme="dark"] body::before { opacity: .05; mix-blend-mode: screen; }
+
+::selection { background: color-mix(in oklab, var(--fiber-glow) 35%, transparent); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--fiber); outline-offset: 3px; border-radius: 6px; }
+
+.display { font-family: var(--font-display); font-weight: 400; line-height: 1.06; letter-spacing: -0.01em; }
+.label { font-family: var(--font-mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); }
+.mono { font-family: var(--font-mono); font-feature-settings: "zero" 1; }
+.rule { border-color: var(--rule); }
+.hairline { box-shadow: inset 0 0 0 1px var(--rule); }
+
+.card {
+  background: var(--paper-2);
+  border: 1px solid var(--rule);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+/* stamp perforation on the edges of envelopes and receipts */
+.perforated {
+  --p: 7px;
+  -webkit-mask: radial-gradient(circle at var(--p) var(--p), transparent 3px, #000 3.5px) calc(var(--p) * -1) calc(var(--p) * -1) / calc(var(--p) * 2) calc(var(--p) * 2) round;
+  mask: radial-gradient(circle at var(--p) var(--p), transparent 3px, #000 3.5px) calc(var(--p) * -1) calc(var(--p) * -1) / calc(var(--p) * 2) calc(var(--p) * 2) round;
+}
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  min-height: 44px; padding: 0 1.15rem; border-radius: 12px;
+  font-weight: 500; font-size: 15px; transition: transform .15s ease, box-shadow .2s ease, background .2s ease;
+  border: 1px solid var(--rule-strong);
+  cursor: pointer;
+}
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.btn-primary { background: var(--ink); color: var(--paper); border-color: transparent; box-shadow: var(--glow); }
+.btn-primary:hover { box-shadow: 0 0 0 1px color-mix(in oklab, var(--fiber-glow) 70%, transparent), 0 14px 48px -10px color-mix(in oklab, var(--fiber-glow) 75%, transparent); }
+.btn-ghost { background: transparent; color: var(--ink); }
+.btn-ghost:hover { background: color-mix(in oklab, var(--ink) 6%, transparent); }
+.btn-danger { background: transparent; color: var(--postmark); border-color: color-mix(in oklab, var(--postmark) 45%, transparent); }
+
+.chip {
+  display: inline-flex; align-items: center; gap: .4rem; height: 28px; padding: 0 .6rem; border-radius: 8px;
+  font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase;
+  border: 1px solid var(--rule-strong); color: var(--ink-2);
+}
+.dot { width: 7px; height: 7px; border-radius: 99px; background: currentColor; display: inline-block; }
+.live-dot { color: var(--fiber); box-shadow: 0 0 0 0 color-mix(in oklab, var(--fiber-glow) 60%, transparent); animation: pulse 2s infinite; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--fiber-glow) 55%, transparent); } 70% { box-shadow: 0 0 0 8px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+.caret { display: inline-block; width: .55em; height: 1em; background: var(--fiber); vertical-align: -0.12em; animation: blink 1.1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+.dash-flow { stroke-dasharray: 2 6; animation: dash 1.6s linear infinite; }
+@keyframes dash { to { stroke-dashoffset: -32; } }
+.float { animation: float 6s ease-in-out infinite; }
+@keyframes float { 50% { transform: translateY(-6px); } }
+
+input[type="range"] { accent-color: var(--fiber); }
+.field {
+  width: 100%; min-height: 48px; padding: 0 .9rem; border-radius: 12px; border: 1px solid var(--rule-strong);
+  background: var(--paper); color: var(--ink); font: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dash-flow, .float, .live-dot, .caret { animation: none !important; }
+  * { scroll-behavior: auto !important; }
+}

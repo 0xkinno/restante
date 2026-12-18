@@ -1,0 +1,169 @@
+{
+  "generatedAt": "2026-12-18T05:20:28.546Z",
+  "network": "testnet",
+  "fnn": "v0.10.1 (d9b6bbd)",
+  "stats": {
+    "since": 1797570586854,
+    "deliveries": 7,
+    "delivered": 5,
+    "returned": 1,
+    "returnedByClock": 0,
+    "recalled": 1,
+    "refusedLate": 0,
+    "waiting": 1,
+    "lost": 0,
+    "deliveredLate": 0,
+    "wakeToLandedMs": {
+      "p50": 1280,
+      "p95": 2769,
+      "n": 5
+    },
+    "fiberCalls": {
+      "total": 822,
+      "byMethod": [
+        {
+          "method": "get_invoice",
+          "c": 212,
+          "ok": 203
+        },
+        {
+          "method": "send_payment",
+          "c": 160,
+          "ok": 13
+        },
+        {
+          "method": "get_payment",
+          "c": 148,
+          "ok": 147
+        },
+        {
+          "method": "list_channels",
+          "c": 128,
+          "ok": 128
+        },
+        {
+          "method": "list_peers",
+          "c": 121,
+          "ok": 121
+        },
+        {
+          "method": "connect_peer",
+          "c": 19,
+          "ok": 19
+        },
+        {
+          "method": "new_invoice",
+          "c": 13,
+          "ok": 13
+        },
+        {
+          "method": "settle_invoice",
+          "c": 10,
+          "ok": 10
+        },
+        {
+          "method": "node_info",
+          "c": 10,
+          "ok": 9
+        },
+        {
+          "method": "cancel_invoice",
+          "c": 1,
+          "ok": 1
+        }
+      ]
+    }
+  },
+  "lastDelivery": {
+    "id": "d_a5ea786e945e",
+    "state": "Succeeded",
+    "amount_ckb": 1,
+    "phone": "guest2",
+    "returns_at": "2026-12-19T05:15Z",
+    "hash": "0x47f522ffd6c8..."
+  },
+  "clockExample": {
+    "id": "d_a5ea786e945e",
+    "createdAt": 1797570937537,
+    "returnAt": 1797657337537,
+    "lastDispatchAt": 1797675337548,
+    "leg1TlcExpiry": 1797690637548,
+    "failBackAt": 1797680977548
+  },
+  "probes": {
+    "plainSendToOffPhone": {
+      "accepted": true,
+      "finalStatus": "Failed",
+      "error": "Build payment route error: Failed to build route, PathFind error: no path found",
+      "ms": 517
+    },
+    "measuredExpiryMinusRequestedMs": 14400011,
+    "sameHashTwoNodes": true,
+    "leg1SettleMs": 267,
+    "postLearnedPreimage": true,
+    "postRestart": {
+      "restartToRpcMs": 4909,
+      "statusAfterRestart": [
+        "Received",
+        "Received",
+        "Received"
+      ],
+      "finalStates": [
+        "Succeeded",
+        "Succeeded",
+        "Succeeded"
+      ]
+    },
+    "wakeToLandedMs": 5332,
+    "wakeToLeg2SentMs": 4777
+  },
+  "failBack": null,
+  "counterfactual": null,
+  "replay": null,
+  "breaks": {
+    "never-wakes": null,
+    "late-wake": null,
+    "post-restart": null,
+    "wrong-secret": null,
+    "double-wake": null,
+    "unattended": null
+  },
+  "channels": [
+    {
+      "from": "ifeoma",
+      "to": "post",
+      "ckb": 3000,
+      "link": "https://pudge.explorer.nervos.org/transaction/0x4a3758298e0d80723c5b42e2206939ba5cc9d697c7784cd8aae6bf47c5ddc890"
+    },
+    {
+      "from": "sender2",
+      "to": "post",
+      "ckb": 3000,
+      "link": "https://pudge.explorer.nervos.org/transaction/0x8abf2aee2115f98ccaea1d7a97d1af56c3af4f264068b84eb7b645bfb939f1f8"
+    },
+    {
+      "from": "post",
+      "to": "mama",
+      "ckb": 3000,
+      "link": "https://pudge.explorer.nervos.org/transaction/0x30d5b64083e665a53acba78a4909ff6c64828cdee17bc94c732b46b10f3f44d2"
+    },
+    {
+      "from": "post",
+      "to": "guest1",
+      "ckb": 1500,
+      "link": "https://pudge.explorer.nervos.org/transaction/0xf6d0ba54044ce00b6fefd57801ae2a72f06f3b8b48c9650373538b4d1a3dac04"
+    },
+    {
+      "from": "post",
+      "to": "guest2",
+      "ckb": 1500,
+      "link": "https://pudge.explorer.nervos.org/transaction/0x149c810b7bc28dc1226ad830e67db03e80ca838da0b8ed76b423044f326d76e6"
+    },
+    {
+      "from": "post",
+      "to": "guest3",
+      "ckb": 1500,
+      "link": "https://pudge.explorer.nervos.org/transaction/0xf33a8bb5ec88fdbcf79f3ec7a7016470e6e17bb8933f6654c6019df07a1401af"
+    }
+  ]
+}

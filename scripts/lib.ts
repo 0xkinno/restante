@@ -2,7 +2,9 @@
 import { newSecret, paymentHash, type Hex } from "@restante/fiber";
 import { writeFileSync, mkdirSync } from "node:fs";
 export const API = process.env.API ?? "http://127.0.0.1:8790";
-export const ADMIN = process.env.RESTANTE_ADMIN_TOKEN ?? "";
+import { existsSync, readFileSync } from "node:fs";
+export const ROOT0 = new URL("..", import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1");
+export const ADMIN = process.env.RESTANTE_ADMIN_TOKEN ?? (existsSync(ROOT0 + ".secrets/admin") ? readFileSync(ROOT0 + ".secrets/admin", "utf8").trim() : "");
 export const ROOT = new URL("..", import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1");
 export const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
@@ -21,7 +23,9 @@ export async function api<T = any>(path: string, body?: unknown): Promise<T> {
 export async function newPhone(prefer?: string, count = 20) {
   const secrets = Array.from({ length: count }, () => newSecret());
   const byHash = new Map<string, Hex>(secrets.map((s) => [paymentHash(s), s]));
-  const ph = await api<{ id: string; node: string }>("/phones", { hash_list: [...byHash.keys()], prefer, label: "script" });
+  const all = [...byHash.keys()];
+  const ph = await api<{ id: string; node: string }>("/phones", { hash_list: all.slice(0, 20), prefer, label: "script" });
+  for (let i = 20; i < all.length; i += 20) await api(`/phones/${ph.id}/slots`, { hash_list: all.slice(i, i + 20) });
   return { ...ph, secretFor: (h: string) => byHash.get(h.toLowerCase())! };
 }
 

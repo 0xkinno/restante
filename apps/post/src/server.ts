@@ -6,14 +6,16 @@ import { feeFor, ckbToShannons, shannonsToCkb, isHash32, type Hex } from "@resta
 import { Relay, planLeg1, failBackAt, FINAL, MIN, HOUR, DAY, transition, type Delivery } from "@restante/relay";
 import { db, getMeta, setMeta, saveDelivery, getDelivery, activeDeliveries, deliveriesFor, recentDeliveries, backup } from "./db.ts";
 import { io, rpc, post, currency, phoneLink, dialPhone, forgetOnline, faultOn, pubkeyOf } from "./io.ts";
-import { topology, startNode, stopNode, waitRpc, rpcAlive, sleep } from "./nodes.ts";
+import { topology, startNode, stopNode, waitRpc, rpcAlive, sleep, ROOT } from "./nodes.ts";
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import { bus } from "./bus.ts";
 
 const PORT = Number(process.env.PORT ?? process.env.POST_PORT ?? 8790);
 const HOST = process.env.HOST ?? "127.0.0.1";
 const FEE_BPS = Number(process.env.RESTANTE_FEE_BPS ?? 50);
 const DAILY_CAP = ckbToShannons(process.env.RESTANTE_DAILY_CAP_CKB ?? "2000");
-const ADMIN = process.env.RESTANTE_ADMIN_TOKEN ?? "";
+const ADMIN = process.env.RESTANTE_ADMIN_TOKEN ?? (existsSync(join(ROOT, ".secrets/admin")) ? readFileSync(join(ROOT, ".secrets/admin"), "utf8").trim() : "");
 const PHONE_NODES = topology.nodes.filter((n) => n.role === "phone").map((n) => n.name);
 const SENDERS = topology.nodes.filter((n) => n.role === "sender").map((n) => n.name);
 const LABELS: Record<string, string> = { mama: "Mama", guest1: "Guest phone 1", guest2: "Guest phone 2", guest3: "Guest phone 3" };
@@ -283,7 +285,7 @@ async function route(req: IncomingMessage, res: ServerResponse) {
     db.prepare("UPDATE phones SET last_seen = ? WHERE id = ?").run(Date.now(), ph.id);
     const link = await phoneLink(ph.node);
     const free = (db.prepare("SELECT COUNT(*) c FROM slots WHERE phone_id = ? AND used = 0").get(ph.id) as { c: number }).c;
-    return send(res, 200, { id: ph.id, node: ph.node, label: LABELS[ph.node] ?? ph.label, on: link.process, online: link.ready, wantsOn: wantsOn(ph.node), link, slotsLeft: free, powering: powerOps.has(ph.node) });
+    return send(res, 200, { id: ph.id, node: ph.node, label: LABELS[ph.node] ?? ph.label, on: wantsOn(ph.node) || link.process, online: link.ready, wantsOn: wantsOn(ph.node), link, slotsLeft: free, powering: powerOps.has(ph.node) });
   }
   if (method === "POST" && (mm = m(/^\/phones\/([\w-]+)\/slots$/))) {
     const ph = getPhone(mm[1]); if (!ph) throw new HttpError(404, "no such phone");

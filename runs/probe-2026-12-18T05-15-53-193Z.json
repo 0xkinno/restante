@@ -1,0 +1,43 @@
+{
+  "startedAt": "2026-12-18T05:15:29.474Z",
+  "phoneNode": "guest2",
+  "P1": {
+    "accepted": true,
+    "finalStatus": "Failed",
+    "error": "Build payment route error: Failed to build route, PathFind error: no path found",
+    "ms": 517
+  },
+  "P2": {
+    "requestedFinalExpiryDeltaMs": 105300000,
+    "createdAt": 1797570930893,
+    "measuredExpiry": 1797690630904,
+    "measuredMinusRequestedMs": 14400011
+  },
+  "P4": {
+    "postInvoice": "Received",
+    "phoneInvoice": "Received",
+    "sameHash": true
+  },
+  "P5": {
+    "postLearnedPreimage": true,
+    "leg1SettleMs": 267
+  },
+  "P7": {
+    "wakeToLeg2SentMs": 4777,
+    "wakeToLandedMs": 5332,
+    "deliveryId": "d_ac3b8d90cd96"
+  },
+  "P6": {
+    "restartToRpcMs": 4909,
+    "statusAfterRestart": [
+      "Received",
+      "Received",
+      "Received"
+    ],
+    "finalStates": [
+      "Succeeded",
+      "Succeeded",
+      "Succeeded"
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "startedAt": "2026-12-18T05:31:53.623Z",
+  "phoneNode": "mama",
+  "summary": {
+    "pass": true,
+    "minutes": 60,
+    "finals": [
+      "Failed",
+      "Failed",
+      "Failed"
+    ],
+    "lagsMs": [
+      2029,
+      1889,
+      1010
+    ],
+    "result": "Left alone for 60 minutes with the phone off: all 3 came back on time (worst 2.0 s after the return time), no human action."
+  }
+}

@@ -27,7 +27,10 @@ for (const vp of VIEWPORTS) {
       page.on("console", (m) => { if (m.type() === "error") errors.push(m.text().slice(0, 200)); });
       page.on("pageerror", (e) => errors.push(String(e).slice(0, 200)));
       await page.goto(WEB + path, { waitUntil: "networkidle", timeout: 60_000 }).catch((e) => errors.push("goto " + e.message));
-      await page.waitForTimeout(1200);
+      await page.waitForTimeout(800);
+      // scroll through so in-view reveals run, as they do for a reader
+      await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += innerHeight / 2) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 120)); } scrollTo(0, 0); });
+      await page.waitForTimeout(700);
       const m = await page.evaluate(() => {
         const box = (el) => { const r = el.getBoundingClientRect(); return { x: r.x, y: r.y + scrollY, w: r.width, h: r.height }; };
         const vis = (el) => { const s = getComputedStyle(el); const r = el.getBoundingClientRect(); return s.display !== "none" && s.visibility !== "hidden" && r.width > 0 && r.height > 0; };

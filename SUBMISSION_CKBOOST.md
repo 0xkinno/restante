@@ -3,7 +3,7 @@
 Draft answers for the CKBoost quests, field by field, in the order the form shows them (read from the
 live campaign page on 18 Dec 2026). The form says: "Do not submit unedited AI generated content." Read
 each answer and rewrite it in your own words before pasting. Kinnoski submits; nothing here is submitted
-automatically. Links: live app `https://restante.vercel.app` (confirm after deploy), repository
+automatically. Links: live app `https://restante-nu.vercel.app` (deployed), repository
 `https://github.com/0xkinno/restante`, film `FILM_URL` (add when published).
 
 ## Quest 2: Share your project details (15 fields)
@@ -120,7 +120,7 @@ switched on, delivered; then a return and a refused wrong secret. Mocked parts a
 recipient nodes, demo sender wallets, compressed time in the replay.
 
 ### 3. Hosted demo and testing instructions
-https://restante.vercel.app/try. Press Send 1 CKB while Mama's phone is off, then press the phone's side
+https://restante-nu.vercel.app/try. Press Send 1 CKB while Mama's phone is off, then press the phone's side
 button. To see a return, switch the phone off, send, press Recall. To be the recipient on your own phone,
 open /phone/new. To check a delivery, open /verify. Everything is on Fiber testnet.
 

@@ -30,12 +30,13 @@ function Vignette({ kind }: { kind: "key" | "hold" | "land" }) {
     <svg viewBox="0 0 240 120" className="mb-5 h-auto w-full" aria-hidden>
       <rect x="1" y="1" width="238" height="118" rx="12" fill="var(--paper)" stroke="var(--rule)" />
       {kind === "key" && (<g>
+        <g transform="translate(-44 0)">
         <rect x="88" y="16" width="64" height="92" rx="10" fill="var(--ink)" />
         <rect x="94" y="26" width="52" height="70" rx="4" fill="color-mix(in oklab, var(--fiber-glow) 35%, var(--paper))" />
         <circle cx="114" cy="58" r="9" fill="none" stroke="var(--ink)" strokeWidth="2.5" /><path d="M121 62l14 8M130 67l-3 5M134 70l-3 5" stroke="var(--ink)" strokeWidth="2.5" strokeLinecap="round" />
-        <text x="164" y="44" className="mono" fontSize="10" fill="var(--ink-2)">secret: stays</text>
-        <text x="164" y="80" className="mono" fontSize="10" fill="var(--fiber)">hash: leaves</text>
-        <path d="M150 76 h12" stroke="var(--fiber)" strokeDasharray="2 4" />
+        </g>
+        <text x="124" y="48" className="mono" fontSize="10" fill="var(--ink-2)">secret: stays</text>
+        <text x="124" y="80" className="mono" fontSize="10" fill="var(--fiber)">hash: leaves</text>
       </g>)}
       {kind === "hold" && (<g>
         {[0, 1, 2, 3].map((i) => <rect key={i} x={48 + i * 38} y="40" width="30" height="30" rx="4" fill={i === 2 ? "var(--fiber-glow)" : "var(--paper-2)"} stroke="var(--ink)" />)}
@@ -61,7 +62,7 @@ export default function Home() {
       <SmoothScroll />
       {/* HERO */}
       <section className="relative mx-auto max-w-[1280px] px-5 pb-10 pt-10 md:px-8 md:pt-16">
-        <div aria-hidden className="pointer-events-none absolute right-[-10%] top-[-10%] h-[620px] w-[720px] rounded-full opacity-60 blur-3xl"
+        <div aria-hidden className="pointer-events-none absolute right-0 top-[-10%] h-[620px] w-[min(720px,100%)] rounded-full opacity-60 blur-3xl"
           style={{ background: "radial-gradient(closest-side, color-mix(in oklab, var(--fiber-glow) 22%, transparent), transparent)" }} />
         <div className="relative grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
           <div className="relative z-10">

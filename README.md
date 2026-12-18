@@ -1,6 +1,6 @@
 # Restante
 
-[![Live](https://img.shields.io/badge/live-restante-007E6D)](https://restante.vercel.app)
+[![Live](https://img.shields.io/badge/live-restante-007E6D)](https://restante-nu.vercel.app)
 [![CI](https://github.com/0xkinno/restante/actions/workflows/ci.yml/badge.svg)](https://github.com/0xkinno/restante/actions/workflows/ci.yml)
 [![MIT](https://img.shields.io/badge/licence-MIT-8E6C28)](LICENSE)
 [![Fiber testnet](https://img.shields.io/badge/Fiber-testnet-C23A22)](https://www.fiber.world/docs)
@@ -16,12 +16,12 @@ back, and returns to the sender if it never does.
 
 | | |
 |---|---|
-| Live app | https://restante.vercel.app |
-| Try it in 60 seconds | https://restante.vercel.app/try |
+| Live app | https://restante-nu.vercel.app |
+| Try it in 60 seconds | https://restante-nu.vercel.app/try |
 | Film | `NEXT_PUBLIC_FILM_URL` (added when published) |
-| The post office, live | https://restante.vercel.app/post-office |
-| Proof | https://restante.vercel.app/proof |
-| Verify a delivery in your browser | https://restante.vercel.app/verify |
+| The post office, live | https://restante-nu.vercel.app/post-office |
+| Proof | https://restante-nu.vercel.app/proof |
+| Verify a delivery in your browser | https://restante-nu.vercel.app/verify |
 | API health and stats | `<API>/health`, `<API>/stats` (the API address is in the live app's footer) |
 | Submission | CKBoost, Show Me the Use Case: Fiber Network Product Hackathon |
 
@@ -69,15 +69,15 @@ No AI decides anything here. Code computes the clock; the phone holds the key.
 
 ## Explore in 2 minutes
 
-1. **60 seconds.** Open [/try](https://restante.vercel.app/try). Mama's phone is off: its Fiber node is
+1. **60 seconds.** Open [/try](https://restante-nu.vercel.app/try). Mama's phone is off: its Fiber node is
    really stopped. Press **Send 1 CKB**. The receipt says "Waiting for Mama" with the return time. Press
    the phone's side button. Watch it boot, the post office send, and the envelope open: Delivered.
 2. Switch the phone off, send another and press **Recall**. It comes back.
-3. Open [/verify](https://restante.vercel.app/verify), pick a delivery, and your browser recomputes
+3. Open [/verify](https://restante-nu.vercel.app/verify), pick a delivery, and your browser recomputes
    `ckb_hash(secret) == payment_hash` and the return clock.
-4. Be the recipient yourself: open [/phone/new](https://restante.vercel.app/phone/new) on your phone. The
+4. Be the recipient yourself: open [/phone/new](https://restante-nu.vercel.app/phone/new) on your phone. The
    secrets are made in your browser and never leave it.
-5. Open [/proof](https://restante.vercel.app/proof) for every number below, with its raw run.
+5. Open [/proof](https://restante-nu.vercel.app/proof) for every number below, with its raw run.
 
 ## How it works
 
@@ -245,7 +245,7 @@ direct channels there is no routing fee.
 Fault switch for the API: `RESTANTE_FAULT=late-dispatch` (the clerk believes it is too late to send and
 must return instead), `wrong-secret` (the clerk tries to settle with a wrong secret; the node refuses),
 `slow-wake` (leg 2 is delayed 20 s), `kill-post` (the API exits 45 s after start). Results of each run
-are on [/proof](https://restante.vercel.app/proof) and in `runs/break-*.json`.
+are on [/proof](https://restante-nu.vercel.app/proof) and in `runs/break-*.json`.
 
 ## What is real and what is not
 
@@ -272,13 +272,13 @@ are on [/proof](https://restante.vercel.app/proof) and in `runs/break-*.json`.
   inside the app; stablecoin (RUSD) deliveries; agent-run post offices; an SMS alert when money is waiting.
 - **Regulation**: Restante never pools money; money transmission licensing still applies past a pilot.
 
-More on [/business](https://restante.vercel.app/business).
+More on [/business](https://restante-nu.vercel.app/business).
 
 ## Judging criteria
 
 | Criterion | Where to look |
 |---|---|
-| Functional completeness | [/try](https://restante.vercel.app/try): full send, hold, wake, deliver and return on testnet |
+| Functional completeness | [/try](https://restante-nu.vercel.app/try): full send, hold, wake, deliver and return on testnet |
 | User flow and experience | /try, /send, /phone, /track: one action, streamed progress, receipt with the return time |
 | Relevance to Fiber and CKB | Hold invoices on one hash across two legs; clock from `list_channels`; [SDK_SURFACE.md](SDK_SURFACE.md) |
 | Technical soundness | Intent-first state machine, reconciliation on restart, 20 unit tests, break runs above |

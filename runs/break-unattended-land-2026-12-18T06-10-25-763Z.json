@@ -1,0 +1,12 @@
+{
+  "startedAt": "2026-12-18T05:33:24.706Z",
+  "phoneNode": "guest3",
+  "summary": {
+    "pass": true,
+    "sentAt": "2026-12-18T05:33:25.439Z",
+    "wokeAt": "2026-12-18T06:10:21.020Z",
+    "landedAt": "2026-12-18T06:10:25.756Z",
+    "final": "Succeeded",
+    "result": "Sent with the phone off; a timer woke it 37 minutes later with nobody watching; landed 4.7 s after the wake."
+  }
+}

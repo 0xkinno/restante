@@ -38,11 +38,11 @@ async function readJson(req: IncomingMessage): Promise<Record<string, unknown>> 
   try { return JSON.parse(s); } catch { throw new HttpError(400, "invalid JSON"); }
 }
 const clientIp = (req: IncomingMessage) =>
-  (String(req.headers["x-forwarded-for"] ?? "").split(",")[0].trim() || req.socket.remoteAddress || "?");
+  (String(req.headers["cf-connecting-ip"] ?? "").trim() || String(req.headers["x-forwarded-for"] ?? "").split(",")[0].trim() || req.socket.remoteAddress || "?");
 const buckets = new Map<string, { n: number; reset: number }>();
 function limit(req: IncomingMessage, key: string, max: number) {
   const ip = clientIp(req);
-  if (!req.headers["x-forwarded-for"] && /^(::1|127\.|::ffff:127\.)/.test(ip)) return; // the host's own scripts
+  if (!req.headers["x-forwarded-for"] && !req.headers["cf-connecting-ip"] && /^(::1|127\.|::ffff:127\.)/.test(ip)) return; // the host's own scripts
   const k = `${ip}:${key}`; const now = Date.now();
   const b = buckets.get(k);
   if (!b || b.reset < now) { buckets.set(k, { n: 1, reset: now + 60_000 }); return; }

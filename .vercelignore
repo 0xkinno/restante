@@ -1,0 +1,13 @@
+reference
+.secrets
+infra/fnn/nodes
+infra/fnn/bin
+infra/fnn/state
+apps/post/data
+runs
+docs/captures
+**/node_modules
+**/.next
+*.log
+*.db
+.env*

@@ -124,6 +124,9 @@ importers:
       '@types/node':
         specifier: ^22.15.0
         version: 22.20.8
+      cloudflared:
+        specifier: ^0.9.0
+        version: 0.9.0
       playwright:
         specifier: ^1.66.0
         version: 1.66.0
@@ -838,6 +841,10 @@ packages:
 
   client-only@0.0.1:
     resolution: {integrity: sha512-IV3Ou0jSMzZrd3pZ48nLkT9DA7Ag1pnPzaiQhpW7c3RbcqqzvzzVu+L8gfqMp/8IM2MQtSiqaCxrrcfu8I8rMA==}
+
+  cloudflared@0.9.0:
+    resolution: {integrity: sha512-QcTrK6yur5ZOUbMgCC3ir1hnzoDVHRLnUmOc5ZuOC9ZFAvPeppzT8+gGSdatTWPOT/7koT/kKF0L4q+j8coenQ==}
+    hasBin: true
 
   cross-fetch@4.0.0:
     resolution: {integrity: sha512-e4a5N8lVvuLgAWgnCrLr2PP0YyDOTHa9H/Rj54dirp61qXnNq46m82bRhNqIA5VccJtWBvPTFRV3TtvHUKPB1g==}
@@ -1625,6 +1632,8 @@ snapshots:
   caniuse-lite@1.0.30001834: {}
 
   client-only@0.0.1: {}
+
+  cloudflared@0.9.0: {}
 
   cross-fetch@4.0.0:
     dependencies:

@@ -25,3 +25,6 @@ apps/post/data/
 docs/captures/*
 !docs/captures/1440x900/
 !docs/captures/390x844/
+
+.vercel
+.env*

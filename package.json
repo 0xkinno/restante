@@ -21,6 +21,7 @@
     "@restante/fiber": "workspace:*",
     "@restante/relay": "workspace:*",
     "@types/node": "^22.15.0",
+    "cloudflared": "^0.9.0",
     "playwright": "^1.66.0",
     "tsx": "^4.20.0",
     "typescript": "^5.8.0",

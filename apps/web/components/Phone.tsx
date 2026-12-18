@@ -13,7 +13,7 @@ function Envelope({ d, fresh }: { d: DeliveryView; fresh: boolean }) {
   const returned = d.state === "Failed" && ps.tone === "postmark";
   return (
     <motion.li layout initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
-      className="perforated relative rounded-[6px] p-3 pr-2" style={{ background: "var(--paper)", color: "var(--ink)" }}>
+      className="perforated relative rounded-[4px] px-3 pb-3.5 pt-4" style={{ background: "var(--paper)", color: "var(--ink)" }}>
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
           <p className="mono text-[9.5px] uppercase tracking-[.14em] text-ink-2">From {d.sender === "external" ? "a Fiber wallet" : d.sender === "ifeoma" ? "Ifeoma" : "a sender"}</p>

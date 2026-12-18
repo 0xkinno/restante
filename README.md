@@ -69,10 +69,11 @@ product exists.
 3. [Under the hood](#under-the-hood): two legs, one lock, a clock read off the channel
 4. [Six things we learned about Fiber](#six-things-we-learned-about-fiber)
 5. [Measured](#measured) and [break it yourself](#break-it-yourself)
-6. [What is real and what is not](#what-is-real-and-what-is-not)
-7. [Business](#business)
-8. [For judges](#for-judges)
-9. [Run it yourself](#run-it-yourself)
+6. [Four people tried it](#four-people-tried-it)
+7. [What is real and what is not](#what-is-real-and-what-is-not)
+8. [Business](#business)
+9. [For judges](#for-judges)
+10. [Run it yourself](#run-it-yourself)
 
 ## How it works, in four lines
 
@@ -235,6 +236,28 @@ schedule predicts. Every run, including the ones that found problems: [PROOF.md]
 dispatch, wrong secrets, slow wakes and a killed process. Our own red-team rounds:
 [REDTEAM_LOG.md](REDTEAM_LOG.md).
 
+## Four people tried it
+
+On 18 December four people outside the team used the live app on their own devices (Chrome and Edge on
+Windows, Safari on a Mac, Chrome on Android). Each one came in expecting an ordinary transfer app and left
+describing the same thing back to us:
+
+> "delivered when the recipient's phone wakes, or returned automatically if the waiting period expires"
+> (tester 4, Android)
+
+All four said they or their family would use it, all four for the same reason: relatives whose phones go
+off with the power. Nobody hit a control that did nothing. Each asked for one change, and each change
+shipped the same day:
+
+| They asked for | Now |
+|---|---|
+| The return deadline before confirming | "It comes back to you by Sat 17:26" sits above the Send button |
+| Why the keys are made on the recipient's phone | `/phone/new` explains it in three steps before making them |
+| A sign the phone is ready | "Set up. This phone is ready to receive." |
+| Live versus recorded, at a glance | "Live · 0 waiting · updated 3 s ago" on the post office |
+
+Full answers: [EVIDENCE.md](EVIDENCE.md#user-validation).
+
 ## What is real and what is not
 
 | Part | Status |
@@ -243,7 +266,7 @@ dispatch, wrong secrets, slow wakes and a killed process. Our own red-team round
 | "Phone off" | **Real.** The phone's Fiber node process is stopped; plain Fiber cannot pay it |
 | The phone's secret | **Real.** Made in the recipient's browser and kept there; only the hash is sent |
 | The phone's node | **Hosted.** It runs beside the post office; the phone hands it the key at delivery |
-| Sender wallets | **Demo.** Funded from the testnet faucet; a sender with their own node can pay leg 1 |
+| Sender wallets | **Demo.** Funded from the testnet faucet. The API also issues leg 1 as a hold invoice any Fiber node can pay (`from: "external"`), once that node has a route to the post office |
 | Replay timing | **Compressed**, one hour as one minute, labelled wherever it appears |
 | Cash in and out, mainnet | **Not built.** Needs a licensed partner; testnet only |
 
@@ -266,7 +289,7 @@ Market, sources and model: [/business](https://restante-nu.vercel.app/business).
 | Criterion | Where to look |
 |---|---|
 | Functional completeness | [/try](https://restante-nu.vercel.app/try): send, hold, wake, deliver, recall and return on testnet |
-| User flow and experience | One action, streamed progress, a receipt with the return time; guided tour on /try |
+| User flow and experience | One action, streamed progress, a receipt with the return time; guided tour on /try; [four outside testers](#four-people-tried-it) and the changes they asked for |
 | Relevance to Fiber and CKB | Hold invoices on one hash across two legs; the clock from `list_channels`; [SDK_SURFACE.md](SDK_SURFACE.md) |
 | Technical soundness | Intent-first state machine, restart reconciliation, break runs, [FINDINGS.md](FINDINGS.md) |
 | User friendliness | Plain words; no Fiber terms on consumer screens; checked at 7 sizes in both themes |

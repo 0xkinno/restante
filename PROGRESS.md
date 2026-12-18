@@ -23,14 +23,13 @@ strongest other entries we studied are scored from their public repositories and
 | Is every number traceable to a raw run? | Yes, `runs/` and `docs/FACTS.json`, checked in CI |
 | Is anything claimed that is not built? | No; the "what is real" table lists hosted phone nodes, demo wallets, compressed replay time |
 | Is the API always on through judging? | Not yet: it runs on the build machine behind a tunnel. The machine slept once (07:21 to 10:01 UTC), which is how F6 was found. The hosted Space is ready and waits for `HF_TOKEN` and `HF_USERNAME` |
-| Are there real users? | Not yet: collecting |
+| Are there real users? | Yes: four outside testers on 18 Dec (Windows, Mac, Android), all would use it; their four requests shipped the same day (EVIDENCE.md) |
 | Is there a film? | Not yet: planned next |
 
 ## Open items
 
-- Permanent API host (Hugging Face Space) needs `HF_TOKEN` and `HF_USERNAME`.
+- Permanent API host: Hugging Face now requires a paid plan for Docker Spaces (refused with 402 on 18 Dec). The post office runs on the build machine behind a tunnel, kept awake.
 - Pushed to https://github.com/0xkinno/restante; CI green.
-- Real-user answers into EVIDENCE.md.
 - Film, then the CKBoost answers rewritten in the team's own words.
 - P3 answered by a real outage: FINDINGS F6.
 - Optional: a mainnet micro run (one delivery and one return) if Kinnoski funds it.

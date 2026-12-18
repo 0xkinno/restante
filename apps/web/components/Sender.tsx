@@ -4,11 +4,11 @@ import Link from "next/link";
 import { api, fmtWhen, fmtCkb, plainState, type DeliveryView } from "@/lib/api";
 
 const WAITS = [
-  { v: "3m", label: "3 min", note: "to watch a return" },
-  { v: "1h", label: "1 hour" },
-  { v: "1d", label: "1 day" },
-  { v: "3d", label: "3 days" },
-  { v: "7d", label: "7 days" },
+  { v: "3m", label: "3 min", note: "to watch a return", ms: 3 * 60_000 },
+  { v: "1h", label: "1 hour", ms: 3_600_000 },
+  { v: "1d", label: "1 day", ms: 86_400_000 },
+  { v: "3d", label: "3 days", ms: 3 * 86_400_000 },
+  { v: "7d", label: "7 days", ms: 7 * 86_400_000 },
 ];
 
 export function SenderPanel({ phoneId, recipient, onSent, compact = false }: { phoneId: string | null; recipient: string; onSent?: (d: DeliveryView) => void; compact?: boolean }) {
@@ -19,6 +19,10 @@ export function SenderPanel({ phoneId, recipient, onSent, compact = false }: { p
   const [err, setErr] = useState<string | null>(null);
   const [d, setD] = useState<DeliveryView | null>(null);
   const [progress, setProgress] = useState<string[]>([]);
+  // the deadline shown before sending; computed after mount so server and browser render the same first frame
+  const [now, setNow] = useState<number | null>(null);
+  useEffect(() => { setNow(Date.now()); const t = setInterval(() => setNow(Date.now()), 30_000); return () => clearInterval(t); }, []);
+  const waitMs = WAITS.find((w) => w.v === wait)?.ms ?? 86_400_000;
 
   useEffect(() => {
     if (!d || d.state === "Succeeded" || d.state === "Failed") return;
@@ -69,6 +73,10 @@ export function SenderPanel({ phoneId, recipient, onSent, compact = false }: { p
             ))}
           </div>
         </fieldset>
+        <div className="flex items-center gap-3 rounded-[12px] border px-4 py-3" style={{ borderColor: "color-mix(in oklab, var(--brass) 45%, transparent)", background: "color-mix(in oklab, var(--brass) 8%, transparent)" }} aria-live="polite">
+          <span className="dot shrink-0" style={{ color: "var(--brass)" }} aria-hidden="true" />
+          <p className="text-[14.5px] leading-snug">If her phone stays off, it comes back to you by <strong className="font-semibold">{now ? fmtWhen(now + waitMs) : "..."}</strong>. You can also recall it any time before it lands.</p>
+        </div>
         <button className="btn btn-primary !min-h-[52px] text-[16px]" onClick={send} disabled={!phoneId || busy} data-primary>
           {busy && !d ? "Sending..." : `Send ${amount} CKB`}
         </button>
@@ -81,13 +89,22 @@ export function SenderPanel({ phoneId, recipient, onSent, compact = false }: { p
       {err && <p role="alert" className="mt-4 text-[14px]" style={{ color: "var(--postmark)" }}>{err}</p>}
 
       {d && ps && (
-        <div className="perforated mt-5 rounded-[8px] p-4" style={{ background: "var(--paper)" }}>
-          <p className="label !text-[10.5px]">Receipt · {d.id}</p>
-          <p className="display mt-1 text-[26px] leading-tight" style={{ color: ps.tone === "fiber" ? "var(--fiber)" : ps.tone === "brass" ? "var(--brass)" : ps.tone === "postmark" ? "var(--postmark)" : undefined }}>{ps.word}</p>
-          {d.state === "Deferred" && <p className="mt-1 text-[15px]">Waiting for {recipient} · returns {fmtWhen(d.returnAt)} if her phone stays off.</p>}
-          {d.state === "Succeeded" && <p className="mt-1 text-[15px]">{fmtCkb(d.amountCkb)} CKB reached {recipient}&apos;s phone. Fee {d.feeCkb} CKB.</p>}
-          {d.state === "Failed" && <p className="mt-1 text-[15px]">{fmtCkb(d.amountCkb)} CKB back with Ifeoma. No fee.</p>}
-          <div className="mt-3 flex flex-wrap gap-2">
+        <div className="perforated mt-5 rounded-[6px] border px-5 pb-5 pt-6" style={{ background: "var(--paper)", borderColor: "var(--rule-strong)" }}>
+          <div className="flex items-start justify-between gap-3">
+            <div>
+              <p className="mono text-[11px] uppercase tracking-[.14em] text-ink-2">Receipt</p>
+              <p className="display mt-1 text-[30px] leading-none" style={{ color: ps.tone === "fiber" ? "var(--fiber)" : ps.tone === "brass" ? "var(--brass)" : ps.tone === "postmark" ? "var(--postmark)" : undefined }}>{ps.word}</p>
+            </div>
+            <p className="mono rounded-full border px-2.5 py-1 text-[11px] text-ink-2" style={{ borderColor: "var(--rule-strong)" }}>{d.id}</p>
+          </div>
+          <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 border-t pt-4 text-[14.5px]" style={{ borderColor: "var(--rule)" }}>
+            <dt className="text-ink-2">Amount</dt><dd className="font-medium">{fmtCkb(d.amountCkb)} CKB</dd>
+            <dt className="text-ink-2">To</dt><dd className="font-medium">{recipient}&apos;s phone</dd>
+            {d.state === "Deferred" && <><dt className="text-ink-2">Comes back</dt><dd className="font-medium">{fmtWhen(d.returnAt)}, if her phone stays off</dd></>}
+            {d.state === "Succeeded" && <><dt className="text-ink-2">Fee</dt><dd className="font-medium">{d.feeCkb} CKB</dd></>}
+            {d.state === "Failed" && <><dt className="text-ink-2">Result</dt><dd className="font-medium">Back with Ifeoma. No fee.</dd></>}
+          </dl>
+          <div className="mt-4 flex flex-wrap gap-2">
             <Link href={`/track/${d.id}`} className="btn btn-ghost">Track</Link>
             {d.state === "Deferred" && <button onClick={recall} disabled={busy} className="btn btn-danger">Recall</button>}
           </div>

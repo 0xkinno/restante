@@ -86,9 +86,16 @@ a { color: inherit; }
 }
 /* stamp perforation on the edges of envelopes and receipts */
 .perforated {
-  --p: 7px;
-  -webkit-mask: radial-gradient(circle at var(--p) var(--p), transparent 3px, #000 3.5px) calc(var(--p) * -1) calc(var(--p) * -1) / calc(var(--p) * 2) calc(var(--p) * 2) round;
-  mask: radial-gradient(circle at var(--p) var(--p), transparent 3px, #000 3.5px) calc(var(--p) * -1) calc(var(--p) * -1) / calc(var(--p) * 2) calc(var(--p) * 2) round;
+  /* a stamp edge: half-round notches along the top and bottom only; the body stays solid so text is crisp */
+  --n: 6px;
+  -webkit-mask:
+    linear-gradient(#000 0 0) 0 50% / 100% calc(100% - var(--n) * 2) no-repeat,
+    radial-gradient(circle at var(--n) var(--n), #0000 2.6px, #000 3.1px) 0 0 / calc(var(--n) * 2) calc(var(--n) * 2) repeat-x,
+    radial-gradient(circle at var(--n) var(--n), #0000 2.6px, #000 3.1px) 0 100% / calc(var(--n) * 2) calc(var(--n) * 2) repeat-x;
+  mask:
+    linear-gradient(#000 0 0) 0 50% / 100% calc(100% - var(--n) * 2) no-repeat,
+    radial-gradient(circle at var(--n) var(--n), #0000 2.6px, #000 3.1px) 0 0 / calc(var(--n) * 2) calc(var(--n) * 2) repeat-x,
+    radial-gradient(circle at var(--n) var(--n), #0000 2.6px, #000 3.1px) 0 100% / calc(var(--n) * 2) calc(var(--n) * 2) repeat-x;
 }
 
 .btn {

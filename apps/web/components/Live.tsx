@@ -8,16 +8,26 @@ import FACTS from "@/lib/facts.json";
 export function useStats(intervalMs = 6000) {
   const [stats, setStats] = useState<Stats | null>(null);
   const [offline, setOffline] = useState(false);
+  const [updatedAt, setUpdatedAt] = useState<number | null>(null);
   useEffect(() => {
     let alive = true;
-    const load = () => api<Stats>("/stats").then((s) => { if (alive) { setStats(s); setOffline(false); } }).catch(() => alive && setOffline(true));
+    const load = () => api<Stats>("/stats").then((s) => { if (alive) { setStats(s); setOffline(false); setUpdatedAt(Date.now()); } }).catch(() => alive && setOffline(true));
     load();
     const t = setInterval(load, intervalMs);
     const off = subscribe({}, (e) => { if (e.type === "delivery") load(); });
     return () => { alive = false; clearInterval(t); off(); };
   }, [intervalMs]);
   // Never paint an empty dashboard: until the live post office answers, show the last recorded totals.
-  return { stats: stats ?? (FACTS.stats as unknown as Stats), offline: offline || !stats, live: !!stats };
+  return { stats: stats ?? (FACTS.stats as unknown as Stats), offline: offline || !stats, live: !!stats && !offline, updatedAt };
+}
+
+/** "updated 3 s ago", ticking every second; empty until the first live answer. */
+function Ago({ at }: { at: number | null }) {
+  const [, tick] = useState(0);
+  useEffect(() => { const t = setInterval(() => tick((n) => n + 1), 1000); return () => clearInterval(t); }, []);
+  if (!at) return null;
+  const s = Math.max(0, Math.round((Date.now() - at) / 1000));
+  return <>{s < 60 ? `updated ${s} s ago` : `updated ${Math.round(s / 60)} min ago`}</>;
 }
 
 /** Only payments that reached the counter belong in a pigeonhole: a send the sender's node never paid was never held. */
@@ -79,7 +89,7 @@ export function StatRow() {
 /** Pigeonholes: every waiting delivery is a lit slot. */
 export function Pigeonholes({ compact = false }: { compact?: boolean }) {
   const [live, setLive] = useState<DeliveryView[] | null>(null);
-  const { stats, live: statsLive } = useStats(5000);
+  const { stats, live: statsLive, updatedAt } = useStats(5000);
   useEffect(() => {
     let alive = true;
     const load = () => api<DeliveryView[]>("/deliveries?limit=60").then((l) => alive && setLive(l.filter(held))).catch(() => undefined);
@@ -94,11 +104,15 @@ export function Pigeonholes({ compact = false }: { compact?: boolean }) {
   return (
     <div>
       <div className="mb-4 flex flex-wrap items-center gap-3">
-        <span className="chip"><span className={`dot ${statsLive ? "live-dot" : ""}`} style={{ color: statsLive ? "var(--fiber)" : "var(--brass)" }} aria-hidden /> {statsLive ? `${stats.waiting} waiting now` : "recorded snapshot"}</span>
+        <span className="chip" style={{ borderColor: statsLive ? "color-mix(in oklab, var(--fiber) 55%, transparent)" : "color-mix(in oklab, var(--brass) 55%, transparent)" }}>
+          <span className={`dot ${statsLive ? "live-dot" : ""}`} style={{ color: statsLive ? "var(--fiber)" : "var(--brass)" }} aria-hidden />
+          <strong className="font-semibold">{statsLive ? "Live" : "Recorded snapshot"}</strong>
+          {statsLive && <span className="text-ink-2">· {stats.waiting} waiting · <Ago at={updatedAt} /></span>}
+        </span>
         <span className="chip">{stats.deliveries.toLocaleString()} since launch</span>
         <span className="chip">{stats.delivered.toLocaleString()} delivered · {stats.lost} lost</span>
         <span className="chip">{stats.fiberCalls.total.toLocaleString()} Fiber calls</span>
-        {recorded && <span className="text-[13px] text-ink-2">Latest finished deliveries, recorded from the testnet post office.</span>}
+        {recorded && <span className="text-[13px] text-ink-2">{statsLive ? "Nothing is waiting right now, so these are the latest finished deliveries." : "Latest finished deliveries, recorded from the testnet post office."}</span>}
       </div>
       <ul className={`grid gap-2 ${compact ? "grid-cols-3 sm:grid-cols-4 md:grid-cols-6" : "grid-cols-2 sm:grid-cols-4 lg:grid-cols-6"}`}>
         {slots.map((d, i) => {

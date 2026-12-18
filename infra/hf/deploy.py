@@ -1,7 +1,7 @@
 # One-time move of the post office to a Hugging Face Docker Space.
 #   1. stop the local nodes and API first (the same keys must never run in two places)
 #   2. python infra/hf/deploy.py
-# Reads HF_TOKEN, HF_USERNAME, FIBER_SECRET_KEY_PASSWORD from .env.local and the admin token from .secrets/admin.
+# Reads HF_TOKEN and HF_USERNAME from .env.local, and the key password and admin token from .secrets/.
 # Creates <user>/restante-post (public Docker Space) and <user>/restante-state (private dataset), uploads the
 # current node stores (fnn keeps their keys encrypted) and the delivery record as the first state, sets the
 # Space secrets, and pushes the Dockerfile and README. The Space builds from the public GitHub repository.
@@ -32,7 +32,7 @@ with tarfile.open(fileobj=buf, mode="w:gz") as t:
 api.upload_file(path_or_fileobj=buf.getvalue(), path_in_repo="state.tar.gz", repo_id=state, repo_type="dataset", commit_message="seed state")
 snap.unlink()
 
-secrets = {"HF_TOKEN": tok, "STATE_REPO": state, "FIBER_SECRET_KEY_PASSWORD": env["FIBER_SECRET_KEY_PASSWORD"],
+secrets = {"HF_TOKEN": tok, "STATE_REPO": state, "FIBER_SECRET_KEY_PASSWORD": (ROOT / ".secrets/password").read_text().strip(),  # the password the node keys are encrypted with
            "RESTANTE_ADMIN_TOKEN": (ROOT / ".secrets/admin").read_text().strip()}
 for k, v in secrets.items(): api.add_space_secret(space, k, v)
 for k in ("RESTANTE_FEE_BPS", "RESTANTE_DAILY_CAP_CKB", "CKB_RPC_URL"):

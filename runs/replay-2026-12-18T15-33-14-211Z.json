@@ -1,0 +1,605 @@
+{
+  "startedAt": "2026-12-18T10:17:19.047Z",
+  "phoneNode": "guest1",
+  "windows": [
+    [
+      6,
+      10
+    ],
+    [
+      18,
+      22
+    ],
+    [
+      55,
+      63
+    ],
+    [
+      78,
+      82
+    ]
+  ],
+  "log": [
+    {
+      "h": 6.01,
+      "power": true
+    },
+    {
+      "h": 10,
+      "power": false
+    },
+    {
+      "h": 18,
+      "power": true
+    },
+    {
+      "h": 25.63,
+      "power": false
+    },
+    {
+      "h": 55.01,
+      "power": true
+    },
+    {
+      "h": 63.01,
+      "power": false
+    }
+  ],
+  "rows": [
+    {
+      "i": 0,
+      "id": "d_a1afa7ab5a8e",
+      "sentAtH": 0,
+      "waitH": 12,
+      "expect": "Succeeded",
+      "state": "Succeeded",
+      "reason": null,
+      "returnAt": 1797589759063,
+      "finalAt": 1797589406674,
+      "lateMs": null
+    },
+    {
+      "i": 1,
+      "id": "d_13ffc698689f",
+      "sentAtH": 1.67,
+      "waitH": 24,
+      "expect": "Succeeded",
+      "state": "Succeeded",
+      "reason": null,
+      "returnAt": 1797590717527,
+      "finalAt": 1797589407037,
+      "lateMs": null
+    },
+    {
+      "i": 2,
+      "id": "d_d9b31da07fa4",
+      "sentAtH": 3.33,
+      "waitH": 12,
+      "expect": "Succeeded",
+      "state": "Succeeded",
+      "reason": null,
+      "returnAt": 1797589998140,
+      "finalAt": 1797589407038,
+      "lateMs": null
+    },
+    {
+      "i": 3,
+      "id": "d_b46a1580a0fa",
+      "sentAtH": 5,
+      "waitH": 24,
+      "expect": "Succeeded",
+      "state": "Succeeded",
+      "reason": null,
+      "returnAt": 1797590779087,
+      "finalAt": 1797589406751,
+      "lateMs": null
+    },
+    {
+      "i": 4,
+      "id": "d_a6a81f2e76d2",
+      "sentAtH": 6.67,
+      "waitH": 12,
+      "expect": "Succeeded",
+      "state": "Succeeded",
+      "reason": null,
+      "returnAt": 1797590159260,
+      "finalAt": 1797589440561,
+      "lateMs": null
+    },
+    {
+      "i": 5,
+      "id": "d_3ba7c23172f8",
+      "sentAtH": 8.33,
+      "waitH": 24,
+      "expect": "Succeeded",
+      "state": "Succeeded",
+      "reason": null,
+      "returnAt": 1797590978873,
+      "finalAt": 1797589541119,
+      "lateMs": null
+    },
+    {
+      "i": 6,
+      "id": "d_066c0377c802",
+      "sentAtH": 10,
+      "waitH": 12,
+      "expect": "Succeeded",
+      "state": "Succeeded",
+      "reason": null,
+      "returnAt": 1797590359079,
+      "finalAt": 1797590126431,
+      "lateMs": null
+    },
+    {
+      "i": 7,
+      "id": "d_b084b237762a",
+      "sentAtH": 11.67,
+      "waitH": 24,
+      "expect": "Succeeded",
+      "state": "Succeeded",
+      "reason": null,
+      "returnAt": 1797591179289,
+      "finalAt": 1797590126433,
+      "lateMs": null
+    },
+    {
+      "i": 8,
+      "id": "d_69ed1a2b2604",
+      "sentAtH": 13.33,
+      "waitH": 12,
+      "expect": "Succeeded",
+      "state": "Succeeded",
+      "reason": null,
+      "returnAt": 1797590558890,
+      "finalAt": 1797590126449,
+      "lateMs": null
+    },
+    {
+      "i": 9,
+      "id": "d_9db2639c18c0",
+      "sentAtH": 15,
+      "waitH": 24,
+      "expect": "Succeeded",
+      "state": "Succeeded",
+      "reason": null,
+      "returnAt": 1797591379076,
+      "finalAt": 1797590126479,
+      "lateMs": null
+    },
+    {
+      "i": 10,
+      "id": "d_2d8b6e4b5b5d",
+      "sentAtH": 16.67,
+      "waitH": 12,
+      "expect": "Succeeded",
+      "state": "Succeeded",
+      "reason": null,
+      "returnAt": 1797590759287,
+      "finalAt": 1797590126481,
+      "lateMs": null
+    },
+    {
+      "i": 11,
+      "id": "d_fbc3d2574c5a",
+      "sentAtH": 18.33,
+      "waitH": 24,
+      "expect": "Succeeded",
+      "state": "Succeeded",
+      "reason": null,
+      "returnAt": 1797591578871,
+      "finalAt": 1797590140230,
+      "lateMs": null
+    },
+    {
+      "i": 12,
+      "id": "d_ecb04ac32b01",
+      "sentAtH": 20,
+      "waitH": 12,
+      "expect": "Succeeded",
+      "state": "Succeeded",
+      "reason": null,
+      "returnAt": 1797590959077,
+      "finalAt": 1797590240193,
+      "lateMs": null
+    },
+    {
+      "i": 13,
+      "id": "d_009fba5856a0",
+      "sentAtH": 21.67,
+      "waitH": 24,
+      "expect": "Failed",
+      "state": "Failed",
+      "reason": "clock",
+      "returnAt": 1797592019878,
+      "finalAt": 1797592022485,
+      "lateMs": 2607
+    },
+    {
+      "i": 14,
+      "id": "d_e2f044e432f9",
+      "sentAtH": 23.33,
+      "waitH": 12,
+      "expect": "Failed",
+      "state": "Failed",
+      "reason": "clock",
+      "returnAt": 1797591300446,
+      "finalAt": 1797591303302,
+      "lateMs": 2856
+    },
+    {
+      "i": 15,
+      "id": "d_08835cf28ae3",
+      "sentAtH": 25,
+      "waitH": 24,
+      "expect": "Failed",
+      "state": "Failed",
+      "reason": "clock",
+      "returnAt": 1797592020838,
+      "finalAt": 1797592022477,
+      "lateMs": 1639
+    },
+    {
+      "i": 16,
+      "id": "d_3bbf961fb083",
+      "sentAtH": 26.67,
+      "waitH": 12,
+      "expect": "Failed",
+      "state": "Failed",
+      "reason": "clock",
+      "returnAt": 1797591359276,
+      "finalAt": 1797591360459,
+      "lateMs": 1183
+    },
+    {
+      "i": 17,
+      "id": "d_288d4d4f5bb6",
+      "sentAtH": 28.33,
+      "waitH": 24,
+      "expect": "Failed",
+      "state": "Failed",
+      "reason": "clock",
+      "returnAt": 1797592178880,
+      "finalAt": 1797592181904,
+      "lateMs": 3024
+    },
+    {
+      "i": 18,
+      "id": "d_d7d07e2187e4",
+      "sentAtH": 30,
+      "waitH": 12,
+      "expect": "Failed",
+      "state": "Failed",
+      "reason": "clock",
+      "returnAt": 1797591559088,
+      "finalAt": 1797591561972,
+      "lateMs": 2884
+    },
+    {
+      "i": 19,
+      "id": "d_4d63804f19f2",
+      "sentAtH": 31.67,
+      "waitH": 24,
+      "expect": "Succeeded",
+      "state": "Succeeded",
+      "reason": null,
+      "returnAt": 1797592379271,
+      "finalAt": 1797592347443,
+      "lateMs": null
+    },
+    {
+      "i": 20,
+      "id": "d_d75374fa706a",
+      "sentAtH": 33.33,
+      "waitH": 12,
+      "expect": "Failed",
+      "state": "Failed",
+      "reason": "clock",
+      "returnAt": 1797591758878,
+      "finalAt": 1797591760650,
+      "lateMs": 1772
+    },
+    {
+      "i": 21,
+      "id": "d_ee75d3bf34df",
+      "sentAtH": 35,
+      "waitH": 24,
+      "expect": "Succeeded",
+      "state": "Succeeded",
+      "reason": null,
+      "returnAt": 1797592579078,
+      "finalAt": 1797592347864,
+      "lateMs": null
+    },
+    {
+      "i": 22,
+      "id": "d_9cbfe2aa3d27",
+      "sentAtH": 36.67,
+      "waitH": 12,
+      "expect": "Failed",
+      "state": "Failed",
+      "reason": "clock",
+      "returnAt": 1797591959288,
+      "finalAt": 1797591962299,
+      "lateMs": 3011
+    },
+    {
+      "i": 23,
+      "id": "d_4860194bc944",
+      "sentAtH": 38.33,
+      "waitH": 24,
+      "expect": "Succeeded",
+      "state": "Succeeded",
+      "reason": null,
+      "returnAt": 1797592778872,
+      "finalAt": 1797592347866,
+      "lateMs": null
+    },
+    {
+      "i": 24,
+      "id": "d_c7d9283cfa87",
+      "sentAtH": 40,
+      "waitH": 12,
+      "expect": "Failed",
+      "state": "Failed",
+      "reason": "clock",
+      "returnAt": 1797592159077,
+      "finalAt": 1797592160858,
+      "lateMs": 1781
+    },
+    {
+      "i": 25,
+      "id": "d_16d8eb328d8a",
+      "sentAtH": 41.67,
+      "waitH": 24,
+      "expect": "Succeeded",
+      "state": "Succeeded",
+      "reason": null,
+      "returnAt": 1797592979295,
+      "finalAt": 1797592347867,
+      "lateMs": null
+    },
+    {
+      "i": 26,
+      "id": "d_ccff4217e487",
+      "sentAtH": 43.33,
+      "waitH": 12,
+      "expect": "Failed",
+      "state": "Succeeded",
+      "reason": null,
+      "returnAt": 1797592358877,
+      "finalAt": 1797592347870,
+      "lateMs": null
+    },
+    {
+      "i": 27,
+      "id": "d_ce546d553c17",
+      "sentAtH": 45,
+      "waitH": 24,
+      "expect": "Succeeded",
+      "state": "Succeeded",
+      "reason": null,
+      "returnAt": 1797593179086,
+      "finalAt": 1797592347905,
+      "lateMs": null
+    },
+    {
+      "i": 28,
+      "id": "d_3d67d5e1d10d",
+      "sentAtH": 46.67,
+      "waitH": 12,
+      "expect": "Succeeded",
+      "state": "Succeeded",
+      "reason": null,
+      "returnAt": 1797592559269,
+      "finalAt": 1797592348210,
+      "lateMs": null
+    },
+    {
+      "i": 29,
+      "id": "d_e2d400cfe397",
+      "sentAtH": 48.33,
+      "waitH": 24,
+      "expect": "Succeeded",
+      "state": "Succeeded",
+      "reason": null,
+      "returnAt": 1797593378878,
+      "finalAt": 1797592348274,
+      "lateMs": null
+    },
+    {
+      "i": 30,
+      "id": "d_453b499d8a8f",
+      "sentAtH": 50,
+      "waitH": 12,
+      "expect": "Succeeded",
+      "state": "Succeeded",
+      "reason": null,
+      "returnAt": 1797592759089,
+      "finalAt": 1797592348067,
+      "lateMs": null
+    },
+    {
+      "i": 31,
+      "id": "d_5d1d69d32a22",
+      "sentAtH": 51.67,
+      "waitH": 24,
+      "expect": "Succeeded",
+      "state": "Succeeded",
+      "reason": null,
+      "returnAt": 1797593579265,
+      "finalAt": 1797592348131,
+      "lateMs": null
+    },
+    {
+      "i": 32,
+      "id": "d_3bc1d27742e9",
+      "sentAtH": 53.33,
+      "waitH": 12,
+      "expect": "Succeeded",
+      "state": "Succeeded",
+      "reason": null,
+      "returnAt": 1797592958866,
+      "finalAt": 1797592348139,
+      "lateMs": null
+    },
+    {
+      "i": 33,
+      "id": "d_82b5f82c1978",
+      "sentAtH": 55,
+      "waitH": 24,
+      "expect": "Succeeded",
+      "state": "Succeeded",
+      "reason": null,
+      "returnAt": 1797593779084,
+      "finalAt": 1797592348132,
+      "lateMs": null
+    },
+    {
+      "i": 34,
+      "id": "d_79aeacbc6a1e",
+      "sentAtH": 56.67,
+      "waitH": 12,
+      "expect": "Succeeded",
+      "state": "Succeeded",
+      "reason": null,
+      "returnAt": 1797593159267,
+      "finalAt": 1797592440262,
+      "lateMs": null
+    },
+    {
+      "i": 35,
+      "id": "d_cbc5d5a5e2ad",
+      "sentAtH": 58.33,
+      "waitH": 24,
+      "expect": "Succeeded",
+      "state": "Succeeded",
+      "reason": null,
+      "returnAt": 1797593978870,
+      "finalAt": 1797592540967,
+      "lateMs": null
+    },
+    {
+      "i": 36,
+      "id": "d_b336c6934dc6",
+      "sentAtH": 60,
+      "waitH": 12,
+      "expect": "Succeeded",
+      "state": "Succeeded",
+      "reason": null,
+      "returnAt": 1797593359098,
+      "finalAt": 1797592640784,
+      "lateMs": null
+    },
+    {
+      "i": 37,
+      "id": "d_f9c780879a8e",
+      "sentAtH": 61.67,
+      "waitH": 24,
+      "expect": "Succeeded",
+      "state": "Succeeded",
+      "reason": null,
+      "returnAt": 1797594179296,
+      "finalAt": 1797592741513,
+      "lateMs": null
+    },
+    {
+      "i": 38,
+      "id": "d_1fd47e35e18f",
+      "sentAtH": 63.33,
+      "waitH": 12,
+      "expect": "Failed",
+      "state": "open",
+      "reason": null,
+      "returnAt": null,
+      "finalAt": null,
+      "lateMs": null
+    },
+    {
+      "i": 39,
+      "id": "d_a237459248df",
+      "sentAtH": 65,
+      "waitH": 24,
+      "expect": "Succeeded",
+      "state": "open",
+      "reason": null,
+      "returnAt": null,
+      "finalAt": null,
+      "lateMs": null
+    },
+    {
+      "i": 40,
+      "id": "d_9255fa07767d",
+      "sentAtH": 66.67,
+      "waitH": 12,
+      "expect": "Succeeded",
+      "state": "open",
+      "reason": null,
+      "returnAt": null,
+      "finalAt": null,
+      "lateMs": null
+    },
+    {
+      "i": 41,
+      "id": "d_9acbacbe5dae",
+      "sentAtH": 68.33,
+      "waitH": 24,
+      "expect": "Succeeded",
+      "state": "open",
+      "reason": null,
+      "returnAt": null,
+      "finalAt": null,
+      "lateMs": null
+    }
+  ],
+  "summary": {
+    "sends": 42,
+    "delivered": 29,
+    "returned": 9,
+    "lost": 4,
+    "early": 0,
+    "late": 0,
+    "matchesModel": 37,
+    "maxReturnLagMs": 3024,
+    "hourMs": 60000,
+    "modelMinOverlapH": 0.5,
+    "schedule": "06-10 and 18-22, then a day with no supply, then 07-15, then 06-10",
+    "interrupted": true
+  },
+  "interrupted": {
+    "note": "The build machine slept from about 11:30 to 15:30 UTC, at replay hour 68. The run ended with these payments still held. All were returned to the sender when the post office woke; none was lost, but the returns were late because the post office itself was off.",
+    "after": [
+      {
+        "id": "d_1fd47e35e18f",
+        "state": "Failed",
+        "reason": "clock",
+        "returnAt": 1797593558869,
+        "finalAt": 1797607998615,
+        "lateMin": 241
+      },
+      {
+        "id": "d_a237459248df",
+        "state": "Failed",
+        "reason": "clock",
+        "returnAt": 1797594379074,
+        "finalAt": 1797607998621,
+        "lateMin": 227
+      },
+      {
+        "id": "d_9255fa07767d",
+        "state": "Failed",
+        "reason": "clock",
+        "returnAt": 1797593759268,
+        "finalAt": 1797607998626,
+        "lateMin": 237
+      },
+      {
+        "id": "d_9acbacbe5dae",
+        "state": "Failed",
+        "reason": "clock",
+        "returnAt": 1797594578867,
+        "finalAt": 1797607998631,
+        "lateMin": 224
+      }
+    ]
+  }
+}

@@ -42,7 +42,7 @@ if (existsSync(dbPath) && !process.env.FACTS_NO_DB) {
 const probe = last("probe-2")?.j ?? null;
 const p3 = last("probe-p3")?.j ?? null;
 const cf = last("counterfactual")?.j ?? null;
-const replay = last("replay")?.j ?? null;
+const replay = (() => { const all = readdirSync(join(ROOT, "runs")).filter((f) => f.startsWith("replay-") && f.endsWith(".json")).sort().map((f) => JSON.parse(readFileSync(join(ROOT, "runs", f), "utf8"))); return all.filter((j) => !j.summary?.interrupted).at(-1) ?? null; })();
 const breaks = Object.fromEntries(["never-wakes", "late-wake", "post-restart", "wrong-secret", "double-wake", "unattended", "unattended-land"].map((k) => [k, last(`break-${k}`)?.j?.summary ?? null]));
 const channels = JSON.parse(readFileSync(join(ROOT, "infra/fnn/channels.json"), "utf8"));
 

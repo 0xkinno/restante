@@ -22,12 +22,23 @@ with no supply, then 8 hours, then 4. **Compressed time: one hour plays as one m
 |---|---|---|---|---|---|---|
 | <!--fact:replay.sends-->42<!--/fact--> | <!--fact:replay.delivered-->29<!--/fact--> | <!--fact:replay.returned-->13<!--/fact--> | <!--fact:replay.lost-->0<!--/fact--> | <!--fact:replay.early-->1<!--/fact--> | <!--fact:replay.late-->0<!--/fact--> | <!--fact:replay.matchesModel-->38<!--/fact--> |
 
-Two runs. The table shows the latest. The first run (`runs/replay-2026-12-18T06-49-19-688Z.json`): 42
-sends, 29 delivered, 13 returned, 0 lost, 0 late, 38 matching the schedule. Three of its sends were made
-while the phone had power and were still returned, because one slow delivery held up the clerk's loop
-(FINDINGS F5); that was fixed before the second run. In the first run one send, `d_10b26f0c6a54`, was recalled during the run by our own red-team test (REDTEAM_LOG.md, round 1),
-which found that any visitor could recall any waiting payment. That hole is fixed; the send counts here as
-returned early, because it was.
+Two runs. The table shows the first, which ran to the end (`runs/replay-2026-12-18T06-49-19-688Z.json`).
+Three of its sends were made while the phone had power and were still returned, because one slow delivery
+held up the clerk's loop (FINDINGS F5); that was fixed before the second run. One send, `d_10b26f0c6a54`,
+was recalled during the run by our own red-team test (REDTEAM_LOG.md, round 1), which found that any
+visitor could recall any waiting payment. That hole is fixed; the send counts here as returned early,
+because it was.
+
+The second run (`runs/replay-2026-12-18T15-33-14-211Z.json`) did not finish cleanly, and we report it as
+it happened. Of its first 38 sends, all finished: 37 matched the schedule, every return landed within 3.1 s of its
+time, and none was returned early, so the slow-delivery fault from the first run is gone. The one
+mismatch, `d_ccff4217e487`, was expected back but was delivered 11 seconds before its return time, as the
+phone came on at the edge of its window. Then the build machine went to sleep for
+about four hours. The run ended with four payments still held. All four were returned to the sender when
+the machine woke, between 224 and 241 minutes after their return time, and none was lost. The same sleep
+made the post office miss a fail-back point on one phone channel, which the post office's node then closed
+on chain (FINDINGS F6). This is the strongest argument in the repository for running the post office on a
+host that does not sleep, which is how it runs now.
 
 "Late" means returned more than 60 s after its return time. "Matched the schedule" counts sends whose
 outcome is what the supply schedule predicts: delivered if the phone had power at any moment before the
@@ -57,6 +68,6 @@ return time, returned otherwise.
 
 ## Since launch (`/stats`)
 
-<!--fact:stats.deliveries-->143<!--/fact--> deliveries, <!--fact:stats.delivered-->95<!--/fact--> delivered,
-<!--fact:stats.returned-->30<!--/fact--> returned, <!--fact:stats.lost-->0<!--/fact--> lost,
+<!--fact:stats.deliveries-->156<!--/fact--> deliveries, <!--fact:stats.delivered-->111<!--/fact--> delivered,
+<!--fact:stats.returned-->40<!--/fact--> returned, <!--fact:stats.lost-->0<!--/fact--> lost,
 <!--fact:stats.deliveredLate-->0<!--/fact--> delivered after their return time.

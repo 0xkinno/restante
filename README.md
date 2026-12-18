@@ -19,7 +19,7 @@ and comes back to the sender if it never does.
 
 <table>
   <tr>
-    <td align="center" width="25%"><b><!--fact:stats.delivered-->95<!--/fact--></b><br><sub>delivered to phones that were off</sub></td>
+    <td align="center" width="25%"><b><!--fact:stats.delivered-->111<!--/fact--></b><br><sub>delivered to phones that were off</sub></td>
     <td align="center" width="25%"><b><!--fact:stats.lost-->0<!--/fact--></b><br><sub>payments lost</sub></td>
     <td align="center" width="25%"><b>0 / <!--fact:counterfactual.sends-->20<!--/fact--> vs <!--fact:counterfactual.restanteDelivered-->20<!--/fact--> / <!--fact:counterfactual.sends-->20<!--/fact--></b><br><sub>plain Fiber vs Restante, phone off</sub></td>
     <td align="center" width="25%"><b>6</b><br><sub>measured findings about Fiber</sub></td>
@@ -203,9 +203,9 @@ record and [`runs/`](runs/) by `pnpm facts`, and CI fails if they disagree.
 
 | Since launch | |
 |---|---|
-| Deliveries | <!--fact:stats.deliveries-->143<!--/fact--> |
-| Delivered to a phone that was off when it was sent | <!--fact:stats.delivered-->95<!--/fact--> |
-| Returned to the sender | <!--fact:stats.returned-->30<!--/fact--> |
+| Deliveries | <!--fact:stats.deliveries-->156<!--/fact--> |
+| Delivered to a phone that was off when it was sent | <!--fact:stats.delivered-->111<!--/fact--> |
+| Returned to the sender | <!--fact:stats.returned-->40<!--/fact--> |
 | Lost | <!--fact:stats.lost-->0<!--/fact--> |
 | Delivered after its return time | <!--fact:stats.deliveredLate-->0<!--/fact--> |
 | Leg 2 sent to delivered, p50 / p95 | <!--fact:stats.wakeToLandedMs.p50-->1,491<!--/fact--> ms / <!--fact:stats.wakeToLandedMs.p95-->2,055<!--/fact--> ms |

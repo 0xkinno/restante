@@ -3,7 +3,9 @@
 // Each writes runs/break-<name>-*.json with a one-line summary.result. Phone node: PHONE (default guest2).
 import { rpcFor, startNode, stopNode, waitRpc } from "../../apps/post/src/nodes.ts";
 import { newSecret, type Hex } from "@restante/fiber";
-import { api, newPhone, power, waitState, openWhenArrived, writeRun, sleep } from "../lib.ts";
+import { execSync, spawn } from "node:child_process";
+import { openSync } from "node:fs";
+import { api, ROOT, newPhone, power, waitState, openWhenArrived, writeRun, sleep } from "../lib.ts";
 
 const NODE = process.env.PHONE ?? "guest2";
 const phone = await newPhone(NODE, 20);
@@ -85,24 +87,48 @@ const runs: Record<string, () => Promise<{ result: string; pass: boolean; [k: st
     return { pass, minutes: mins, finals: fs.map((f: any) => f.state), lagsMs: lags,
       result: `Left alone for ${mins} minutes with the phone off: all 3 came back on time (worst ${(Math.max(...lags) / 1000).toFixed(1)} s after the return time), no human action.` };
   },
-  // The post office node is killed and restarted while 3 payments are held; all 3 still deliver.
+  // The post office node AND the API are killed and restarted while 5 payments are held; all 5 still deliver.
   async "post-restart"() {
     await power(phone.id, false);
-    const ds = [await send(), await send(), await send()];
+    const ds: any[] = [];
+    for (let i = 0; i < 5; i++) ds.push(await send());
     for (const d of ds) await waitState(d.id, ["Deferred"]);
     const t = Date.now();
+    const pid = execSync("netstat -ano", { encoding: "utf8" }).split("\n").find((l) => /127\.0\.0\.1:8790\s.*LISTENING/.test(l))?.trim().split(/\s+/).pop();
+    if (pid) execSync(`taskkill /PID ${pid} /F`);
     await stopNode("post");
     await sleep(5000);
     await startNode("post");
     const up = await waitRpc("post", 120_000);
-    const back = Date.now() - t;
-    const statuses = await Promise.all(ds.map(async (d: any) => (await rpcFor("post").getInvoice(d.hash)).status));
+    const nodeBack = Date.now() - t;
+    const statuses = await Promise.all(ds.map(async (d) => (await rpcFor("post").getInvoice(d.hash)).status));
+    const log = openSync(ROOT + "runs/post-api.log", "a");
+    spawn(process.execPath, ["--import", "tsx", "src/server.ts"], { cwd: ROOT + "apps/post", detached: true, stdio: ["ignore", log, log], env: process.env }).unref();
+    for (let i = 0; i < 120; i++) { try { await api("/health"); break; } catch { await sleep(1000); } }
+    const apiBack = Date.now() - t;
+    const reconciled = await Promise.all(ds.map(async (d) => (await api(`/deliveries/${d.id}`)).state));
     await power(phone.id, true, 240_000);
-    await Promise.all(ds.map((d: any) => openWhenArrived(d.id, phone.secretFor(d.hash), 300_000)));
-    const fs = await Promise.all(ds.map((d: any) => waitState(d.id, ["Succeeded", "Failed"], 300_000)));
+    await Promise.all(ds.map((d) => openWhenArrived(d.id, phone.secretFor(d.hash), 300_000)));
+    const fs = await Promise.all(ds.map((d) => waitState(d.id, ["Succeeded", "Failed"], 300_000)));
     const pass = up && fs.every((f: any) => f.state === "Succeeded");
-    return { pass, killToRpcMs: back, heldAfterRestart: statuses, finals: fs.map((f: any) => f.state),
-      result: `Post office node killed with 3 payments held; back in ${(back / 1000).toFixed(1)} s, all 3 still held (${statuses.join(", ")}), all 3 delivered.` };
+    return { pass, nodeBackMs: nodeBack, apiBackMs: apiBack, heldAfterRestart: statuses, stateAfterApiRestart: reconciled, finals: fs.map((f: any) => f.state),
+      result: `Post office node and API killed with 5 payments held; node back in ${(nodeBack / 1000).toFixed(1)} s, all 5 still held (${[...new Set(statuses)].join(", ")}); API reconciled them as ${[...new Set(reconciled)].join(", ")}; all 5 delivered.` };
+  },
+  // Nobody watching: a timer wakes the phone at a random time; the phone opens the envelope by itself.
+  async "unattended-land"() {
+    await power(phone.id, false);
+    const d = await send();
+    await waitState(d.id, ["Deferred"]);
+    const delay = Math.round((Number(process.env.MIN_DELAY ?? 20) + Math.random() * Number(process.env.SPREAD ?? 40)) * 60_000);
+    const sentAt = Date.now();
+    await sleep(delay);
+    const wokeAt = Date.now();
+    await power(phone.id, true, 240_000);
+    await openWhenArrived(d.id, phone.secretFor(d.hash), 300_000);
+    const f = await waitState(d.id, ["Succeeded", "Failed"]);
+    const pass = f.state === "Succeeded";
+    return { pass, sentAt: new Date(sentAt).toISOString(), wokeAt: new Date(wokeAt).toISOString(), landedAt: new Date(finalAt(f)).toISOString(), final: f.state,
+      result: `Sent with the phone off; a timer woke it ${(delay / 60000).toFixed(0)} minutes later with nobody watching; landed ${((finalAt(f) - wokeAt) / 1000).toFixed(1)} s after the wake.` };
   },
 };
 

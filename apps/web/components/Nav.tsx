@@ -80,7 +80,7 @@ export function Nav() {
         <Link href="/" aria-label="Restante home" className="flex min-h-11 items-center"><Wordmark /></Link>
         <div className="hidden items-center gap-1 lg:flex">
           {LINKS.map((l) => (
-            <Link key={l.label} href={l.href} className="rounded-lg px-3 py-2 text-[14.5px] text-ink-2 transition-colors hover:text-ink">{l.label}</Link>
+            <Link key={l.label} href={l.href} className="flex min-h-11 items-center rounded-lg px-3 text-[14.5px] text-ink-2 transition-colors hover:text-ink">{l.label}</Link>
           ))}
         </div>
         <div className="hidden items-center gap-2 lg:flex">

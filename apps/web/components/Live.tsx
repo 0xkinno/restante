@@ -30,14 +30,14 @@ export function LiveRecord() {
   } : FACTS.lastDelivery;
   const json = JSON.stringify(rec, null, 2);
   return (
-    <div className="card w-full max-w-[380px] overflow-hidden !rounded-[14px] !bg-[color:var(--ink)] text-[color:var(--paper)]">
+    <div className="card w-full max-w-[380px] overflow-hidden !rounded-[14px] !border-[#22345a] !bg-[#0B1B3A] text-[#F3EFE6]">
       <div className="flex items-center justify-between border-b px-4 py-2" style={{ borderColor: "color-mix(in oklab, var(--paper) 16%, transparent)" }}>
         <span className="mono text-[11px] tracking-[.12em] uppercase opacity-70">last delivery · /stats</span>
         <span className="mono flex items-center gap-1.5 text-[11px] tracking-[.12em] uppercase" style={{ color: offline ? "var(--brass-glow)" : "var(--fiber-glow)" }}>
           <span className="dot" aria-hidden /> {offline ? "recorded" : "live"}
         </span>
       </div>
-      <pre className="mono overflow-x-auto px-4 py-3 text-[12.5px] leading-[1.6]" aria-live="polite">
+      <pre tabIndex={0} role="region" aria-label="Last delivery record" className="mono overflow-x-auto px-4 py-3 text-[12.5px] leading-[1.6]" aria-live="polite">
         {json.split("\n").map((line, i) => {
           const m = line.match(/^(\s*)"([^"]+)":\s(.*?)(,?)$/);
           if (!m) return <div key={i} className="opacity-60">{line}</div>;

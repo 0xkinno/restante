@@ -31,7 +31,7 @@ export default function PostOfficePage() {
       </ul>
       <h2 className="display mt-16 text-[36px]">The post office&apos;s channels</h2>
       <p className="mt-2 text-[14px] text-ink-2">Read from <span className="mono">list_channels</span> on the post office node. Held payments show as pending TLCs with their expiry.</p>
-      <div className="card mt-4 overflow-x-auto !p-0">
+      <div tabIndex={0} role="region" aria-label="Scrollable content" className="card mt-4 overflow-x-auto !p-0">
         <table className="w-full min-w-[640px] text-left text-[14px]">
           <thead><tr className="label"><th className="px-4 py-3 font-normal">Peer</th><th className="px-4 py-3 font-normal">State</th><th className="px-4 py-3 font-normal">Post side</th><th className="px-4 py-3 font-normal">Peer side</th><th className="px-4 py-3 font-normal">Held TLCs</th></tr></thead>
           <tbody>{c?.channels.map((x, i) => (

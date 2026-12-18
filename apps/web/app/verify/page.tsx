@@ -32,7 +32,7 @@ export default function VerifyPage() {
         <button className="btn btn-primary" type="submit">Verify</button>
       </form>
       <div className="mt-4 flex flex-wrap gap-2">
-        {list.slice(0, 12).map((d) => <button key={d.id} className="chip !normal-case hover:!text-ink" onClick={() => { setId(d.id); void run(d.id); }}>{d.id} · {fmtCkb(d.amountCkb)} · {d.state === "Succeeded" ? "delivered" : "returned"}</button>)}
+        {list.slice(0, 12).map((d) => <button key={d.id} className="chip min-h-11 !normal-case hover:!text-ink" onClick={() => { setId(d.id); void run(d.id); }}>{d.id} · {fmtCkb(d.amountCkb)} · {d.state === "Succeeded" ? "delivered" : "returned"}</button>)}
       </div>
       {err && <p role="alert" className="mt-4" style={{ color: "var(--postmark)" }}>{err}</p>}
       {checks && rec && (
@@ -40,10 +40,10 @@ export default function VerifyPage() {
           {checks.map((c) => (
             <li key={c.name} className="card flex items-start gap-4 p-5">
               <span className="mono mt-0.5 text-[13px] font-semibold" style={{ color: c.ok === true ? "var(--fiber)" : c.ok === false ? "var(--postmark)" : "var(--ink-2)" }}>{c.ok === true ? "PASS" : c.ok === false ? "FAIL" : "N/A"}</span>
-              <div><p className="font-medium">{c.name}</p><p className="mono mt-1 break-all text-[12px] text-ink-2">{c.detail}</p></div>
+              <div className="min-w-0"><p className="font-medium">{c.name}</p><p className="mono mt-1 break-all text-[12px] text-ink-2">{c.detail}</p></div>
             </li>
           ))}
-          <li className="card p-5"><p className="label">Raw record</p><pre className="mono mt-2 overflow-x-auto text-[12px]">{JSON.stringify(rec, null, 2)}</pre></li>
+          <li className="card p-5"><p className="label">Raw record</p><pre tabIndex={0} role="region" aria-label="Raw delivery record" className="mono mt-2 overflow-x-auto text-[12px]">{JSON.stringify(rec, null, 2)}</pre></li>
         </ul>
       )}
     </div>

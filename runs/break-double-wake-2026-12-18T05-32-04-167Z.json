@@ -1,0 +1,48 @@
+{
+  "startedAt": "2026-12-18T05:31:59.336Z",
+  "phoneNode": "guest2",
+  "summary": {
+    "pass": true,
+    "final": "Succeeded",
+    "leg2Payment": "Success",
+    "leg2SendEntries": 2,
+    "timeline": [
+      {
+        "state": "Addressed",
+        "at": 1797571919538,
+        "note": "1 CKB for Guest phone 2; wait up to 1440 min"
+      },
+      {
+        "state": "Deferred",
+        "at": 1797571919871,
+        "note": "held at the post office; returns 2026-12-19T05:31:59.538Z (sender)"
+      },
+      {
+        "state": "Dispatching",
+        "at": 1797571923489,
+        "note": "phone is back; leg 2 addressed on the same hash"
+      },
+      {
+        "state": "InFlight",
+        "at": 1797571923526,
+        "note": "post office sent leg 2"
+      },
+      {
+        "state": "InFlight",
+        "at": 1797571923626,
+        "note": "phone opened the envelope (leg 2 settled with its secret)"
+      },
+      {
+        "state": "SettlingUpstream",
+        "at": 1797571923887,
+        "note": "phone opened it; settling leg 1 with the same secret"
+      },
+      {
+        "state": "Succeeded",
+        "at": 1797571924157,
+        "note": "delivered; sender holds the secret as the receipt"
+      }
+    ],
+    "result": "Two simultaneous wakes and a third mid-flight: one leg 2 payment, delivered once (Succeeded)."
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "startedAt": "2026-12-18T05:32:04.168Z",
+  "phoneNode": "guest2",
+  "summary": {
+    "pass": true,
+    "final": "Failed",
+    "reason": "clock",
+    "returnLagMs": 1128,
+    "senderPayment": "Failed",
+    "result": "Phone stayed off: returned 1.1 s after its return time; the sender's payment shows Failed, so nothing left the sender."
+  }
+}

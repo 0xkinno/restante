@@ -7,10 +7,10 @@
   --paper-3: #DDD5C4;
   --ink: #0B1B3A;
   --ink-2: #4A5670;
-  --fiber: #007E6D;          /* text-safe on paper (4.6:1); the glow uses --fiber-glow */
+  --fiber: #00655A;          /* text-safe on paper and cards (4.9:1 on the darkest card); the glow uses --fiber-glow */
   --fiber-glow: #00C2A8;
-  --postmark: #C23A22;
-  --brass: #8E6C28;
+  --postmark: #A82F1A;
+  --brass: #735619;
   --brass-glow: #B08A3E;
   --rule: color-mix(in oklab, var(--ink) 14%, transparent);
   --rule-strong: color-mix(in oklab, var(--ink) 28%, transparent);
@@ -49,8 +49,9 @@
   --font-mono: var(--font-mono);
 }
 
-html { background: var(--paper); color: var(--ink); -webkit-text-size-adjust: 100%; }
+html { background: var(--paper); color: var(--ink); -webkit-text-size-adjust: 100%; overflow-x: clip; }
 body {
+  overflow-x: clip;
   font-family: var(--font-sans);
   font-size: 16px;
   line-height: 1.55;

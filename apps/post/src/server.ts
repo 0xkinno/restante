@@ -15,6 +15,7 @@ const PORT = Number(process.env.PORT ?? process.env.POST_PORT ?? 8790);
 const HOST = process.env.HOST ?? "127.0.0.1";
 const FEE_BPS = Number(process.env.RESTANTE_FEE_BPS ?? 50);
 const DAILY_CAP = ckbToShannons(process.env.RESTANTE_DAILY_CAP_CKB ?? "2000");
+const MAX_HELD_PER_PHONE = 110;
 const ADMIN = process.env.RESTANTE_ADMIN_TOKEN ?? (existsSync(join(ROOT, ".secrets/admin")) ? readFileSync(join(ROOT, ".secrets/admin"), "utf8").trim() : "");
 const PHONE_NODES = topology.nodes.filter((n) => n.role === "phone").map((n) => n.name);
 const SENDERS = topology.nodes.filter((n) => n.role === "sender").map((n) => n.name);
@@ -155,6 +156,14 @@ async function createDelivery(body: Record<string, unknown>, admin: boolean): Pr
   if (body.waitMinutes !== undefined) waitMs = Math.round(Number(body.waitMinutes) * MIN);
   if (!waitMs || waitMs < (admin ? MIN : 3 * MIN) || waitMs > 7 * DAY) throw new HttpError(400, "wait must be 3m, 10m, 1h, 1d, 3d or 7d");
   if (from !== "external" && sentToday() + amount > DAILY_CAP) throw new HttpError(429, "today's demo allowance is used up; try tomorrow");
+  // Admission control: Fiber allows 125 in-flight TLCs per channel direction; stop well before it.
+  const waiting = activeDeliveries().filter((x) => x.phoneNode === phone.node);
+  if (waiting.length >= MAX_HELD_PER_PHONE) throw new HttpError(503, "this phone already has too many payments waiting; try again after some land or return");
+  // Liquidity: the post office must be able to carry everything waiting for this phone.
+  const link = await phoneLink(phone.node);
+  const owed = waiting.reduce((s, x) => s + x.amount, 0n) + amount;
+  if (link.outboundCkb !== null && ckbToShannons(String(Math.floor(Number(link.outboundCkb)))) < owed)
+    throw new HttpError(503, "the post office cannot carry that much to this phone right now; try a smaller amount");
 
   // Next unused receive slot of this phone (a hash whose secret only the phone holds).
   const slot = db.prepare("SELECT hash FROM slots WHERE phone_id = ? AND used = 0 ORDER BY created_at LIMIT 1").get(phone.id) as { hash: Hex } | undefined;

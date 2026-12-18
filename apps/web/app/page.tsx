@@ -129,7 +129,7 @@ export default function Home() {
           <Reveal><ClockDial /></Reveal>
           <Reveal delay={0.1} className="space-y-5">
             <p className="text-[18px]">A held Fiber payment can wait for days, but not forever. The receiving node gives it back about 161 minutes before the expiry the route set. So the post office reads that expiry off its own channel the moment the money arrives, and works backwards.</p>
-            <pre className="card mono overflow-x-auto !rounded-[12px] p-4 text-[13px] leading-[1.7]">{`last_dispatch = tlc_expiry - 161 min (fail-back)
+            <pre tabIndex={0} role="region" aria-label="Scrollable content" className="card mono overflow-x-auto !rounded-[12px] p-4 text-[13px] leading-[1.7]">{`last_dispatch = tlc_expiry - 161 min (fail-back)
                            - 79 min  (time for her phone to open it)
                            - 15 min  (safety)
 returns_at    = min(your chosen wait, last_dispatch)`}</pre>
@@ -172,7 +172,7 @@ returns_at    = min(your chosen wait, last_dispatch)`}</pre>
       {/* 07 REAL */}
       <Section n="07" id="real" kicker="What is real" title="What runs for real, and what this build does not do yet.">
         <Reveal>
-          <div className="card overflow-x-auto !p-0">
+          <div tabIndex={0} role="region" aria-label="Scrollable content" className="card overflow-x-auto !p-0">
             <table className="w-full min-w-[560px] text-left text-[14.5px]">
               <thead><tr className="label"><th className="px-5 py-3 font-normal">Part</th><th className="px-5 py-3 font-normal">Status</th><th className="px-5 py-3 font-normal">Detail</th></tr></thead>
               <tbody>{REAL_TABLE.map((r) => (

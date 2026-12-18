@@ -33,7 +33,7 @@ export default function Proof() {
       ) : <p className="mt-3 text-ink-2">Running.</p>}
 
       <h2 className="display mt-12 text-[36px]">Probes</h2>
-      <div className="card mt-4 overflow-x-auto !p-0"><table className="w-full min-w-[600px] text-left text-[14px]"><tbody>
+      <div tabIndex={0} role="region" aria-label="Scrollable content" className="card mt-4 overflow-x-auto !p-0"><table className="w-full min-w-[600px] text-left text-[14px]"><tbody>
         {[
           ["P1", "Plain send to a stopped node", `${p.plainSendToOffPhone?.finalStatus ?? "Failed"} in ${ms(p.plainSendToOffPhone?.ms)}: ${p.plainSendToOffPhone?.error ?? "..."}`],
           ["P2", "Measured TLC expiry minus requested final_expiry_delta", p.measuredExpiryMinusRequestedMs != null ? `+${(p.measuredExpiryMinusRequestedMs / 3.6e6).toFixed(3)} h (the channel's tlc_expiry_delta)` : "..."],

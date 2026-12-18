@@ -96,13 +96,17 @@ export function PhoneScreen({ phoneId, label, onState }: { phoneId: string; labe
   };
 
   const on = !!phone?.on;
+  const whose = label === "My" ? "your" : `${label}'s`;
   const visible = list.slice(0, 6);
   return (
     <div className="relative mx-auto w-[300px] max-w-full select-none">
       {/* side power button */}
-      <button onClick={press} disabled={!phone || busy} aria-label={on ? `Switch ${label}'s phone off` : `Switch ${label}'s phone on`} aria-pressed={on}
-        className="absolute -right-[11px] top-[120px] z-10 h-[64px] w-[12px] rounded-r-[5px] transition-transform active:translate-x-[-2px] disabled:opacity-60"
-        style={{ background: "var(--ink)", boxShadow: busy ? "var(--glow)" : undefined }} data-primary />
+      <button onClick={press} disabled={!phone || busy} aria-label={on ? `Switch ${whose} phone off` : `Switch ${whose} phone on`} aria-pressed={on}
+        className="group absolute -right-[33px] top-[110px] z-10 h-[84px] w-[44px] disabled:opacity-60" data-primary>
+        {/* the visible button is 12 px wide; the tap area is 44 px */}
+        <span aria-hidden className="absolute left-[22px] top-[10px] block h-[64px] w-[12px] rounded-r-[5px] transition-transform group-active:translate-x-[-2px]"
+          style={{ background: "var(--ink)", boxShadow: busy ? "var(--glow)" : undefined }} />
+      </button>
       <div className="rounded-[44px] p-[11px]" style={{ background: "var(--ink)", boxShadow: "0 30px 80px -30px color-mix(in oklab, var(--ink) 70%, transparent)" }}>
         <div className="relative h-[560px] overflow-hidden rounded-[34px]" style={{ background: on ? "linear-gradient(180deg, color-mix(in oklab, var(--fiber-glow) 14%, #0F1C33), #0A1426)" : "#03060c" }}>
           <div className="absolute left-1/2 top-2 h-[22px] w-[92px] -translate-x-1/2 rounded-full bg-black" aria-hidden />
@@ -112,12 +116,12 @@ export function PhoneScreen({ phoneId, label, onState }: { phoneId: string; labe
                 <span style={{ color: "var(--postmark)", opacity: 0.75 }}><PowerIcon size={34} /></span>
                 <p className="text-[15px] text-[#c9cfdb]">Phone off. Payments will wait.</p>
                 {busy && <p className="mono text-[11px] text-[#8b95a8]">{boot.at(-1) ?? "..."}</p>}
-                <p className="mono text-[10.5px] uppercase tracking-[.14em] text-[#5d677b]">press the side button</p>
+                <p className="mono text-[10.5px] uppercase tracking-[.14em] text-[#8a93a6]">press the side button</p>
               </motion.div>
             ) : (
               <motion.div key="on" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="flex h-full flex-col px-4 pb-4 pt-10 text-[#E9E4D8]">
                 <div className="mb-3 flex items-center justify-between">
-                  <span className="display text-[22px]">{label}&apos;s phone</span>
+                  <span className="display text-[22px]">{label === "My" ? "My phone" : `${label}'s phone`}</span>
                   <span className="mono text-[10px] uppercase tracking-[.14em]" style={{ color: phone?.online ? "#2EF2D0" : "#D8B46A" }}>{phone?.online ? "online" : "connecting"}</span>
                 </div>
                 {boot.length > 0 && (

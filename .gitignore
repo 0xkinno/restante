@@ -20,3 +20,8 @@ playwright-report/
 test-results/
 apps/post/data/
 *.log
+
+# UI captures: only the two README viewports are committed
+docs/captures/*
+!docs/captures/1440x900/
+!docs/captures/390x844/

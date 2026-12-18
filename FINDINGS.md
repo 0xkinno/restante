@@ -22,4 +22,40 @@ Setup: fnn v0.10.1 (d9b6bbd), Fiber testnet (Pudge), seven nodes on one host: `p
 
 ## Answers
 
-_Filled in from `runs/probe-*.json` after the runs._
+Raw output: `runs/probe-2026-12-18T05-15-53-193Z.json` (P1, P2, P4 to P7), `runs/probe-p3-*.json` (P3),
+`runs/counterfactual-*.json` (P1 repeated 20 times). Phone node for the probes: `guest2`.
+
+| # | Prediction held? | Measured |
+|---|---|---|
+| P1 | Yes | `send_payment` to an invoice of a stopped node is refused or fails in 517 ms with `Build payment route error: Failed to build route, PathFind error: no path found`. Nothing is held anywhere. Repeated 20 times in the counterfactual: 20 of 20 failed with the same error (1 as a Failed payment, 19 refused at `send_payment`) |
+| P2 | **No** | The TLC expiry at the post office is `now + final_tlc_expiry_delta + 14,400,011 ms`: exactly 4 hours more than requested. On a one-hop payment the payer adds the channel's own `tlc_expiry_delta` (4 h) on top of the final delta. So the real hold window is longer than the invoice suggests, and only the channel tells you by how much |
+| P3 | see below | Recorded in `runs/probe-p3-*.json` when the run ends |
+| P4 | Yes | The post office and the phone each held an invoice on the same payment hash; both showed `Received` for their own leg |
+| P5 | Yes | After the phone settled leg 2, `get_payment` at the post office returned the secret, and leg 1 was settled 267 ms later |
+| P6 | Yes | Post office node killed and restarted with 3 payments held: RPC answered again in 4.9 s, all 3 were still `Received`, all 3 were then delivered |
+| P7 | Yes | Power button to leg 2 sent: 4.8 s. Power button to delivered: 5.3 s. Across all recorded deliveries the p50 and p95 from wake to landed are in `docs/FACTS.json` (`stats.wakeToLandedMs`) |
+| P8 | Not attempted | Stretch only; nothing is claimed |
+
+## Other findings (not pre-registered, found while building)
+
+**F1. A one-hop payment needs `tlc_expiry_limit >= final_tlc_expiry_delta + 4 h`.** Leg 2 is a one-hop
+payment from the post office to the phone with `final_tlc_expiry_delta = 4 h`. With `tlc_expiry_limit = 4.5 h`
+route finding failed with `PathFind error: no path found`, which reads like an offline phone but is not.
+With 8 h and with the default (14 days) it routed. The limit must cover the final delta plus the channel's
+`tlc_expiry_delta` (4 h on testnet). `packages/post/src/relay.ts` now passes
+`LEG2_DELTA + HOP_DELTA + 30 min`.
+
+**F2. "no path found" means two different things.** It is the error for a stopped phone (P1) and for a
+too-tight expiry limit (F1). The post office therefore never treats one failed leg-2 attempt as final: it
+goes back to waiting, records a single note, and retries until the return time.
+
+**F3. Retried sends need a stale-session guard.** `get_payment` keeps a failed payment session after a
+retry starts a new one. The relay ignores a failed session whose `last_updated_at` is older than the
+current dispatch, so an old failure cannot return a payment that is now on its way.
+
+**F4. Node processes die with the shell that started them on Windows.** Starting `fnn` detached fixes it;
+the hosted build runs on Linux where the API supervises the processes directly.
+
+## P3 (fail-back) detail
+
+_Added when `runs/probe-p3-*.json` is written._

@@ -1,0 +1,11 @@
+{
+  "startedAt": "2026-12-18T05:34:05.671Z",
+  "phoneNode": "guest2",
+  "summary": {
+    "pass": true,
+    "final": "Failed",
+    "reason": "clock",
+    "phoneInvoice": null,
+    "result": "Phone woke after the return time: nothing was sent to it (phone invoice: never created); the money was already back with the sender."
+  }
+}

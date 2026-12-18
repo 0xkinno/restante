@@ -40,7 +40,7 @@ const probe = last("probe-2")?.j ?? null;
 const p3 = last("probe-p3")?.j ?? null;
 const cf = last("counterfactual")?.j ?? null;
 const replay = last("replay")?.j ?? null;
-const breaks = Object.fromEntries(["never-wakes", "late-wake", "post-restart", "wrong-secret", "double-wake", "unattended"].map((k) => [k, last(`break-${k}`)?.j?.summary ?? null]));
+const breaks = Object.fromEntries(["never-wakes", "late-wake", "post-restart", "wrong-secret", "double-wake", "unattended", "unattended-land"].map((k) => [k, last(`break-${k}`)?.j?.summary ?? null]));
 const channels = JSON.parse(readFileSync(join(ROOT, "infra/fnn/channels.json"), "utf8"));
 
 const facts = {
@@ -59,3 +59,15 @@ mkdirSync(join(ROOT, "docs"), { recursive: true });
 writeFileSync(join(ROOT, "docs/FACTS.json"), JSON.stringify(facts, null, 2) + "\n");
 writeFileSync(join(ROOT, "apps/web/lib/facts.json"), JSON.stringify(facts, null, 2) + "\n");
 console.log("FACTS:", JSON.stringify({ stats: facts.stats && { d: facts.stats.delivered, r: facts.stats.returned, lost: facts.stats.lost }, probes: !!facts.probes, cf: !!facts.counterfactual, replay: !!facts.replay }));
+
+// Refresh every marked number in the docs: <!--fact:key-->value<!--/fact-->. check-facts.mjs verifies them in CI.
+{
+  const { readFileSync: rd, existsSync: ex } = await import("node:fs");
+  const get = (k) => k.split(".").reduce((o, p) => (o == null ? undefined : o[p]), facts);
+  const fmt = (v) => (typeof v === "number" ? (Number.isInteger(v) ? v.toLocaleString("en-US") : String(+v.toFixed(1))) : String(v));
+  for (const f of ["README.md", "PROOF.md", "JUDGE.md"]) {
+    const p = join(ROOT, f); if (!ex(p)) continue;
+    const s = rd(p, "utf8").replace(/<!--fact:([\w.]+)-->(.*?)<!--\/fact-->/g, (m, k, old) => { const v = get(k); return v === undefined || v === null ? m : `<!--fact:${k}-->${fmt(v)}<!--/fact-->`; });
+    writeFileSync(p, s);
+  }
+}

@@ -1,94 +1,94 @@
 {
-  "generatedAt": "2026-12-18T05:20:28.546Z",
+  "generatedAt": "2026-12-18T05:36:54.751Z",
   "network": "testnet",
   "fnn": "v0.10.1 (d9b6bbd)",
   "stats": {
     "since": 1797570586854,
-    "deliveries": 7,
-    "delivered": 5,
-    "returned": 1,
-    "returnedByClock": 0,
+    "deliveries": 40,
+    "delivered": 28,
+    "returned": 3,
+    "returnedByClock": 2,
     "recalled": 1,
     "refusedLate": 0,
-    "waiting": 1,
+    "waiting": 9,
     "lost": 0,
     "deliveredLate": 0,
     "wakeToLandedMs": {
-      "p50": 1280,
-      "p95": 2769,
-      "n": 5
+      "p50": 1827,
+      "p95": 2072,
+      "n": 28
     },
     "fiberCalls": {
-      "total": 822,
+      "total": 3718,
       "byMethod": [
         {
           "method": "get_invoice",
-          "c": 212,
-          "ok": 203
-        },
-        {
-          "method": "send_payment",
-          "c": 160,
-          "ok": 13
-        },
-        {
-          "method": "get_payment",
-          "c": 148,
-          "ok": 147
+          "c": 1187,
+          "ok": 1155
         },
         {
           "method": "list_channels",
-          "c": 128,
-          "ok": 128
+          "c": 806,
+          "ok": 806
         },
         {
           "method": "list_peers",
-          "c": 121,
-          "ok": 121
+          "c": 766,
+          "ok": 766
         },
         {
-          "method": "connect_peer",
-          "c": 19,
-          "ok": 19
+          "method": "get_payment",
+          "c": 541,
+          "ok": 540
         },
         {
-          "method": "new_invoice",
-          "c": 13,
-          "ok": 13
+          "method": "send_payment",
+          "c": 217,
+          "ok": 69
         },
         {
           "method": "settle_invoice",
-          "c": 10,
-          "ok": 10
+          "c": 72,
+          "ok": 71
+        },
+        {
+          "method": "new_invoice",
+          "c": 69,
+          "ok": 69
+        },
+        {
+          "method": "connect_peer",
+          "c": 29,
+          "ok": 29
         },
         {
           "method": "node_info",
-          "c": 10,
-          "ok": 9
+          "c": 28,
+          "ok": 27
         },
         {
           "method": "cancel_invoice",
-          "c": 1,
-          "ok": 1
+          "c": 3,
+          "ok": 3
         }
       ]
     }
   },
   "lastDelivery": {
-    "id": "d_a5ea786e945e",
+    "id": "d_7c05fd5f3e19",
     "state": "Succeeded",
     "amount_ckb": 1,
     "phone": "guest2",
-    "returns_at": "2026-12-19T05:15Z",
-    "hash": "0x47f522ffd6c8..."
+    "returns_at": "2026-12-19T05:31Z",
+    "hash": "0x1f0a0992182d..."
   },
   "clockExample": {
-    "id": "d_a5ea786e945e",
-    "createdAt": 1797570937537,
-    "returnAt": 1797657337537,
-    "lastDispatchAt": 1797675337548,
-    "leg1TlcExpiry": 1797690637548,
-    "failBackAt": 1797680977548
+    "id": "d_7c05fd5f3e19",
+    "createdAt": 1797571919538,
+    "returnAt": 1797658319538,
+    "lastDispatchAt": 1797676319549,
+    "leg1TlcExpiry": 1797691619549,
+    "failBackAt": 1797681959549
   },
   "probes": {
     "plainSendToOffPhone": {
@@ -118,15 +118,85 @@
     "wakeToLeg2SentMs": 4777
   },
   "failBack": null,
-  "counterfactual": null,
+  "counterfactual": {
+    "sends": 20,
+    "plainDelivered": 0,
+    "restanteDelivered": 20,
+    "plainError": "Build payment route error: Failed to build route, PathFind error: no path found",
+    "wakeToAllSettledMs": 5677
+  },
   "replay": null,
   "breaks": {
-    "never-wakes": null,
-    "late-wake": null,
+    "never-wakes": {
+      "pass": true,
+      "final": "Failed",
+      "reason": "clock",
+      "returnLagMs": 1128,
+      "senderPayment": "Failed",
+      "result": "Phone stayed off: returned 1.1 s after its return time; the sender's payment shows Failed, so nothing left the sender."
+    },
+    "late-wake": {
+      "pass": true,
+      "final": "Failed",
+      "reason": "clock",
+      "phoneInvoice": null,
+      "result": "Phone woke after the return time: nothing was sent to it (phone invoice: never created); the money was already back with the sender."
+    },
     "post-restart": null,
-    "wrong-secret": null,
-    "double-wake": null,
-    "unattended": null
+    "wrong-secret": {
+      "pass": true,
+      "apiErr": "/deliveries/d_c03e5f78987f/release 409: Hash mismatch: that secret does not open this payment",
+      "nodeErr": "settle_invoice: Hash mismatch",
+      "stateAfterWrong": "InFlight",
+      "final": "Succeeded",
+      "result": "Wrong secret refused by the API and by the phone's node; payment stayed in flight; the right secret then delivered it (Succeeded)."
+    },
+    "double-wake": {
+      "pass": true,
+      "final": "Succeeded",
+      "leg2Payment": "Success",
+      "leg2SendEntries": 2,
+      "timeline": [
+        {
+          "state": "Addressed",
+          "at": 1797571919538,
+          "note": "1 CKB for Guest phone 2; wait up to 1440 min"
+        },
+        {
+          "state": "Deferred",
+          "at": 1797571919871,
+          "note": "held at the post office; returns 2026-12-19T05:31:59.538Z (sender)"
+        },
+        {
+          "state": "Dispatching",
+          "at": 1797571923489,
+          "note": "phone is back; leg 2 addressed on the same hash"
+        },
+        {
+          "state": "InFlight",
+          "at": 1797571923526,
+          "note": "post office sent leg 2"
+        },
+        {
+          "state": "InFlight",
+          "at": 1797571923626,
+          "note": "phone opened the envelope (leg 2 settled with its secret)"
+        },
+        {
+          "state": "SettlingUpstream",
+          "at": 1797571923887,
+          "note": "phone opened it; settling leg 1 with the same secret"
+        },
+        {
+          "state": "Succeeded",
+          "at": 1797571924157,
+          "note": "delivered; sender holds the secret as the receipt"
+        }
+      ],
+      "result": "Two simultaneous wakes and a third mid-flight: one leg 2 payment, delivered once (Succeeded)."
+    },
+    "unattended": null,
+    "unattended-land": null
   },
   "channels": [
     {

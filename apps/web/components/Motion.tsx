@@ -44,7 +44,7 @@ export function Stamp({ kind, at }: { kind: "delivered" | "returned"; at?: strin
       style={{ color, border: `2.5px solid ${color}`, boxShadow: `inset 0 0 0 2px color-mix(in oklab, ${color} 25%, transparent)` }}
     >
       <span className="text-[15px] font-semibold tracking-[.16em]">{kind === "delivered" ? "DELIVERED" : "RETURNED TO SENDER"}</span>
-      {at && <span className="text-[10.5px] tracking-[.12em] opacity-80">{at}</span>}
+      {at && <span className="text-[10.5px] tracking-[.12em]">{at}</span>}
     </motion.div>
   );
 }

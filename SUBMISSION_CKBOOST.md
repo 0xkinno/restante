@@ -115,7 +115,7 @@ the moment the phone comes back, and returns to you if it never does. It is for 
 home to family whose phones go dark with the grid.
 
 ### 2. Demo video
-FILM_URL. The film walks one journey: send to an off phone, the receipt with the return time, the phone
+Film: https://youtu.be/D7X_CQMNHpQ The film walks one journey: send to an off phone, the receipt with the return time, the phone
 switched on, delivered; then a return and a refused wrong secret. Mocked parts are called out: hosted
 recipient nodes, demo sender wallets, compressed time in the replay.
 

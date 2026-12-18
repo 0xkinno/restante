@@ -7,7 +7,7 @@
 It waits at a Fiber node like a letter at the post office counter, lands the moment the phone wakes,
 and comes back to the sender if it never does.
 
-[**Try it in 60 seconds**](https://restante-nu.vercel.app/try) · [Live app](https://restante-nu.vercel.app) · [Proof](https://restante-nu.vercel.app/proof) · [Verify a delivery](https://restante-nu.vercel.app/verify) · [For judges](#for-judges)
+[**Watch the 2:50 film**](https://youtu.be/D7X_CQMNHpQ) · [**Try it in 60 seconds**](https://restante-nu.vercel.app/try) · [Live app](https://restante-nu.vercel.app) · [Proof](https://restante-nu.vercel.app/proof) · [Verify a delivery](https://restante-nu.vercel.app/verify) · [For judges](#for-judges)
 
 [![CI](https://github.com/0xkinno/restante/actions/workflows/ci.yml/badge.svg)](https://github.com/0xkinno/restante/actions/workflows/ci.yml)
 [![Fiber testnet](https://img.shields.io/badge/Fiber-testnet%20%C2%B7%20fnn%20v0.10.1-00655A)](https://www.fiber.world/docs)
@@ -288,6 +288,7 @@ Market, sources and model: [/business](https://restante-nu.vercel.app/business).
 
 | Criterion | Where to look |
 |---|---|
+| Demo film | [2:50 walkthrough on YouTube](https://youtu.be/D7X_CQMNHpQ) |
 | Functional completeness | [/try](https://restante-nu.vercel.app/try): send, hold, wake, deliver, recall and return on testnet |
 | User flow and experience | One action, streamed progress, a receipt with the return time; guided tour on /try; [four outside testers](#four-people-tried-it) and the changes they asked for |
 | Relevance to Fiber and CKB | Hold invoices on one hash across two legs; the clock from `list_channels`; [SDK_SURFACE.md](SDK_SURFACE.md) |

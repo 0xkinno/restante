@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T15:47:23.852Z",
+  "generatedAt": "2026-12-18T15:55:05.533Z",
   "network": "testnet",
   "fnn": "v0.10.1 (d9b6bbd)",
   "stats": {
@@ -537,13 +537,13 @@
       "from": "post",
       "to": "mama",
       "ckb": 3000,
-      "link": "https://pudge.explorer.nervos.org/transaction/0x30d5b64083e665a53acba78a4909ff6c64828cdee17bc94c732b46b10f3f44d2"
+      "link": "https://pudge.explorer.nervos.org/transaction/0x5336fc1550f217b3304863cd784f2423e55f364bcad4a7b61a0c8316da2ce795"
     },
     {
       "from": "post",
       "to": "guest1",
       "ckb": 1500,
-      "link": "https://pudge.explorer.nervos.org/transaction/0xf6d0ba54044ce00b6fefd57801ae2a72f06f3b8b48c9650373538b4d1a3dac04"
+      "link": "https://pudge.explorer.nervos.org/transaction/0xcc8df9a58e1b8769467d2f187b821509ff04edbb257f395889784c1d304d3107"
     },
     {
       "from": "post",

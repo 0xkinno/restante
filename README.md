@@ -178,7 +178,7 @@ record and [`runs/`](runs/) by `pnpm facts`, and CI fails if they disagree.
 
 | Since launch | |
 |---|---|
-| Deliveries | <!--fact:stats.deliveries-->128<!--/fact--> |
+| Deliveries | <!--fact:stats.deliveries-->130<!--/fact--> |
 | Delivered to a phone that was off when it was sent | <!--fact:stats.delivered-->92<!--/fact--> |
 | Returned to the sender | <!--fact:stats.returned-->25<!--/fact--> |
 | Lost | <!--fact:stats.lost-->0<!--/fact--> |

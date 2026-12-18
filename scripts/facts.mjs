@@ -28,7 +28,7 @@ if (existsSync(dbPath) && !process.env.FACTS_NO_DB) {
     fiberCalls: { total: q("SELECT COUNT(*) c FROM fiber_calls")[0].c, byMethod: q("SELECT method, COUNT(*) c, SUM(ok) ok FROM fiber_calls GROUP BY method ORDER BY c DESC") },
   };
   // a recorded snapshot of recent deliveries, shown by the web app when the live post office cannot be reached
-  recent = q("SELECT d.id, d.state, d.reason, d.amount_shannons a, d.phone_node, p.label, d.created_at, d.return_at, d.updated_at FROM deliveries d LEFT JOIN phones p ON p.id = d.phone_id WHERE d.state IN ('Succeeded','Failed') AND COALESCE(d.tag,'') NOT LIKE 'debug%' ORDER BY d.updated_at DESC LIMIT 24")
+  recent = q("SELECT d.id, d.state, d.reason, d.amount_shannons a, d.phone_node, p.label, d.created_at, d.return_at, d.updated_at FROM deliveries d LEFT JOIN phones p ON p.id = d.phone_id WHERE (d.state = 'Succeeded' OR (d.state = 'Failed' AND d.reason IN ('clock','recall','late'))) AND COALESCE(d.tag,'') NOT LIKE 'debug%' ORDER BY d.updated_at DESC LIMIT 24")
     .map((r) => ({ id: r.id, state: r.state, reason: r.reason, amountCkb: String(Number(BigInt(r.a)) / 1e8), phone: r.phone_node === "mama" ? "Mama" : r.phone_node.replace(/^guest(\d)/, "Guest phone $1"), createdAt: r.created_at, returnAt: r.return_at, updatedAt: r.updated_at }));
   const ld = q("SELECT * FROM deliveries WHERE state = 'Succeeded' ORDER BY updated_at DESC LIMIT 1")[0];
   if (ld) {

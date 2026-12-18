@@ -42,11 +42,15 @@ export function PhoneScreen({ phoneId, label, onState }: { phoneId: string; labe
   const [fresh, setFresh] = useState<Set<string>>(new Set());
   const opening = useRef<Set<string>>(new Set());
   const first = useRef(true);
+  const target = useRef<boolean | null>(null); // the power state the user last asked for
 
   const load = useCallback(async () => {
     try {
       const [p, l] = await Promise.all([api<PhoneView>(`/phones/${phoneId}`), api<DeliveryView[]>(`/deliveries?phone=${phoneId}`)]);
       setPhone(p); setList(l);
+      // unlock the side button as soon as the phone has reached the state that was asked for,
+      // without depending on the power event arriving over the stream
+      if (target.current !== null && p.on === target.current && !p.powering) { target.current = null; setBusy(false); }
       const nf = new Set(fresh);
       for (const d of l) {
         const fin = d.state === "Succeeded" || d.state === "Failed";
@@ -80,7 +84,7 @@ export function PhoneScreen({ phoneId, label, onState }: { phoneId: string; labe
     const t = setInterval(load, 2500);
     const off = subscribe({ phone: phoneId }, (e) => {
       if (e.type === "power" && e.step) setBoot((b) => (e.on === false ? [e.step!] : [...b.slice(-6), e.step! + (e.ms ? ` · ${(e.ms / 1000).toFixed(1)} s` : "")]));
-      if (e.type === "power" && e.done) setBusy(false);
+      if (e.type === "power" && e.done) { target.current = null; setBusy(false); }
       load();
     });
     return () => { clearInterval(t); off(); };
@@ -88,7 +92,7 @@ export function PhoneScreen({ phoneId, label, onState }: { phoneId: string; labe
 
   const press = async () => {
     if (!phone || busy) return;
-    setBusy(true); setErr(null);
+    setBusy(true); setErr(null); target.current = !phone.on;
     setBoot(phone.on ? [] : ["Pressing power"]);
     setPhone({ ...phone, on: !phone.on });
     try { await api(`/phones/${phoneId}/power`, { on: !phone.on }); } catch (e) { setErr((e as Error).message); setBusy(false); }

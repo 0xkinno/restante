@@ -7,7 +7,7 @@ const runs = (prefix) => readdirSync(join(ROOT, "runs")).filter((f) => f.startsW
 const last = (prefix) => runs(prefix).at(-1) ?? null;
 const prev = existsSync(join(ROOT, "docs/FACTS.json")) ? JSON.parse(readFileSync(join(ROOT, "docs/FACTS.json"), "utf8")) : {};
 
-let stats = prev.stats ?? null, lastDelivery = prev.lastDelivery ?? null, clockExample = prev.clockExample ?? null;
+let recent = prev.recent ?? [], stats = prev.stats ?? null, lastDelivery = prev.lastDelivery ?? null, clockExample = prev.clockExample ?? null;
 const dbPath = process.env.RESTANTE_DB ?? join(ROOT, "apps/post/data/restante.db");
 if (existsSync(dbPath) && !process.env.FACTS_NO_DB) {
   const { DatabaseSync } = await import("node:sqlite");
@@ -27,6 +27,9 @@ if (existsSync(dbPath) && !process.env.FACTS_NO_DB) {
     wakeToLandedMs: { p50: pct(50), p95: pct(95), n: w2l.length },
     fiberCalls: { total: q("SELECT COUNT(*) c FROM fiber_calls")[0].c, byMethod: q("SELECT method, COUNT(*) c, SUM(ok) ok FROM fiber_calls GROUP BY method ORDER BY c DESC") },
   };
+  // a recorded snapshot of recent deliveries, shown by the web app when the live post office cannot be reached
+  recent = q("SELECT d.id, d.state, d.reason, d.amount_shannons a, d.phone_node, p.label, d.created_at, d.return_at, d.updated_at FROM deliveries d LEFT JOIN phones p ON p.id = d.phone_id WHERE d.state IN ('Succeeded','Failed') AND COALESCE(d.tag,'') NOT LIKE 'debug%' ORDER BY d.updated_at DESC LIMIT 24")
+    .map((r) => ({ id: r.id, state: r.state, reason: r.reason, amountCkb: String(Number(BigInt(r.a)) / 1e8), phone: r.phone_node === "mama" ? "Mama" : r.phone_node.replace(/^guest(\d)/, "Guest phone $1"), createdAt: r.created_at, returnAt: r.return_at, updatedAt: r.updated_at }));
   const ld = q("SELECT * FROM deliveries WHERE state = 'Succeeded' ORDER BY updated_at DESC LIMIT 1")[0];
   if (ld) {
     lastDelivery = { id: ld.id, state: ld.state, amount_ckb: Number(BigInt(ld.amount_shannons)) / 1e8, phone: ld.phone_node,
@@ -46,7 +49,7 @@ const channels = JSON.parse(readFileSync(join(ROOT, "infra/fnn/channels.json"), 
 const facts = {
   generatedAt: new Date().toISOString(),
   network: "testnet", fnn: "v0.10.1 (d9b6bbd)",
-  stats, lastDelivery, clockExample,
+  stats, lastDelivery, clockExample, recent,
   probes: probe && {
     plainSendToOffPhone: probe.P1, measuredExpiryMinusRequestedMs: probe.P2?.measuredMinusRequestedMs,
     sameHashTwoNodes: probe.P4?.sameHash, leg1SettleMs: probe.P5?.leg1SettleMs, postLearnedPreimage: probe.P5?.postLearnedPreimage,

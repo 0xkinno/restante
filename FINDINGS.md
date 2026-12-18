@@ -29,7 +29,7 @@ Raw output: `runs/probe-2026-12-18T05-15-53-193Z.json` (P1, P2, P4 to P7), `runs
 |---|---|---|
 | P1 | Yes | `send_payment` to an invoice of a stopped node is refused or fails in 517 ms with `Build payment route error: Failed to build route, PathFind error: no path found`. Nothing is held anywhere. Repeated 20 times in the counterfactual: 20 of 20 failed with the same error (1 as a Failed payment, 19 refused at `send_payment`) |
 | P2 | **No** | The TLC expiry at the post office is `now + final_tlc_expiry_delta + 14,400,011 ms`: exactly 4 hours more than requested. On a one-hop payment the payer adds the channel's own `tlc_expiry_delta` (4 h) on top of the final delta. So the real hold window is longer than the invoice suggests, and only the channel tells you by how much |
-| P3 | see below | Recorded in `runs/probe-p3-*.json` when the run ends |
+| P3 | Not as predicted, and more severe | The run was cut by an outage: every node was stopped from 07:21 to 10:01 UTC, across the predicted fail-back point (09:20). On restart the **paying** node force-closed the whole channel on chain within 67 s, "due to expired offered tlc", 1 h 59 min before the TLC's absolute expiry. See F6 |
 | P4 | Yes | The post office and the phone each held an invoice on the same payment hash; both showed `Received` for their own leg |
 | P5 | Yes | After the phone settled leg 2, `get_payment` at the post office returned the secret, and leg 1 was settled 267 ms later |
 | P6 | Yes | Post office node killed and restarted with 3 payments held: RPC answered again in 4.9 s, all 3 were still `Received`, all 3 were then delivered |
@@ -66,4 +66,46 @@ The loop now steps each delivery independently, with the per-hash lock still kee
 
 ## P3 (fail-back) detail
 
-_Added when `runs/probe-p3-*.json` is written._
+`runs/probe-p3-2026-12-18T10-03-54-000Z.json`. A 1 CKB payment from `ifeoma` was held at the post office at
+05:16:46 UTC with its TLC expiring at 12:01:46 UTC; the post office was predicted to fail it back by itself at
+09:20:46. The host machine slept at 07:21 and every node stopped until 10:01:55, so neither side was running
+at the predicted moment.
+
+What fnn did on restart:
+
+| Time (UTC) | Node | Log |
+|---|---|---|
+| 10:01:55 | both | started |
+| 10:03:02.550 | ifeoma (payer) | `Force closing channel 0x91de43e7... due to expired offered tlc` |
+| 10:03:02.611 | post | `Removing expired tlc 7 for channel 0x91de43e7...` |
+| 10:03:54.890 | ifeoma | closing transaction `0xa45c346f...c072` confirmed |
+
+**F6. Miss the fail-back point and the sender's channel closes.** The payer does not wait for the absolute
+expiry: once its own threshold for an offered TLC has passed, it force-closes the channel on chain. The money
+is safe (it went back to the sender's on-chain address) but the channel is gone and every later send from
+that sender fails until a new channel is opened (`runs/channels-before-f6.json` against
+`infra/fnn/channels.json`). Two consequences for Restante:
+
+1. The return clock is right to release well before fail-back (15 min of safety before the last dispatch
+   point, which is itself 79 min before fail-back). It never let a payment reach fail-back while running:
+   0 of the post office's returns went past their return time.
+2. The clock only works while the post office runs. An always-on host for the post office is a correctness
+   requirement, which is exactly the delivery model Hosted LSP formalises. The interim host for this build was
+   a laptop; it slept once, and this is the cost we measured.
+
+## Why the phone node is hosted, not in the browser
+
+The build plan listed a Fiber node compiled to WebAssembly in the recipient's tab as a SHOULD. It is not
+built, for three measured reasons:
+
+1. **Every browser node needs its own channel from the post office.** On testnet that is an on-chain
+   funding transaction per visitor, with the channel reserve locked, and one to two minutes of
+   confirmations before the first payment can land. A judge would wait on chain before seeing anything.
+2. **What the phone must own is the secret, and it does.** The secret is made in the recipient's browser
+   with `crypto.getRandomValues`, kept in IndexedDB, and only its hash is sent. The hosted node is given
+   the secret only at the moment of delivery, which is disclosed on every page that shows a phone.
+3. **"Phone off" is already real.** The phone's node is a separate fnn process that is truly stopped and
+   started; the counterfactual shows plain Fiber cannot pay it while it is off.
+
+The path to a node on the phone is the roadmap item "a phone wallet with the node inside", alongside
+moving the post office onto Hosted LSP.

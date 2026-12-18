@@ -2,15 +2,18 @@
 // Sender channels first, then post-funded channels to each phone. Waits for ChannelReady and writes
 // infra/fnn/channels.json with explorer links.
 //   npx tsx scripts/channels.ts [--only from:to]
-import { writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { topology, spec, rpcFor, sleep, ROOT } from "../apps/post/src/nodes.ts";
 import { multiaddr, ckbToShannons, type Channel } from "@restante/fiber";
 
 const pubkeys: Record<string, string> = {};
-for (const n of topology.nodes) pubkeys[n.name] = (await rpcFor(n.name).nodeInfo()).pubkey;
+// a phone that is switched off has no RPC; its pubkey is only needed if one of its channels is being opened
+for (const n of topology.nodes) pubkeys[n.name] = await rpcFor(n.name).nodeInfo().then((i) => i.pubkey).catch(() => "");
 const only = process.argv.includes("--only") ? process.argv[process.argv.indexOf("--only") + 1] : null;
 
 const live = (c: Channel) => !/Closed|ShuttingDown/i.test(c.state.state_name);
+const before: { from: string; to: string }[] = JSON.parse(readFileSync(`${ROOT}/infra/fnn/channels.json`, "utf8"));
+const known = (a: string, b: string) => !!pubkeys[a] && !!pubkeys[b];
 async function channelsBetween(a: string, b: string) {
   return (await rpcFor(a).listChannels(pubkeys[b])).channels.filter(live);
 }
@@ -41,6 +44,7 @@ for (;;) {
   const rows: string[] = [];
   let allReady = true;
   for (const ch of topology.channels) {
+    if (!known(ch.from, ch.to)) { rows.push(`${ch.from}->${ch.to}:off`); continue; }
     const cs = await channelsBetween(ch.from, ch.to);
     const s = cs[0]?.state.state_name ?? "missing";
     if (s !== "ChannelReady") allReady = false;
@@ -53,6 +57,7 @@ for (;;) {
 
 const out = [];
 for (const ch of topology.channels) {
+  if (!known(ch.from, ch.to)) { const old = before.find((b) => b.from === ch.from && b.to === ch.to); if (old) out.push(old); continue; }
   const c = (await channelsBetween(ch.from, ch.to))[0];
   if (!c) continue;
   const tx = c.channel_outpoint ? c.channel_outpoint.slice(0, 66) : null;

@@ -132,3 +132,16 @@ input[type="range"] { accent-color: var(--fiber); }
   .dash-flow, .float, .live-dot, .caret { animation: none !important; }
   * { scroll-behavior: auto !important; }
 }
+
+/* ---------- landing motion ---------- */
+.ticker-track { animation: ticker 48s linear infinite; }
+.ticker:hover .ticker-track { animation-play-state: paused; }
+@keyframes ticker { to { transform: translateX(-50%); } }
+.spin-slow { animation: spin 60s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.hero-fade { background: linear-gradient(90deg, var(--paper) 0%, var(--paper) 34%, color-mix(in oklab, var(--paper) 70%, transparent) 46%, transparent 60%); }
+.dot-field { background-image: radial-gradient(color-mix(in oklab, var(--ink) 16%, transparent) 1px, transparent 1.2px); background-size: 22px 22px; }
+.numeral { font-family: var(--font-display); font-size: clamp(120px, 16vw, 220px); line-height: .8; color: transparent; -webkit-text-stroke: 1px color-mix(in oklab, var(--ink) 16%, transparent); }
+.journey { background: repeating-linear-gradient(90deg, var(--fiber) 0 4px, transparent 4px 12px); background-size: 24px 2px; animation: journey 1.4s linear infinite; }
+@keyframes journey { to { background-position: 24px 0; } }
+@media (prefers-reduced-motion: reduce) { .ticker-track, .spin-slow, .journey { animation: none !important; } }

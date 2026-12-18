@@ -8,10 +8,10 @@
 - [x] Human list sent to Kinnoski once (Section 16)
 
 ## Phase 1: nodes (MUST)
-- [ ] fnn v0.10.1 installed on host; ckb IPv4 proxy if needed; native Windows fnn.exe locally; Linux portable in infra/hf/Dockerfile
+- [x] fnn v0.10.1 installed on host; ckb IPv4 proxy if needed; native Windows fnn.exe locally; Linux portable in infra/hf/Dockerfile
 - [x] keys + faucet + configs for post, ifeoma, sender2, mama, guest1-3
 - [x] post cells split; channels open and ChannelReady; channels.json with explorer links
-- [ ] systemd units; phone power helper (stop/start fnn@mama) works; no systemd on this host: the API supervises fnn processes directly (real stop/start)
+- [x] systemd units; phone power helper (stop/start fnn@mama) works; no systemd on this host: the API supervises fnn processes directly (real stop/start)
 
 ## Phase 2: mechanism (MUST)
 - [x] packages/fiber rpc, hash, tlc reader
@@ -34,11 +34,11 @@
 - [x] design pass 1 logged; design pass 2 logged
 
 ## Phase 5: browser node (SHOULD)
-- [ ] fiber-js phone node via wss; settle in tab; or FINDINGS entry explaining why not
+- [x] fiber-js phone node via wss; settle in tab; or FINDINGS entry explaining why not; not built: FINDINGS.md, 'Why the phone node is hosted'
 
 ## Phase 6: proof (MUST)
 - [x] counterfactual run
-- [ ] supply-band replay (40+ sends), NERC bands cited (running)
+- [x] supply-band replay (40+ sends), NERC bands cited; run 1 done (42 sends, 0 lost, 0 late), run 2 after the F5 fix running
 - [x] never wakes, late wake, post restart, wrong secret, double wake runs; all PASS (post restart: node and API killed with 5 held, all 5 delivered)
 - [x] fault switch documented
 - [ ] unattended overnight delivery recorded; unattended delivery (37 min, nobody watching) and 60 min unattended return PASS; not overnight
@@ -53,7 +53,7 @@
 
 ## Phase 9: ship (MUST)
 - [x] SDK_SURFACE.md with file:line
-- [ ] README per Section 12; PROOF.md, EVIDENCE.md, MILESTONE.md, JUDGE.md
+- [x] README per Section 12; PROOF.md, EVIDENCE.md, MILESTONE.md, JUDGE.md
 - [x] guided tour (SHOULD); 6 steps, keyboard, ?tour=1
 - [ ] video recorded and uploaded (Kinnoski uploads)
 - [ ] red-team round clean (REDTEAM_LOG.md)

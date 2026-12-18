@@ -2,6 +2,7 @@ import Link from "next/link";
 import { PostOffice } from "@/components/hero/PostOffice";
 import { GlowCard, Reveal, SmoothScroll } from "@/components/Motion";
 import { LiveRecord, StatRow, Pigeonholes, ClockDial } from "@/components/Live";
+import { CountUp, PowerDay, Ticker } from "@/components/Extras";
 import { MARKET } from "@/lib/market";
 import { REAL_TABLE } from "@/lib/honesty";
 import FACTS from "@/lib/facts.json";
@@ -10,11 +11,12 @@ const FILM = process.env.NEXT_PUBLIC_FILM_URL ?? "";
 
 function Section({ n, id, title, kicker, children }: { n: string; id: string; title: React.ReactNode; kicker?: string; children: React.ReactNode }) {
   return (
-    <section id={id} className="mx-auto max-w-[1200px] scroll-mt-24 px-5 pt-24 md:px-8 md:pt-32">
+    <section id={id} className="relative mx-auto max-w-[1200px] scroll-mt-24 px-5 pt-20 md:px-8 md:pt-24">
       <Reveal>
-        <div className="mb-10 grid gap-4 border-t rule pt-6 md:grid-cols-[120px_1fr]">
-          <span className="mono text-[13px] text-ink-2">{n}</span>
-          <div>
+        <div className="relative mb-10 grid gap-4 border-t rule pt-6 md:grid-cols-[120px_1fr]">
+          <span className="numeral pointer-events-none absolute -top-2 right-0 hidden select-none md:block" aria-hidden>{n}</span>
+          <span className="mono flex items-center gap-2 text-[13px] text-ink-2"><span className="inline-block h-px w-6" style={{ background: "var(--fiber)" }} />{n}</span>
+          <div className="relative">
             {kicker && <p className="label mb-3">{kicker}</p>}
             <h2 className="display max-w-[22ch] text-[40px] md:text-[56px]">{title}</h2>
           </div>
@@ -60,14 +62,15 @@ export default function Home() {
   return (
     <>
       <SmoothScroll />
-      {/* HERO */}
-      <section className="relative mx-auto max-w-[1280px] px-5 pb-10 pt-10 md:px-8 md:pt-16">
-        <div aria-hidden className="pointer-events-none absolute right-0 top-[-10%] h-[620px] w-[min(720px,100%)] rounded-full opacity-60 blur-3xl"
-          style={{ background: "radial-gradient(closest-side, color-mix(in oklab, var(--fiber-glow) 22%, transparent), transparent)" }} />
-        <div className="relative grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
-          <div className="relative z-10">
-            <p className="label mb-6">Fiber Network · Poste restante for money</p>
-            <h1 className="display text-[52px] sm:text-[64px] lg:text-[80px]">
+      {/* HERO: the scene sits behind the headline on wide screens and under it on small ones */}
+      <section className="relative overflow-hidden">
+        <div aria-hidden className="dot-field pointer-events-none absolute inset-0 opacity-50 [mask-image:linear-gradient(180deg,black,transparent_85%)]" />
+        <div className="absolute inset-y-0 right-0 hidden w-full xl:block" data-hero-scene><PostOffice /></div>
+        <div aria-hidden className="hero-fade pointer-events-none absolute inset-0 hidden xl:block" />
+        <div className="relative mx-auto flex max-w-[1280px] flex-col justify-center px-5 pb-12 pt-8 md:px-8 xl:min-h-[calc(100svh-104px)] xl:pb-16 xl:pt-6">
+          <div className="relative z-10 max-w-[560px] xl:max-w-[600px]" data-hero-copy>
+            <p className="label mb-6 flex items-center gap-2"><span className="dot live-dot" aria-hidden />Fiber Network · Poste restante for money</p>
+            <h1 className="display text-[52px] sm:text-[64px] lg:text-[76px] xl:text-[84px]">
               Send money to a phone that&apos;s <em className="italic" style={{ color: "var(--fiber)" }}>switched off.</em>
             </h1>
             <p className="mt-6 max-w-[46ch] text-[18px] text-ink-2">
@@ -79,10 +82,11 @@ export default function Home() {
             </div>
             <div className="mt-10"><LiveRecord /></div>
           </div>
-          <div className="relative z-0 -mx-4 lg:mx-0"><PostOffice /></div>
         </div>
-        <div className="relative mt-12"><StatRow /></div>
+        <div className="relative mx-auto max-w-[900px] px-3 pb-6 xl:hidden"><PostOffice crop /></div>
       </section>
+      <Ticker />
+      <div className="mx-auto max-w-[1200px] px-5 pt-10 md:px-8"><StatRow /></div>
 
       {/* 01 PROBLEM */}
       <Section n="01" id="problem" kicker="The problem" title={<>A payment network needs <em>both</em> phones on. Hers is off.</>}>
@@ -92,6 +96,7 @@ export default function Home() {
             <p>Her mother lives outside Nsukka. Her phone has been off since the evening outage.</p>
             <p>On a payment channel network the payment simply fails, because the receiver must be online when it arrives.</p>
             <p className="text-ink-2">With a bank, her mother has no account. With cash, a cousin travels.</p>
+            <div className="pt-4"><PowerDay /></div>
           </Reveal>
           <Reveal delay={0.1}>
             <div className="card overflow-hidden !p-0">
@@ -113,7 +118,8 @@ export default function Home() {
 
       {/* 02 HOW */}
       <Section n="02" id="how" kicker="How it works" title="Three things happen. Nobody in between can take the money.">
-        <div className="grid gap-5 md:grid-cols-3">
+        <div className="relative grid gap-5 md:grid-cols-3">
+          <div aria-hidden className="journey absolute left-[8%] right-[8%] top-[86px] hidden h-[2px] md:block" />
           {[
             { k: "key" as const, t: "Her phone keeps the key", b: "Her phone makes a secret and sends only its fingerprint. The money can only be opened by that secret." },
             { k: "hold" as const, t: "The post office holds it", b: "You pay now. The payment waits, locked, at a Fiber node. The receipt shows the exact time it comes back if she stays offline." },
@@ -152,8 +158,8 @@ returns_at    = min(your chosen wait, last_dispatch)`}</pre>
       {/* 05 PROOF */}
       <Section n="05" id="proof" kicker="Proof" title="Same sends, phone off. Plain Fiber delivers none. Restante delivers them on wake.">
         <div className="grid gap-5 md:grid-cols-2">
-          <Reveal><div className="card p-6"><p className="label">Plain send, phone off</p><p className="display mt-2 text-[72px] leading-none" style={{ color: "var(--postmark)" }}>{cf?.plainDelivered ?? 0}<span className="text-[28px] text-ink-2"> / {cf?.sends ?? 20}</span></p><p className="mt-2 text-ink-2">The real error from the node: no path to a node that is off.</p></div></Reveal>
-          <Reveal delay={0.08}><div className="card p-6" style={{ boxShadow: "var(--glow)" }}><p className="label">Restante, phone off</p><p className="display mt-2 text-[72px] leading-none" style={{ color: "var(--fiber)" }}>{cf?.restanteDelivered ?? "..."}<span className="text-[28px] text-ink-2"> / {cf?.sends ?? 20}</span></p><p className="mt-2 text-ink-2">Held at the post office, delivered when the phone came back.</p></div></Reveal>
+          <Reveal><div className="card p-6"><p className="label">Plain send, phone off</p><p className="display mt-2 text-[72px] leading-none" style={{ color: "var(--postmark)" }}>{cf?.plainDelivered ?? 0}<span className="text-[28px] text-ink-2"> / {cf?.sends ?? 20}</span></p><p className="mt-2 text-ink-2">This zero is the point: on its own, a payment channel network cannot reach a phone that is off. Every one failed with the node&apos;s own error, <span className="mono text-[13px]">no path found</span>.</p></div></Reveal>
+          <Reveal delay={0.08}><div className="card p-6" style={{ boxShadow: "var(--glow)" }}><p className="label">Restante, phone off</p><p className="display mt-2 text-[72px] leading-none" style={{ color: "var(--fiber)" }}><CountUp to={cf?.restanteDelivered ?? 0} /><span className="text-[28px] text-ink-2"> / {cf?.sends ?? 20}</span></p><p className="mt-2 text-ink-2">The same twenty, to the same switched-off phone: held at the post office, all delivered within {((FACTS.counterfactual as { wakeToAllSettledMs?: number } | null)?.wakeToAllSettledMs ?? 0) / 1000} s of it waking.</p></div></Reveal>
         </div>
         <Reveal className="mt-6 flex flex-wrap gap-3"><Link className="btn btn-ghost" href="/proof">Every run, with explorer links</Link><Link className="btn btn-ghost" href="/verify">Verify one yourself</Link></Reveal>
       </Section>
@@ -185,6 +191,23 @@ returns_at    = min(your chosen wait, last_dispatch)`}</pre>
           </div>
         </Reveal>
       </Section>
+
+      {/* CLOSE */}
+      <section className="mx-auto max-w-[1200px] px-5 pt-24 md:px-8">
+        <Reveal>
+          <div className="relative overflow-hidden rounded-[28px] px-6 py-14 text-center md:px-16 md:py-20" style={{ background: "#0B1B3A", color: "#F3EFE6" }}>
+            <div aria-hidden className="pointer-events-none absolute inset-0 opacity-60" style={{ background: "radial-gradient(600px 300px at 50% 120%, color-mix(in oklab, #2EF2D0 30%, transparent), transparent)" }} />
+            <div aria-hidden className="pointer-events-none absolute inset-0 opacity-[.15]" style={{ backgroundImage: "radial-gradient(#F3EFE6 1px, transparent 1.2px)", backgroundSize: "22px 22px" }} />
+            <p className="mono relative text-[12px] uppercase tracking-[.14em]" style={{ color: "#2EF2D0" }}>Testnet · no wallet needed</p>
+            <h2 className="display relative mx-auto mt-4 max-w-[20ch] text-[40px] md:text-[60px]">Switch a phone off. Send it money. Switch it back on.</h2>
+            <p className="relative mx-auto mt-4 max-w-[52ch] text-[17px]" style={{ color: "#C9CFDA" }}>Sixty seconds, real Fiber nodes, a real stopped phone node. Or recall it and watch it come back.</p>
+            <div className="relative mt-8 flex flex-wrap justify-center gap-3">
+              <Link href="/try" className="btn" style={{ background: "#2EF2D0", color: "#0B1B3A" }}>Try it in 60 seconds</Link>
+              <Link href="/verify" className="btn" style={{ border: "1px solid color-mix(in oklab, #F3EFE6 30%, transparent)", color: "#F3EFE6" }}>Verify a delivery</Link>
+            </div>
+          </div>
+        </Reveal>
+      </section>
     </>
   );
 }

@@ -3,10 +3,10 @@
     "from": "ifeoma",
     "to": "post",
     "ckb": 3000,
-    "channel_id": "0x91de43e7e641feae95e33a535bdbb1460c4975eab10817d0b7a77c515fac77cf",
+    "channel_id": "0xb10f2bde6d08098a6c99a1c7cc5603cdf4c8f17fb93451fc16414e555891c66f",
     "state": "ChannelReady",
-    "funding_tx": "0x4a3758298e0d80723c5b42e2206939ba5cc9d697c7784cd8aae6bf47c5ddc890",
-    "link": "https://pudge.explorer.nervos.org/transaction/0x4a3758298e0d80723c5b42e2206939ba5cc9d697c7784cd8aae6bf47c5ddc890"
+    "funding_tx": "0xb3ab362502217719fe276c4c77a94c96c3aa02e9ac0d6695fd1c3bec0bc21504",
+    "link": "https://pudge.explorer.nervos.org/transaction/0xb3ab362502217719fe276c4c77a94c96c3aa02e9ac0d6695fd1c3bec0bc21504"
   },
   {
     "from": "sender2",

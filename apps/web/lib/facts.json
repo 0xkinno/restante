@@ -1,95 +1,337 @@
 {
-  "generatedAt": "2026-12-18T06:52:23.173Z",
+  "generatedAt": "2026-12-18T10:46:24.884Z",
   "network": "testnet",
   "fnn": "v0.10.1 (d9b6bbd)",
   "stats": {
     "since": 1797570586854,
-    "deliveries": 85,
-    "delivered": 63,
-    "returned": 20,
-    "returnedByClock": 18,
+    "deliveries": 128,
+    "delivered": 92,
+    "returned": 25,
+    "returnedByClock": 23,
     "recalled": 2,
     "refusedLate": 0,
-    "waiting": 2,
+    "waiting": 6,
     "lost": 0,
     "deliveredLate": 0,
     "wakeToLandedMs": {
-      "p50": 1608,
-      "p95": 2067,
-      "n": 63
+      "p50": 1512,
+      "p95": 2055,
+      "n": 92
     },
     "fiberCalls": {
-      "total": 24633,
+      "total": 33133,
       "byMethod": [
         {
           "method": "get_invoice",
-          "c": 12187,
-          "ok": 12119
+          "c": 14465,
+          "ok": 14367
         },
         {
           "method": "list_channels",
-          "c": 4971,
-          "ok": 4971
+          "c": 7449,
+          "ok": 7449
         },
         {
           "method": "list_peers",
-          "c": 4823,
-          "ok": 4823
+          "c": 7231,
+          "ok": 7231
         },
         {
           "method": "get_payment",
-          "c": 1767,
-          "ok": 1766
+          "c": 2774,
+          "ok": 2773
         },
         {
           "method": "send_payment",
-          "c": 298,
-          "ok": 150
+          "c": 372,
+          "ok": 218
         },
         {
           "method": "node_info",
-          "c": 236,
-          "ok": 235
+          "c": 343,
+          "ok": 342
         },
         {
           "method": "new_invoice",
-          "c": 150,
-          "ok": 150
+          "c": 223,
+          "ok": 223
         },
         {
           "method": "settle_invoice",
-          "c": 143,
-          "ok": 141
+          "c": 201,
+          "ok": 199
         },
         {
           "method": "connect_peer",
-          "c": 37,
-          "ok": 37
+          "c": 43,
+          "ok": 43
         },
         {
           "method": "cancel_invoice",
-          "c": 21,
-          "ok": 20
+          "c": 32,
+          "ok": 30
         }
       ]
     }
   },
   "lastDelivery": {
-    "id": "d_8ab43c17ddbd",
+    "id": "d_ecb04ac32b01",
     "state": "Succeeded",
     "amount_ckb": 1,
-    "phone": "guest2",
-    "returns_at": "2026-12-19T06:51Z",
-    "hash": "0xe31c8aa63cd4..."
+    "phone": "guest1",
+    "returns_at": "2026-12-18T10:49Z",
+    "hash": "0x68c1462b096f..."
   },
   "clockExample": {
-    "id": "d_8ab43c17ddbd",
-    "createdAt": 1797576664901,
-    "returnAt": 1797663064901,
-    "lastDispatchAt": 1797681064911,
-    "leg1TlcExpiry": 1797696364911,
-    "failBackAt": 1797686704911
+    "id": "d_ecb04ac32b01",
+    "createdAt": 1797590239077,
+    "returnAt": 1797590959077,
+    "lastDispatchAt": 1797608959093,
+    "leg1TlcExpiry": 1797624259093,
+    "failBackAt": 1797614599093
   },
+  "recent": [
+    {
+      "id": "d_ecb04ac32b01",
+      "state": "Succeeded",
+      "reason": null,
+      "amountCkb": "1",
+      "phone": "Guest phone 1",
+      "createdAt": 1797590239077,
+      "returnAt": 1797590959077,
+      "updatedAt": 1797590240193
+    },
+    {
+      "id": "d_fbc3d2574c5a",
+      "state": "Succeeded",
+      "reason": null,
+      "amountCkb": "1",
+      "phone": "Guest phone 1",
+      "createdAt": 1797590138871,
+      "returnAt": 1797591578871,
+      "updatedAt": 1797590140230
+    },
+    {
+      "id": "d_2d8b6e4b5b5d",
+      "state": "Succeeded",
+      "reason": null,
+      "amountCkb": "1",
+      "phone": "Guest phone 1",
+      "createdAt": 1797590039287,
+      "returnAt": 1797590759287,
+      "updatedAt": 1797590126481
+    },
+    {
+      "id": "d_9db2639c18c0",
+      "state": "Succeeded",
+      "reason": null,
+      "amountCkb": "1",
+      "phone": "Guest phone 1",
+      "createdAt": 1797589939076,
+      "returnAt": 1797591379076,
+      "updatedAt": 1797590126479
+    },
+    {
+      "id": "d_69ed1a2b2604",
+      "state": "Succeeded",
+      "reason": null,
+      "amountCkb": "1",
+      "phone": "Guest phone 1",
+      "createdAt": 1797589838890,
+      "returnAt": 1797590558890,
+      "updatedAt": 1797590126449
+    },
+    {
+      "id": "d_b084b237762a",
+      "state": "Succeeded",
+      "reason": null,
+      "amountCkb": "1",
+      "phone": "Guest phone 1",
+      "createdAt": 1797589739289,
+      "returnAt": 1797591179289,
+      "updatedAt": 1797590126433
+    },
+    {
+      "id": "d_066c0377c802",
+      "state": "Succeeded",
+      "reason": null,
+      "amountCkb": "1",
+      "phone": "Guest phone 1",
+      "createdAt": 1797589639079,
+      "returnAt": 1797590359079,
+      "updatedAt": 1797590126431
+    },
+    {
+      "id": "d_3ba7c23172f8",
+      "state": "Succeeded",
+      "reason": null,
+      "amountCkb": "1",
+      "phone": "Guest phone 1",
+      "createdAt": 1797589538873,
+      "returnAt": 1797590978873,
+      "updatedAt": 1797589541119
+    },
+    {
+      "id": "d_a6a81f2e76d2",
+      "state": "Succeeded",
+      "reason": null,
+      "amountCkb": "1",
+      "phone": "Guest phone 1",
+      "createdAt": 1797589439260,
+      "returnAt": 1797590159260,
+      "updatedAt": 1797589440561
+    },
+    {
+      "id": "d_d9b31da07fa4",
+      "state": "Succeeded",
+      "reason": null,
+      "amountCkb": "1",
+      "phone": "Guest phone 1",
+      "createdAt": 1797589278140,
+      "returnAt": 1797589998140,
+      "updatedAt": 1797589407038
+    },
+    {
+      "id": "d_13ffc698689f",
+      "state": "Succeeded",
+      "reason": null,
+      "amountCkb": "1",
+      "phone": "Guest phone 1",
+      "createdAt": 1797589277527,
+      "returnAt": 1797590717527,
+      "updatedAt": 1797589407037
+    },
+    {
+      "id": "d_b46a1580a0fa",
+      "state": "Succeeded",
+      "reason": null,
+      "amountCkb": "1",
+      "phone": "Guest phone 1",
+      "createdAt": 1797589339087,
+      "returnAt": 1797590779087,
+      "updatedAt": 1797589406751
+    },
+    {
+      "id": "d_a1afa7ab5a8e",
+      "state": "Succeeded",
+      "reason": null,
+      "amountCkb": "1",
+      "phone": "Guest phone 1",
+      "createdAt": 1797589039063,
+      "returnAt": 1797589759063,
+      "updatedAt": 1797589406674
+    },
+    {
+      "id": "d_157bcbcd2161",
+      "state": "Failed",
+      "reason": "unpaid",
+      "amountCkb": "1",
+      "phone": "Guest phone 1",
+      "createdAt": 1797588932736,
+      "returnAt": null,
+      "updatedAt": 1797588945514
+    },
+    {
+      "id": "d_8d23b79ef67c",
+      "state": "Failed",
+      "reason": "unpaid",
+      "amountCkb": "1",
+      "phone": "Guest phone 1",
+      "createdAt": 1797588732335,
+      "returnAt": null,
+      "updatedAt": 1797588732356
+    },
+    {
+      "id": "d_20cef2de6962",
+      "state": "Failed",
+      "reason": "unpaid",
+      "amountCkb": "1",
+      "phone": "Guest phone 1",
+      "createdAt": 1797588632740,
+      "returnAt": null,
+      "updatedAt": 1797588632761
+    },
+    {
+      "id": "d_6f48a233cdfa",
+      "state": "Succeeded",
+      "reason": null,
+      "amountCkb": "1",
+      "phone": "Guest phone 1",
+      "createdAt": 1797588532532,
+      "returnAt": 1797589972532,
+      "updatedAt": 1797588601014
+    },
+    {
+      "id": "d_576b676f0e5c",
+      "state": "Succeeded",
+      "reason": null,
+      "amountCkb": "1",
+      "phone": "Guest phone 1",
+      "createdAt": 1797588232532,
+      "returnAt": 1797588952532,
+      "updatedAt": 1797588601012
+    },
+    {
+      "id": "d_314a38ad26aa",
+      "state": "Failed",
+      "reason": "unpaid",
+      "amountCkb": "1",
+      "phone": "Guest phone 1",
+      "createdAt": 1797588432360,
+      "returnAt": null,
+      "updatedAt": 1797588432404
+    },
+    {
+      "id": "d_6b204843ceb5",
+      "state": "Failed",
+      "reason": "unpaid",
+      "amountCkb": "1",
+      "phone": "Guest phone 1",
+      "createdAt": 1797588332759,
+      "returnAt": null,
+      "updatedAt": 1797588332815
+    },
+    {
+      "id": "d_44fcc9cd8c08",
+      "state": "Failed",
+      "reason": "clock",
+      "amountCkb": "1",
+      "phone": "Guest phone 1",
+      "createdAt": 1797578431590,
+      "returnAt": 1797579871590,
+      "updatedAt": 1797588139186
+    },
+    {
+      "id": "d_c599ee94c94b",
+      "state": "Failed",
+      "reason": "clock",
+      "amountCkb": "1",
+      "phone": "Guest phone 1",
+      "createdAt": 1797578331995,
+      "returnAt": 1797579051995,
+      "updatedAt": 1797588139171
+    },
+    {
+      "id": "d_c74af6d5ed09",
+      "state": "Failed",
+      "reason": "clock",
+      "amountCkb": "1",
+      "phone": "Guest phone 1",
+      "createdAt": 1797578131602,
+      "returnAt": 1797578851602,
+      "updatedAt": 1797588139165
+    },
+    {
+      "id": "d_b3575435155b",
+      "state": "Failed",
+      "reason": "clock",
+      "amountCkb": "1",
+      "phone": "Guest phone 1",
+      "createdAt": 1797578231794,
+      "returnAt": 1797579671794,
+      "updatedAt": 1797588139158
+    }
+  ],
   "probes": {
     "plainSendToOffPhone": {
       "accepted": true,
@@ -117,7 +359,36 @@
     "wakeToLandedMs": 5332,
     "wakeToLeg2SentMs": 4777
   },
-  "failBack": null,
+  "failBack": {
+    "probe": "P3",
+    "question": "When does fnn give a held payment back, and what happens if the post office is not running at that moment?",
+    "hash": "0x7df34b77ea7901c0e98f336f7f06801fdb9b1e153657048bbde2184ff2cea444",
+    "heldAt": "2026-12-18T05:16:46.721Z",
+    "tlcExpiry": "2026-12-18T12:01:46.722Z",
+    "predictedFailBack": "2026-12-18T09:20:46.722Z",
+    "outage": {
+      "from": "2026-12-18T07:21:17Z",
+      "to": "2026-12-18T10:01:55Z",
+      "cause": "the host machine slept; every node stopped"
+    },
+    "observed": {
+      "payerForceClose": "2026-12-18T10:03:02.550Z",
+      "payerLog": "Force closing channel 0x91de43e7... due to expired offered tlc",
+      "postLog": "Removing expired tlc 7 for channel 0x91de43e7...",
+      "closingTx": "0xa45c346fdbe823d3bdb98ca71037e58731ad884fc5e92d74fa4b23c3623bc072",
+      "closingTxConfirmed": "2026-12-18T10:03:54.890Z",
+      "beforeAbsoluteExpiryMs": 7124172,
+      "afterPredictedFailBackMs": 2535828
+    },
+    "result": "The paying node treats an offered TLC as expired well before its absolute expiry. Restarted 41 minutes after the predicted fail-back point, it force-closed the whole channel on chain within 67 s, 1 h 59 min before the absolute expiry. The sender's money came back on chain, not through the channel, and the channel had to be reopened.",
+    "implication": "A held payment must be released by the post office before the fail-back point, and the post office must be running to do it. Restante's return clock does this (it returns 15 min before the last dispatch point, which is itself 79 min before fail-back), but only while the post office node is up. Hosting the post office on an always-on machine is a correctness requirement, not a convenience.",
+    "artifacts": [
+      "infra/fnn/nodes/ifeoma/node.log",
+      "infra/fnn/nodes/post/node.log",
+      "runs/channels-before-f6.json",
+      "infra/fnn/channels.json"
+    ]
+  },
   "counterfactual": {
     "sends": 20,
     "plainDelivered": 0,
@@ -254,7 +525,7 @@
       "from": "ifeoma",
       "to": "post",
       "ckb": 3000,
-      "link": "https://pudge.explorer.nervos.org/transaction/0x4a3758298e0d80723c5b42e2206939ba5cc9d697c7784cd8aae6bf47c5ddc890"
+      "link": "https://pudge.explorer.nervos.org/transaction/0xb3ab362502217719fe276c4c77a94c96c3aa02e9ac0d6695fd1c3bec0bc21504"
     },
     {
       "from": "sender2",

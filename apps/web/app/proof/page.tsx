@@ -19,9 +19,10 @@ export default function Proof() {
       <p className="mt-3 max-w-[64ch] text-ink-2">Raw JSON for each run is in the repository under <span className="mono">runs/</span>. Facts regenerate with <span className="mono">pnpm facts</span>. Generated {new Date(F.generatedAt).toUTCString()}.</p>
 
       <h2 className="display mt-12 text-[36px]">Counterfactual</h2>
+      <p className="mt-2 max-w-[70ch] text-ink-2">The same phone is switched off and receives {cf?.sends ?? 20} sends of 1 CKB two ways. The zero on the left is the expected result, and the reason Restante exists: on its own, a payment channel network cannot reach a phone that is off.</p>
       <div className="mt-4 grid gap-4 md:grid-cols-2">
-        <div className="card p-6"><p className="label">Plain send_payment, phone off</p><p className="display text-[64px]" style={{ color: "var(--postmark)" }}>{cf ? `${cf.plainDelivered} / ${cf.sends}` : "..."}</p><p className="mono text-[12px] text-ink-2">{cf?.plainError ?? p.plainSendToOffPhone?.error}</p></div>
-        <div className="card p-6"><p className="label">Restante, same phone off</p><p className="display text-[64px]" style={{ color: "var(--fiber)" }}>{cf ? `${cf.restanteDelivered} / ${cf.sends}` : "..."}</p><p className="text-[13px] text-ink-2">held, then delivered after the phone woke</p></div>
+        <div className="card p-6"><p className="label">Plain send_payment, phone off</p><p className="display text-[64px]" style={{ color: "var(--postmark)" }}>{cf ? `${cf.plainDelivered} / ${cf.sends}` : "..."}</p><p className="text-[13px] text-ink-2">Expected: no route to a node that is off. The node&apos;s own error:</p><p className="mono mt-1 text-[12px] text-ink-2">{cf?.plainError ?? p.plainSendToOffPhone?.error}</p></div>
+        <div className="card p-6"><p className="label">Restante, same phone off</p><p className="display text-[64px]" style={{ color: "var(--fiber)" }}>{cf ? `${cf.restanteDelivered} / ${cf.sends}` : "..."}</p><p className="text-[13px] text-ink-2">held at the post office, then all delivered within {((cf as { wakeToAllSettledMs?: number } | null)?.wakeToAllSettledMs ?? 0) / 1000} s of the phone waking</p></div>
       </div>
 
       <h2 className="display mt-12 text-[36px]">Supply-band replay</h2>

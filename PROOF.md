@@ -57,6 +57,6 @@ return time, returned otherwise.
 
 ## Since launch (`/stats`)
 
-<!--fact:stats.deliveries-->85<!--/fact--> deliveries, <!--fact:stats.delivered-->63<!--/fact--> delivered,
-<!--fact:stats.returned-->20<!--/fact--> returned, <!--fact:stats.lost-->0<!--/fact--> lost,
+<!--fact:stats.deliveries-->128<!--/fact--> deliveries, <!--fact:stats.delivered-->92<!--/fact--> delivered,
+<!--fact:stats.returned-->25<!--/fact--> returned, <!--fact:stats.lost-->0<!--/fact--> lost,
 <!--fact:stats.deliveredLate-->0<!--/fact--> delivered after their return time.

@@ -1,108 +1,93 @@
-# Restante
+<div align="center">
 
-[![Live](https://img.shields.io/badge/live-restante-007E6D)](https://restante-nu.vercel.app)
-[![CI](https://github.com/0xkinno/restante/actions/workflows/ci.yml/badge.svg)](https://github.com/0xkinno/restante/actions/workflows/ci.yml)
-[![MIT](https://img.shields.io/badge/licence-MIT-8E6C28)](LICENSE)
-[![Fiber testnet](https://img.shields.io/badge/Fiber-testnet-C23A22)](https://www.fiber.world/docs)
+<img src="docs/media/banner.png" alt="Restante: send money to a phone that's switched off" width="100%">
+
+# Restante
 
 **Send money to a phone that's switched off.**
 
-![Restante landing page](docs/captures/1440x900/landing.png)
+It waits at a Fiber node like a letter at the post office counter, lands the moment the phone wakes,
+and comes back to the sender if it never does.
 
-Poste restante is the old post office service: a letter for someone with no fixed address waits at the
-counter until they walk in with ID, and goes back to the sender if nobody collects it. Restante does the
-same with a Fiber payment. It waits, locked, at a Fiber node, lands the moment the recipient's phone comes
-back, and returns to the sender if it never does.
+[**Try it in 60 seconds**](https://restante-nu.vercel.app/try) · [Live app](https://restante-nu.vercel.app) · [Proof](https://restante-nu.vercel.app/proof) · [Verify a delivery](https://restante-nu.vercel.app/verify) · [For judges](#for-judges)
 
-| | |
-|---|---|
-| Live app | https://restante-nu.vercel.app |
-| Try it in 60 seconds | https://restante-nu.vercel.app/try |
-| Film | `NEXT_PUBLIC_FILM_URL` (added when published) |
-| The post office, live | https://restante-nu.vercel.app/post-office |
-| Proof | https://restante-nu.vercel.app/proof |
-| Verify a delivery in your browser | https://restante-nu.vercel.app/verify |
-| API health and stats | `<API>/health`, `<API>/stats` (the API address is in the live app's footer) |
-| Submission | CKBoost, Show Me the Use Case: Fiber Network Product Hackathon |
+[![CI](https://github.com/0xkinno/restante/actions/workflows/ci.yml/badge.svg)](https://github.com/0xkinno/restante/actions/workflows/ci.yml)
+[![Fiber testnet](https://img.shields.io/badge/Fiber-testnet%20%C2%B7%20fnn%20v0.10.1-00655A)](https://www.fiber.world/docs)
+[![MIT](https://img.shields.io/badge/licence-MIT-735619)](LICENSE)
 
-| | |
-|---|---|
-| ![Try](docs/captures/1440x900/try.png) | ![Phone](docs/captures/390x844/phone.png) |
-| ![Track](docs/captures/1440x900/track.png) | ![Post office](docs/captures/1440x900/post-office.png) |
+</div>
 
-## The problem
+---
 
-It is 7:40 pm in Lagos and it is payday. Ifeoma, a nurse, sends money for her mother's market stock. Her
-mother lives outside Nsukka, and her phone has been off since the evening outage. On a payment channel
-network the payment simply fails: the receiver has to be online when it arrives. Her mother has no bank
-account. With cash, a cousin travels.
+## 7:40 pm, payday
 
-This is not an edge case. Every number below was read on the linked page.
+Ifeoma is a nurse in Lagos. It is payday, and she sends money home for her mother's market stock. Her
+mother lives outside Nsukka, and her phone went dark with the grid an hour ago.
 
-| Number | What it is | Source |
+On a payment channel network that payment fails, every time. The receiver's node has to be online when
+the money arrives, and hers is off. A bank does not help: her mother has no account. Cash means a cousin
+on a bus.
+
+Restante is named after **poste restante**, the old post office service for people with no fixed
+address: a letter waits at the counter until they walk in, and goes back to the sender if nobody
+collects it. Restante does the same with a Fiber payment.
+
+| | Plain Fiber, phone off | Restante, same phone off |
 |---|---|---|
-| 12 | Nigeria's national grid collapses and disturbances in 2024 | [The Guardian Nigeria](https://guardian.ng/?p=2492578) |
-| 4 hours | Minimum daily supply promised to the lowest tariff band (Band E); Band D is 8 hours | [NERC tariff bands A to E](https://nerc.gov.ng/faq/electricity-tariffs) |
-| 32.8 | Power outages a Nigerian firm sees in a typical month (2014 survey) | [World Bank Enterprise Surveys](https://ourworldindata.org/grapher/power-outages-in-firms-per-month) |
-| 25% | Share of people in Sub-Saharan Africa using mobile internet (2025) | [GSMA State of Mobile Internet Connectivity 2025](https://www.gsma.com/somic/wp-content/uploads/2025/09/The-State-of-Mobile-Internet-Connectivity-2025-Overview-Report.pdf) |
-| close to 9% | Average cost of sending $200 to Sub-Saharan Africa (Q1 2025); global average 6.49% | [World Bank Remittance Prices Worldwide](https://remittanceprices.worldbank.org/sites/default/files/rpw_main_report_and_annex_q125_1_0.pdf) |
+| Sends of 1 CKB | <!--fact:counterfactual.sends-->20<!--/fact--> | <!--fact:counterfactual.sends-->20<!--/fact--> |
+| Delivered | **<!--fact:counterfactual.plainDelivered-->0<!--/fact-->**, each one `PathFind error: no path found` | **<!--fact:counterfactual.restanteDelivered-->20<!--/fact-->**, all within <!--fact:counterfactual.wakeToAllSettledMs-->5,677<!--/fact--> ms of the phone waking |
 
-## The solution
+That zero is the point. It is the node's own answer to "pay a phone that is off", and it is why this
+product exists.
 
-1. Mama's phone makes a secret and keeps it. Only its hash leaves the phone.
-2. Ifeoma sends. The payment is held at the post office, a Fiber node, locked to that hash. Nobody there
-   can take it, because only the secret opens it.
-3. When Mama's phone comes back, the post office sends the payment on to it, locked to the same hash.
-   The phone opens it with its secret, and that same secret is what lets the post office collect from
-   Ifeoma. Delivered.
-4. If the phone does not come back before the return time, the held payment is cancelled and the money
-   is back with Ifeoma in seconds. No fee.
+<table>
+  <tr>
+    <td width="50%"><img src="docs/media/try.png" alt="Try: send 1 CKB to a phone whose Fiber node is stopped" width="100%"><br><sub><b>Try.</b> Send to Mama while her phone's Fiber node is really stopped.</sub></td>
+    <td width="50%"><img src="docs/media/track.png" alt="Track: every state of one delivery with its return clock" width="100%"><br><sub><b>Track.</b> Every state of one delivery, the return clock, the lock and the receipt.</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/media/post-office.png" alt="The post office: every waiting payment as a pigeonhole" width="100%"><br><sub><b>Post office.</b> Every payment that reached the counter, live from the node.</sub></td>
+    <td width="50%"><img src="docs/media/proof.png" alt="Proof: every number with the run that made it" width="100%"><br><sub><b>Proof.</b> Every number with the raw run that produced it.</sub></td>
+  </tr>
+</table>
 
-**What the recipient receives**: the money, and a receipt that proves it (the secret matches the hash).
-**What the sender controls**: how long it waits (1 hour, 1 day, 3 days, 7 days), and a Recall button
-until it lands. The receipt shows the exact return time, worked out from the real channel.
+## Contents
 
-> Money sent through Restante reaches the right phone or comes back to the sender. No one in between,
-> including Restante, can keep it.
+1. [How it works, in four lines](#how-it-works-in-four-lines)
+2. [Try it](#try-it)
+3. [Under the hood](#under-the-hood): two legs, one lock, a clock read off the channel
+4. [Six things we learned about Fiber](#six-things-we-learned-about-fiber)
+5. [Measured](#measured) and [break it yourself](#break-it-yourself)
+6. [What is real and what is not](#what-is-real-and-what-is-not)
+7. [Business](#business)
+8. [For judges](#for-judges)
+9. [Run it yourself](#run-it-yourself)
 
-No AI decides anything here. Code computes the clock; the phone holds the key.
+## How it works, in four lines
 
-## Explore in 2 minutes
+1. **Her phone keeps the key.** Mama's phone makes a secret and keeps it. Only its hash leaves the phone.
+2. **The post office holds it.** Ifeoma pays now. The payment waits at a Fiber node, locked to that hash.
+   Nobody there can open it, Restante included.
+3. **Her phone wakes, it lands.** When the phone comes back, the post office forwards the payment on the
+   same lock. The phone opens it with its secret, and that same secret is what lets the post office
+   collect from Ifeoma.
+4. **Or it comes back.** If the phone stays dark past the return time, the held payment is cancelled and
+   the money is back with Ifeoma in seconds. No fee.
 
-1. **60 seconds.** Open [/try](https://restante-nu.vercel.app/try). Mama's phone is off: its Fiber node is
-   really stopped. Press **Send 1 CKB**. The receipt says "Waiting for Mama" with the return time. Press
-   the phone's side button. Watch it boot, the post office send, and the envelope open: Delivered.
-2. Switch the phone off, send another and press **Recall**. It comes back.
-3. Open [/verify](https://restante-nu.vercel.app/verify), pick a delivery, and your browser recomputes
-   `ckb_hash(secret) == payment_hash` and the return clock.
-4. Be the recipient yourself: open [/phone/new](https://restante-nu.vercel.app/phone/new) on your phone. The
-   secrets are made in your browser and never leave it.
-5. Open [/proof](https://restante-nu.vercel.app/proof) for every number below, with its raw run.
+The sender chooses how long it may wait, sees the exact return time on the receipt, and can recall it
+until it lands. The fee, 0.5%, is charged only on delivery.
 
-## How it works
+## Try it
 
-```mermaid
-flowchart LR
-  subgraph S["Ifeoma's phone (Lagos)"]
-    SW["Restante app<br/>sender wallet"]
-  end
-  subgraph R["Mama's phone (Nsukka)"]
-    RW["Restante app<br/>secret kept on the phone"]
-  end
-  subgraph P["The post office (Fiber node + Restante API)"]
-    API["Delivery clerk<br/>state machine + return clock"]
-    POST[("fnn: post")]
-    DB[("delivery record<br/>SQLite")]
-  end
-  RW -- "1. hash only (never the secret)" --> API
-  SW -- "2. leg 1: hold invoice on that hash" --> POST
-  POST -. "held: Deferred" .-> DB
-  RW -- "3. phone wakes" --> API
-  POST -- "4. leg 2: same hash" --> RN[("fnn: mama")]
-  RW -- "5. secret settles leg 2" --> RN
-  POST -- "6. same secret settles leg 1" --> SW
-  API -- "or: return clock passes, cancel leg 1" --> SW
-```
+| Time | Do this | You will see |
+|---|---|---|
+| 60 s | Open [/try](https://restante-nu.vercel.app/try) and press **Send 1 CKB** | "Waiting for Mama", with the return time. Her phone's Fiber node is stopped |
+| | Press the phone's side button | The node boots, the post office forwards, the envelope opens: **Delivered** |
+| 30 s | Switch it off, send again, press **Recall** | Returned to sender, no fee |
+| 30 s | Open [/verify](https://restante-nu.vercel.app/verify) and pick a delivery | Your browser recomputes `ckb_hash(secret) == payment_hash` and the clock |
+| 1 min | Open [/phone/new](https://restante-nu.vercel.app/phone/new) on your own phone | You are the recipient; the secrets are made in your browser |
+
+## Under the hood
 
 ```mermaid
 sequenceDiagram
@@ -114,217 +99,190 @@ sequenceDiagram
   M->>M: make secret S, keep it; H = ckb_hash(S)
   M->>P: register receive slot H (hash only)
   Note over M,N: power cut: phone and node go dark
-  I->>P: leg 1: pay hold invoice on H (amount + fee)
-  P->>P: Received. Read TLC expiry. Compute return clock. State Deferred
-  alt phone wakes before the return clock
+  I->>P: leg 1: pay a hold invoice on H
+  P->>P: Received. Read the TLC expiry off the channel. Deferred
+  alt the phone wakes before the return time
     M->>P: I'm back
-    P->>N: leg 2: new_invoice on the same H, send_payment
-    N-->>M: leg 2 Received
+    P->>N: leg 2: hold invoice on the same H, send_payment
     M->>N: settle with S
-    N-->>P: payment Success, preimage S
+    N-->>P: Success, preimage S
     P->>P: settle leg 1 with S
-    P-->>I: Success + S (the receipt)
-  else the return clock passes
+    P-->>I: Success, and S is the receipt
+  else the return time passes
     P->>P: cancel leg 1
-    P-->>I: Failed: InvoiceCancelled. Money back in seconds. Fee not charged
+    P-->>I: money back in seconds, no fee
   end
 ```
 
-Delivery states. The names mirror the delivery states in Fiber's Hosted LSP design
-([`docs/lsp.md`](https://github.com/nervosnetwork/fiber/blob/v0.11.0-rc2/docs/lsp.md) at v0.11.0-rc2):
+**One lock, two legs.** Leg 1 (sender to post office) and leg 2 (post office to phone) are hold invoices
+on the same payment hash. The post office can only collect leg 1 with the secret, and it only gets the
+secret when the phone opens leg 2. Custody never changes hands.
+
+**A clock read off the channel, not the invoice.** A held Fiber payment cannot wait forever: the receiving
+node gives it back about 161 minutes before its TLC expiry, and leg 2 needs its own time to settle. So the
+post office reads the real expiry from `list_channels` the moment leg 1 arrives and works backwards:
 
 ```
-Addressed         the phone has issued a receive slot (hash only)
-Deferred          leg 1 held at the post office; phone offline; waiting
-Dispatching       the phone is back; leg 2 invoice made on the same hash
-InFlight          leg 2 sent; the phone opens it with its secret
-SettlingUpstream  the post office has the secret; settling leg 1
-Succeeded         delivered; the sender's payment shows Success with the secret
-Failed            returned: leg 1 cancelled (return clock, recall, or permanent failure)
+last_dispatch_at  = leg1_tlc_expiry - 161 min (fail-back) - 79 min (leg 2) - 15 min (safety)
+return_at         = min(the sender's chosen wait, last_dispatch_at)
 ```
 
-Every transition is written to SQLite before the call that causes it, every transition is idempotent,
-one lock per payment hash, and on restart every open record is reconciled with the nodes before acting.
-Code: `packages/post/src/relay.ts`, tests in `packages/post/test/relay.test.ts`.
+It returns the payment at `return_at` and refuses to start leg 2 after `last_dispatch_at`.
+Code: [`packages/post/src/clock.ts`](packages/post/src/clock.ts), with unit tests.
 
-## The clock
+**A clerk that cannot lose a payment.** Each delivery moves through `Addressed`, `Deferred`,
+`Dispatching`, `InFlight`, `SettlingUpstream` and ends `Succeeded` or `Failed`; the names follow the
+delivery states in Fiber's Hosted LSP design ([`docs/lsp.md`](https://github.com/nervosnetwork/fiber/blob/v0.11.0-rc2/docs/lsp.md)).
+Every intent is written to SQLite before the call it causes, each transition is idempotent behind a lock
+per payment hash, and on restart every open record is reconciled with the nodes before anything new is
+done. Code: [`packages/post/src/relay.ts`](packages/post/src/relay.ts).
 
-A held Fiber payment cannot wait forever. The receiving node gives it back automatically 161 minutes
-before its TLC expiry (fnn v0.10.1), and the second leg needs its own time to settle. So:
-
-```
-leg1_tlc_expiry   read from list_channels at the post office once leg 1 is held
-FAILBACK          161 min    the node's own fail-back margin
-LEG2_BUDGET       79 min     leg 2's 4 h delta minus FAILBACK
-SAFETY            15 min
-
-last_dispatch_at  = leg1_tlc_expiry - FAILBACK - LEG2_BUDGET - SAFETY
-return_at         = min(sender's chosen wait, last_dispatch_at)
-```
-
-The post office returns the payment at `return_at`, and refuses to send leg 2 after `last_dispatch_at`
-(fail closed). Code: `packages/post/src/clock.ts`, ten unit tests.
-
-**What we found.** Everyone assumes a held payment can wait as long as its invoice says. We measured the
-TLC expiry at the post office and it was exactly
-<!--fact:probes.measuredExpiryMinusRequestedMs-->14,400,011<!--/fact--> ms (4 hours) later than the
-`final_tlc_expiry_delta` the sender asked for: on a one-hop payment the channel's own `tlc_expiry_delta`
-is added. The invoice does not tell you the real window; the channel does. Restante reads it from
-`list_channels` for every payment and prints the result on the receipt. Details in
-[FINDINGS.md](FINDINGS.md) and [DISCOVERY.md](DISCOVERY.md).
-
-## How Restante uses Fiber
-
-| Fiber RPC | Where | Why |
+| Fiber RPC | Used for | Where |
 |---|---|---|
-| `new_invoice` with `payment_hash` only (hold invoice) | `packages/fiber/src/rpc.ts:112` | Leg 1 at the post office and leg 2 at the phone, on the same hash |
-| `send_payment` with `final_tlc_expiry_delta`, `tlc_expiry_limit` | `packages/fiber/src/rpc.ts:138` | Both legs, with explicit expiries |
-| `settle_invoice` | `packages/fiber/src/rpc.ts:132` | Phone opens leg 2; the same secret then settles leg 1 |
-| `cancel_invoice` | `packages/fiber/src/rpc.ts:135` | The return |
-| `get_invoice`, `get_payment` | `packages/fiber/src/rpc.ts:131`, `:146` | Held or not; the secret arriving |
-| `list_channels` | `packages/fiber/src/rpc.ts:103` | The real TLC expiry for the return clock |
-| `connect_peer`, `list_peers`, `node_info`, `open_channel` | `packages/fiber/src/rpc.ts:100` to `:106` | Waking the phone; health; set-up |
+| `new_invoice` with `payment_hash` (hold invoice) | Leg 1 at the post office, leg 2 at the phone, one hash | [`rpc.ts:112`](packages/fiber/src/rpc.ts#L112) |
+| `send_payment` with explicit expiries | Both legs | [`rpc.ts:138`](packages/fiber/src/rpc.ts#L138) |
+| `settle_invoice`, `cancel_invoice` | Delivery and return | [`rpc.ts:132`](packages/fiber/src/rpc.ts#L132), [`:135`](packages/fiber/src/rpc.ts#L135) |
+| `get_invoice`, `get_payment` | Held or not; the secret arriving | [`rpc.ts:131`](packages/fiber/src/rpc.ts#L131), [`:146`](packages/fiber/src/rpc.ts#L146) |
+| `list_channels` | The real TLC expiry for the clock | [`rpc.ts:103`](packages/fiber/src/rpc.ts#L103) |
 
-Full table with every call site: [SDK_SURFACE.md](SDK_SURFACE.md). Versions: fnn v0.10.1 (`d9b6bbd`),
-Fiber testnet, `@ckb-ccc/core` for `ckb_hash`. Not used, so not claimed: pubsub, multi-path payments,
-watchtowers, cross-chain hubs, the browser node.
+Every call site: [SDK_SURFACE.md](SDK_SURFACE.md). Seven fnn v0.10.1 nodes on testnet, every channel
+funding transaction on the explorer: [`infra/fnn/channels.json`](infra/fnn/channels.json). Restante runs
+the delivery model Hosted LSP formalises on fnn v0.10.1 today, and is built to move onto Hosted LSP when it
+leaves release candidate.
 
-Restante runs the delivery model Hosted LSP formalises on fnn v0.10.1 today, and is built to move onto
-Hosted LSP when it leaves release candidate.
+## Six things we learned about Fiber
 
-Seven nodes on testnet, six channels, every funding transaction on the explorer:
-[`infra/fnn/channels.json`](infra/fnn/channels.json).
+The probe questions were written and committed before any probe ran. Full answers with raw runs:
+[FINDINGS.md](FINDINGS.md).
+
+1. **The real hold window is 4 hours longer than the one you asked for.** On a one-hop payment the
+   channel's own `tlc_expiry_delta` is added: we measured the TLC expiring
+   <!--fact:probes.measuredExpiryMinusRequestedMs-->14,400,011<!--/fact--> ms after
+   `now + final_tlc_expiry_delta`. A wallet that trusts the invoice is wrong by four hours.
+2. **A one-hop payment needs `tlc_expiry_limit` of at least `final_tlc_expiry_delta + 4 h`**, or route
+   finding fails.
+3. **"no path found" means two different things.** It is the error for a stopped phone and for a too
+   tight expiry limit, so the post office never treats one failed attempt as final.
+4. **Retried sends need a stale-session guard**, because `get_payment` keeps a failed session after a retry
+   starts a new one.
+5. **One slow delivery must not hold up the others.** Our first replay returned three payments that should
+   have landed; the clerk now steps each delivery on its own.
+6. **Miss the fail-back point and the sender's channel closes on chain.** When our host slept through a
+   held payment's fail-back point, the paying node force-closed the whole channel within 67 s of
+   restarting. The post office must release early, which the clock does, and must stay up.
 
 ## Measured
 
-All numbers come from `docs/FACTS.json`, generated from the delivery record and `runs/*.json` by
-`pnpm facts`. CI fails if a number here differs from it.
+Every number in this file is generated into [`docs/FACTS.json`](docs/FACTS.json) from the delivery
+record and [`runs/`](runs/) by `pnpm facts`, and CI fails if they disagree.
 
-**Counterfactual.** <!--fact:counterfactual.sends-->20<!--/fact--> sends of 1 CKB to the same phone while
-it is off. Plain Fiber `send_payment`: <!--fact:counterfactual.plainDelivered-->0<!--/fact--> delivered,
-every one failing with `PathFind error: no path found`. Restante:
-<!--fact:counterfactual.restanteDelivered-->20<!--/fact--> delivered, all of them within
-<!--fact:counterfactual.wakeToAllSettledMs-->5,677<!--/fact--> ms of the phone being switched on.
+| Since launch | |
+|---|---|
+| Deliveries | <!--fact:stats.deliveries-->128<!--/fact--> |
+| Delivered to a phone that was off when it was sent | <!--fact:stats.delivered-->92<!--/fact--> |
+| Returned to the sender | <!--fact:stats.returned-->25<!--/fact--> |
+| Lost | <!--fact:stats.lost-->0<!--/fact--> |
+| Delivered after its return time | <!--fact:stats.deliveredLate-->0<!--/fact--> |
+| Leg 2 sent to delivered, p50 / p95 | <!--fact:stats.wakeToLandedMs.p50-->1,512<!--/fact--> ms / <!--fact:stats.wakeToLandedMs.p95-->2,055<!--/fact--> ms |
+| Power button to delivered, end to end | <!--fact:probes.wakeToLandedMs-->5,332<!--/fact--> ms |
 
-**Supply-band replay.** The phone is switched on and off on a schedule built from NERC supply bands
-(8 hours of supply a day, then a day with none, as on a grid collapse day). Time is compressed: one hour
-plays as one minute. <!--fact:replay.sends-->42<!--/fact--> sends:
-<!--fact:replay.delivered-->29<!--/fact--> delivered, <!--fact:replay.returned-->13<!--/fact--> returned
-at their clock, <!--fact:replay.lost-->0<!--/fact--> lost, <!--fact:replay.early-->1<!--/fact--> returned
-early, <!--fact:replay.late-->0<!--/fact--> returned late;
-<!--fact:replay.matchesModel-->38<!--/fact--> matched what the schedule predicted.
-
-**Since launch** (durable totals, `/stats`): <!--fact:stats.deliveries-->85<!--/fact--> deliveries,
-<!--fact:stats.delivered-->63<!--/fact--> delivered, <!--fact:stats.returned-->20<!--/fact--> returned,
-<!--fact:stats.lost-->0<!--/fact--> lost, <!--fact:stats.deliveredLate-->0<!--/fact--> delivered after
-their return time. From the post office sending leg 2 to delivered: p50
-<!--fact:stats.wakeToLandedMs.p50-->1,608<!--/fact--> ms, p95
-<!--fact:stats.wakeToLandedMs.p95-->2,067<!--/fact--> ms. Power button to delivered, measured once end
-to end: <!--fact:probes.wakeToLandedMs-->5,332<!--/fact--> ms.
-
-**Both error directions.** A payment that should have landed but came back: counted in the replay as a
-mismatch against the schedule. A payment delivered after its return time: counted in `/stats` as
-`deliveredLate`, and must stay 0.
-
-**Cost per delivery.** Fee 0.5% of the amount, charged only on delivery. On-chain cost: the channel
-opening transactions in `infra/fnn/channels.json`, shared by every delivery through that channel. On
-direct channels there is no routing fee.
+**Supply-band replay.** The phone follows a power schedule built from NERC supply bands: 8 hours a day,
+then a day with none, as on a grid collapse day. Time is compressed, one hour played as one minute.
+<!--fact:replay.sends-->42<!--/fact--> sends: <!--fact:replay.delivered-->29<!--/fact--> delivered,
+<!--fact:replay.returned-->13<!--/fact--> returned, <!--fact:replay.lost-->0<!--/fact--> lost,
+<!--fact:replay.late-->0<!--/fact--> late, <!--fact:replay.matchesModel-->38<!--/fact--> matching what the
+schedule predicts. Every run, including the ones that found problems: [PROOF.md](PROOF.md).
 
 ## Break it yourself
 
-| Run | What happens | Command |
-|---|---|---|
-| Wrong secret | Refused by the API and by the phone's own node; the payment stays in flight | `pnpm tsx scripts/proof/breaks.ts wrong-secret` |
-| Double wake | Two wakes at once and a third mid-flight: one leg 2, delivered once | `pnpm tsx scripts/proof/breaks.ts double-wake` |
-| Never wakes | The phone stays off; returned at its return time; nothing left the sender | `pnpm tsx scripts/proof/breaks.ts never-wakes` |
-| Late wake | The phone wakes after the return time; nothing is sent to it | `pnpm tsx scripts/proof/breaks.ts late-wake` |
-| Post office restart | Node and API killed with 5 payments held; all 5 still deliver | `pnpm tsx scripts/proof/breaks.ts post-restart` |
-| Unattended return | Left alone for an hour; every payment comes back on its own clock | `pnpm tsx scripts/proof/breaks.ts unattended` |
-| Unattended delivery | A timer wakes the phone at a random time; it lands with nobody watching | `pnpm tsx scripts/proof/breaks.ts unattended-land` |
+| Run | What happens |
+|---|---|
+| Wrong secret | Refused by the API and by the phone's own node |
+| Double wake | Two wakes at once and a third mid-flight: delivered once |
+| Never wakes | Returned at its return time; nothing left the sender |
+| Late wake | The phone wakes after the return time; nothing is sent to it |
+| Post office restart | Node and API killed with 5 payments held; all 5 delivered |
+| Unattended return | Left alone for an hour; every payment back on its own clock |
+| Unattended delivery | A timer wakes the phone at a random time; it lands with nobody watching |
 
-Fault switch for the API: `RESTANTE_FAULT=late-dispatch` (the clerk believes it is too late to send and
-must return instead), `wrong-secret` (the clerk tries to settle with a wrong secret; the node refuses),
-`slow-wake` (leg 2 is delayed 20 s), `kill-post` (the API exits 45 s after start). Results of each run
-are on [/proof](https://restante-nu.vercel.app/proof) and in `runs/break-*.json`.
+`pnpm tsx scripts/proof/breaks.ts <run>`; results in `runs/break-*.json` and on
+[/proof](https://restante-nu.vercel.app/proof). The API also has a fault switch (`RESTANTE_FAULT`) for late
+dispatch, wrong secrets, slow wakes and a killed process. Our own red-team rounds:
+[REDTEAM_LOG.md](REDTEAM_LOG.md).
 
 ## What is real and what is not
 
 | Part | Status |
 |---|---|
-| Fiber testnet nodes, channels and payments | Real. Seven fnn v0.10.1 nodes, funding transactions on the explorer |
-| "Phone off" | Real. The phone's Fiber node process is stopped; a payment to it fails, as the counterfactual shows |
-| The secret | Real. Made in the recipient's browser (or the test script acting as the phone), stored there, only the hash sent |
-| The recipient's node | Hosted in this build. The phone hands the secret to its hosted node at the moment of delivery |
-| Sender wallets | Demo wallets (`ifeoma`, `sender2`) on the post office host. A sender with their own fnn node can pay leg 1 directly |
-| Replay timing | Compressed: one hour plays as one minute, labelled wherever it is shown |
-| Cash in and cash out | Not built. Needs a licensed partner |
-| Mainnet | Not used. Testnet only |
+| Fiber nodes, channels and payments | **Real.** fnn v0.10.1 on testnet; funding transactions on the explorer |
+| "Phone off" | **Real.** The phone's Fiber node process is stopped; plain Fiber cannot pay it |
+| The phone's secret | **Real.** Made in the recipient's browser and kept there; only the hash is sent |
+| The phone's node | **Hosted.** It runs beside the post office; the phone hands it the key at delivery |
+| Sender wallets | **Demo.** Funded from the testnet faucet; a sender with their own node can pay leg 1 |
+| Replay timing | **Compressed**, one hour as one minute, labelled wherever it appears |
+| Cash in and out, mainnet | **Not built.** Needs a licensed partner; testnet only |
 
 ## Business
 
-- **Fee only on delivery**: 0.5% of the amount. A returned payment costs nothing.
-- **Where the fee comes from**: leg 1 carries amount plus fee to the post office; leg 2 carries the amount.
-- **Who runs post offices**: Restante first, then POS agents and phone-charging kiosks that already serve
-  offline villages, earning the fee.
-- **Go to market**: (1) diaspora and city-to-village senders in Nigeria; (2) agent networks in Indonesia's
-  remote regions; (3) any Fiber wallet that wants its users to receive while offline.
-- **Roadmap**: move onto Hosted LSP when it leaves release candidate; a phone wallet with the Fiber node
-  inside the app; stablecoin (RUSD) deliveries; agent-run post offices; an SMS alert when money is waiting.
-- **Regulation**: Restante never pools money; money transmission licensing still applies past a pilot.
+- **Fee only on delivery**, 0.5%. A returned payment costs the sender nothing, so a dark phone is never
+  the sender's loss.
+- **Post offices run by agents.** POS agents and phone charging kiosks already serve offline villages;
+  they run post office nodes and earn the fee.
+- **Nigeria first**: diaspora and city to village senders, where sending $200 costs close to 9%
+  ([World Bank](https://remittanceprices.worldbank.org/sites/default/files/rpw_main_report_and_annex_q125_1_0.pdf)).
+  Then agent networks in Indonesia's remote regions, then any Fiber wallet whose users go offline.
+- **Roadmap**: Hosted LSP when it leaves release candidate; a phone wallet with the node inside; RUSD
+  deliveries; an SMS when money is waiting.
 
-More on [/business](https://restante-nu.vercel.app/business).
+Market, sources and model: [/business](https://restante-nu.vercel.app/business).
 
-## Judging criteria
+## For judges
 
 | Criterion | Where to look |
 |---|---|
-| Functional completeness | [/try](https://restante-nu.vercel.app/try): full send, hold, wake, deliver and return on testnet |
-| User flow and experience | /try, /send, /phone, /track: one action, streamed progress, receipt with the return time |
-| Relevance to Fiber and CKB | Hold invoices on one hash across two legs; clock from `list_channels`; [SDK_SURFACE.md](SDK_SURFACE.md) |
-| Technical soundness | Intent-first state machine, reconciliation on restart, 20 unit tests, break runs above |
-| User friendliness | Plain words on every screen; no Fiber terms on consumer pages |
-| Market viability | Sourced market table; fee only on delivery; /business |
-| Documentation quality | This file, [FINDINGS.md](FINDINGS.md), [PROOF.md](PROOF.md), [JUDGE.md](JUDGE.md) |
-| Practical usefulness | Money reaches a phone that is off, or comes back. Nobody can keep it |
-| Potential for further development | Hosted LSP, phone wallet, stablecoins, agent post offices |
+| Functional completeness | [/try](https://restante-nu.vercel.app/try): send, hold, wake, deliver, recall and return on testnet |
+| User flow and experience | One action, streamed progress, a receipt with the return time; guided tour on /try |
+| Relevance to Fiber and CKB | Hold invoices on one hash across two legs; the clock from `list_channels`; [SDK_SURFACE.md](SDK_SURFACE.md) |
+| Technical soundness | Intent-first state machine, restart reconciliation, break runs, [FINDINGS.md](FINDINGS.md) |
+| User friendliness | Plain words; no Fiber terms on consumer screens; checked at 7 sizes in both themes |
+| Market viability | Sourced market table; fee only on delivery; [/business](https://restante-nu.vercel.app/business) |
+| Documentation quality | This file, [PROOF.md](PROOF.md), [JUDGE.md](JUDGE.md), [DISCOVERY.md](DISCOVERY.md) |
+| Practical usefulness | Money reaches a phone that is off, or comes back; nobody can keep it |
+| Potential for further development | Hosted LSP, a phone wallet with the node inside, stablecoins, agent post offices |
+
+A five minute route through the build: [JUDGE.md](JUDGE.md).
 
 ## Run it yourself
 
 ```bash
 git clone https://github.com/0xkinno/restante && cd restante
 pnpm install
-pnpm test            # clock, state machine and verifier on an in-memory fake network: no nodes needed
-pnpm facts           # regenerates docs/FACTS.json from runs/ and the delivery record
+pnpm test     # clock, state machine and verifier on an in-memory network: no nodes needed
+pnpm check    # copy rules, facts against FACTS.json, names
 ```
 
-Full stack on testnet (Node 22.13 or later):
+The full stack on testnet (Node 22.13 or later):
 
 ```bash
-cp .env.example .env.local                # fill FIBER_SECRET_KEY_PASSWORD
-pnpm tsx scripts/keys.ts                  # node keys (kept outside git) and testnet addresses
-pnpm tsx scripts/faucet.ts                # testnet CKB for every node
-pnpm tsx scripts/nodes.ts start           # seven fnn nodes, RPC on 127.0.0.1 only
+pnpm tsx scripts/keys.ts          # node keys and their password, kept outside git
+pnpm tsx scripts/faucet.ts        # testnet CKB for every node
+pnpm tsx scripts/nodes.ts start   # seven fnn nodes, RPC on 127.0.0.1 only
 pnpm tsx scripts/split-cells.ts && pnpm tsx scripts/channels.ts
-pnpm post                                 # the post office API on 127.0.0.1:8790
-pnpm web                                  # the web app on localhost:3000
+pnpm post                         # the post office API on 127.0.0.1:8790
+pnpm web                          # the web app on localhost:3000
 ```
 
-## Repository
-
 ```
-apps/web        the web app (Next.js)
+apps/web        the web app (Next.js 15)
 apps/post       the post office API and node supervisor
 packages/fiber  Fiber RPC client, ckb_hash, TLC reader
-packages/post   return clock, delivery state machine, verifier (shared by API, /verify and tests)
-infra           node topology and configs; hosted container
-scripts         set-up, probes, proof and break runs, facts, checks
+packages/post   return clock, delivery state machine, verifier (shared by the API, /verify and tests)
+infra           node topology and configs; the hosted container
+scripts         set-up, probes, proof and break runs, facts and checks
 runs            raw JSON from every probe and proof run
-docs            FACTS.json, captures
 ```
 
-Docs: [TASK.md](TASK.md), [PROGRESS.md](PROGRESS.md), [MILESTONE.md](MILESTONE.md), [PROOF.md](PROOF.md),
-[EVIDENCE.md](EVIDENCE.md), [FINDINGS.md](FINDINGS.md), [DESIGN.md](DESIGN.md),
-[SDK_SURFACE.md](SDK_SURFACE.md), [JUDGE.md](JUDGE.md), [RISK.md](RISK.md).
+More: [DESIGN.md](DESIGN.md) · [THESIS.md](THESIS.md) · [RISK.md](RISK.md) · [MILESTONE.md](MILESTONE.md) ·
+[EVIDENCE.md](EVIDENCE.md) · [PROGRESS.md](PROGRESS.md)
 
-Disclosures: built by 0xkinno with AI coding tools; testnet only; the people in the story are described
-in [EVIDENCE.md](EVIDENCE.md). Licence: MIT.
+Built by 0xkinno with AI coding tools, on Fiber testnet. Licence: MIT.

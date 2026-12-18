@@ -38,12 +38,17 @@ for (const vp of VIEWPORTS) {
         const h1 = document.querySelector("h1"); if (h1 && vis(h1)) items.push(["h1", box(h1)]);
         document.querySelectorAll(".btn-primary").forEach((b, i) => vis(b) && items.push([`primary${i}`, box(b)]));
         const nav = document.querySelector("header nav, header"); if (nav && vis(nav)) items.push(["nav", box(nav)]);
-        const hero = document.getElementById("hero-svg"); if (hero && vis(hero)) items.push(["hero", box(hero)]);
+        // the landing scene is a full-width backdrop: what must not touch the copy is each object and label in it
+        for (const id of ["hero-svg", "hero-svg-crop"]) {
+          const svg = document.getElementById(id); if (!svg || !vis(svg)) continue;
+          svg.querySelectorAll("#phone-left, #pigeonholes, #slab, #phone-right, #postmark, #brass-clock, text").forEach((el, i) => items.push([`hero:${el.id || "label" + i}`, box(el)]));
+        }
         const hit = (a, b) => a.x < b.x + b.w - 1 && b.x < a.x + a.w - 1 && a.y < b.y + b.h - 1 && b.y < a.y + a.h - 1;
         const overlaps = [];
         for (let i = 0; i < items.length; i++) for (let j = i + 1; j < items.length; j++) {
           const [na, a] = items[i], [nb, b] = items[j];
           if ((na === "nav" || nb === "nav") && getComputedStyle(document.querySelector("header")).position !== "static") continue; // floating nav scrolls over content by design
+          if (na.startsWith("hero:") && nb.startsWith("hero:")) continue; // parts of one drawing
           if (hit(a, b)) overlaps.push(`${na}x${nb}`);
         }
         const small = [...document.querySelectorAll("a, button, [role=button], input, select")].filter(vis)

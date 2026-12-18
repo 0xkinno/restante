@@ -16,8 +16,14 @@ export function useStats(intervalMs = 6000) {
     const off = subscribe({}, (e) => { if (e.type === "delivery") load(); });
     return () => { alive = false; clearInterval(t); off(); };
   }, [intervalMs]);
-  return { stats, offline };
+  // Never paint an empty dashboard: until the live post office answers, show the last recorded totals.
+  return { stats: stats ?? (FACTS.stats as unknown as Stats), offline: offline || !stats, live: !!stats };
 }
+
+/** Only payments that reached the counter belong in a pigeonhole: a send the sender's node never paid was never held. */
+const held = (d: { state: string; reason: string | null }) => !(d.state === "Failed" && (d.reason === "unpaid" || d.reason === "permanent"));
+type Slot = Pick<DeliveryView, "id" | "state" | "reason" | "amountCkb" | "phone" | "createdAt" | "returnAt">;
+const RECORDED = (FACTS as unknown as { recent?: Slot[] }).recent ?? [];
 
 /** The hero's code card: the last delivery record, live from the post office. */
 export function LiveRecord() {
@@ -72,23 +78,27 @@ export function StatRow() {
 
 /** Pigeonholes: every waiting delivery is a lit slot. */
 export function Pigeonholes({ compact = false }: { compact?: boolean }) {
-  const [list, setList] = useState<DeliveryView[]>([]);
-  const { stats } = useStats(5000);
+  const [live, setLive] = useState<DeliveryView[] | null>(null);
+  const { stats, live: statsLive } = useStats(5000);
   useEffect(() => {
     let alive = true;
-    const load = () => api<DeliveryView[]>("/deliveries?limit=24").then((l) => alive && setList(l)).catch(() => undefined);
+    const load = () => api<DeliveryView[]>("/deliveries?limit=60").then((l) => alive && setLive(l.filter(held))).catch(() => undefined);
     load();
     const off = subscribe({}, () => load());
     const t = setInterval(load, 8000);
     return () => { alive = false; off(); clearInterval(t); };
   }, []);
+  const list: Slot[] = live && live.length ? live : RECORDED;
+  const recorded = !(live && live.length);
   const slots = Array.from({ length: compact ? 12 : 24 }, (_, i) => list[i] ?? null);
   return (
     <div>
       <div className="mb-4 flex flex-wrap items-center gap-3">
-        <span className="chip"><span className="dot live-dot" aria-hidden /> {stats?.waiting ?? 0} waiting now</span>
-        <span className="chip">{stats?.deliveries ?? 0} since launch</span>
-        <span className="chip">{stats?.fiberCalls.total.toLocaleString() ?? 0} Fiber calls</span>
+        <span className="chip"><span className={`dot ${statsLive ? "live-dot" : ""}`} style={{ color: statsLive ? "var(--fiber)" : "var(--brass)" }} aria-hidden /> {statsLive ? `${stats.waiting} waiting now` : "recorded snapshot"}</span>
+        <span className="chip">{stats.deliveries.toLocaleString()} since launch</span>
+        <span className="chip">{stats.delivered.toLocaleString()} delivered · {stats.lost} lost</span>
+        <span className="chip">{stats.fiberCalls.total.toLocaleString()} Fiber calls</span>
+        {recorded && <span className="text-[13px] text-ink-2">Latest finished deliveries, recorded from the testnet post office.</span>}
       </div>
       <ul className={`grid gap-2 ${compact ? "grid-cols-3 sm:grid-cols-4 md:grid-cols-6" : "grid-cols-2 sm:grid-cols-4 lg:grid-cols-6"}`}>
         {slots.map((d, i) => {

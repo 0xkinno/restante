@@ -1,0 +1,56 @@
+[
+  {
+    "from": "ifeoma",
+    "to": "post",
+    "ckb": 3000,
+    "channel_id": "0x91de43e7e641feae95e33a535bdbb1460c4975eab10817d0b7a77c515fac77cf",
+    "state": "ChannelReady",
+    "funding_tx": "0x4a3758298e0d80723c5b42e2206939ba5cc9d697c7784cd8aae6bf47c5ddc890",
+    "link": "https://pudge.explorer.nervos.org/transaction/0x4a3758298e0d80723c5b42e2206939ba5cc9d697c7784cd8aae6bf47c5ddc890"
+  },
+  {
+    "from": "sender2",
+    "to": "post",
+    "ckb": 3000,
+    "channel_id": "0x2a932e7d810241c7534a9ba01d464159728bb98e02b6fbb680eed29707ebbc4b",
+    "state": "ChannelReady",
+    "funding_tx": "0x8abf2aee2115f98ccaea1d7a97d1af56c3af4f264068b84eb7b645bfb939f1f8",
+    "link": "https://pudge.explorer.nervos.org/transaction/0x8abf2aee2115f98ccaea1d7a97d1af56c3af4f264068b84eb7b645bfb939f1f8"
+  },
+  {
+    "from": "post",
+    "to": "mama",
+    "ckb": 3000,
+    "channel_id": "0xe5295a233ee44b81b6d2b837af159a374be003e14e35f7b7efbba85cace2a0eb",
+    "state": "ChannelReady",
+    "funding_tx": "0x30d5b64083e665a53acba78a4909ff6c64828cdee17bc94c732b46b10f3f44d2",
+    "link": "https://pudge.explorer.nervos.org/transaction/0x30d5b64083e665a53acba78a4909ff6c64828cdee17bc94c732b46b10f3f44d2"
+  },
+  {
+    "from": "post",
+    "to": "guest1",
+    "ckb": 1500,
+    "channel_id": "0xadaad1fb801bf85ca8c99501396c7f7dd302ebff496065c4dc216d87b8ffc979",
+    "state": "ChannelReady",
+    "funding_tx": "0xf6d0ba54044ce00b6fefd57801ae2a72f06f3b8b48c9650373538b4d1a3dac04",
+    "link": "https://pudge.explorer.nervos.org/transaction/0xf6d0ba54044ce00b6fefd57801ae2a72f06f3b8b48c9650373538b4d1a3dac04"
+  },
+  {
+    "from": "post",
+    "to": "guest2",
+    "ckb": 1500,
+    "channel_id": "0x08ad3decd8f6b1f7bb3e9e30e9ec4dc8c4fb76ac8324870319c97d8522924dfd",
+    "state": "ChannelReady",
+    "funding_tx": "0x149c810b7bc28dc1226ad830e67db03e80ca838da0b8ed76b423044f326d76e6",
+    "link": "https://pudge.explorer.nervos.org/transaction/0x149c810b7bc28dc1226ad830e67db03e80ca838da0b8ed76b423044f326d76e6"
+  },
+  {
+    "from": "post",
+    "to": "guest3",
+    "ckb": 1500,
+    "channel_id": "0xe9e042b3cfcd0423cce95939d9e066f737f2983b3e22229d7b1aaab59684b83a",
+    "state": "ChannelReady",
+    "funding_tx": "0xf33a8bb5ec88fdbcf79f3ec7a7016470e6e17bb8933f6654c6019df07a1401af",
+    "link": "https://pudge.explorer.nervos.org/transaction/0xf33a8bb5ec88fdbcf79f3ec7a7016470e6e17bb8933f6654c6019df07a1401af"
+  }
+]

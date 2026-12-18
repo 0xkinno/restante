@@ -1,0 +1,21 @@
+{
+  "probe": "P3",
+  "question": "When does fnn give a held payment back, and what happens if the post office is not running at that moment?",
+  "hash": "0x7df34b77ea7901c0e98f336f7f06801fdb9b1e153657048bbde2184ff2cea444",
+  "heldAt": "2026-12-18T05:16:46.721Z",
+  "tlcExpiry": "2026-12-18T12:01:46.722Z",
+  "predictedFailBack": "2026-12-18T09:20:46.722Z",
+  "outage": { "from": "2026-12-18T07:21:17Z", "to": "2026-12-18T10:01:55Z", "cause": "the host machine slept; every node stopped" },
+  "observed": {
+    "payerForceClose": "2026-12-18T10:03:02.550Z",
+    "payerLog": "Force closing channel 0x91de43e7... due to expired offered tlc",
+    "postLog": "Removing expired tlc 7 for channel 0x91de43e7...",
+    "closingTx": "0xa45c346fdbe823d3bdb98ca71037e58731ad884fc5e92d74fa4b23c3623bc072",
+    "closingTxConfirmed": "2026-12-18T10:03:54.890Z",
+    "beforeAbsoluteExpiryMs": 7124172,
+    "afterPredictedFailBackMs": 2535828
+  },
+  "result": "The paying node treats an offered TLC as expired well before its absolute expiry. Restarted 41 minutes after the predicted fail-back point, it force-closed the whole channel on chain within 67 s, 1 h 59 min before the absolute expiry. The sender's money came back on chain, not through the channel, and the channel had to be reopened.",
+  "implication": "A held payment must be released by the post office before the fail-back point, and the post office must be running to do it. Restante's return clock does this (it returns 15 min before the last dispatch point, which is itself 79 min before fail-back), but only while the post office node is up. Hosting the post office on an always-on machine is a correctness requirement, not a convenience.",
+  "artifacts": ["infra/fnn/nodes/ifeoma/node.log", "infra/fnn/nodes/post/node.log", "runs/channels-before-f6.json", "infra/fnn/channels.json"]
+}

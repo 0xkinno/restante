@@ -10,7 +10,7 @@
 //  - Nothing here can settle leg 1 without the secret, and the secret only exists on the recipient's phone
 //    until the phone settles leg 2.
 import { opens, type Hex } from "@restante/fiber";
-import { clock, mayDispatch, planLeg1, LEG2_DELTA_MS, LEG2_SETTLE_BUDGET_MS, MIN } from "./clock.ts";
+import { clock, mayDispatch, planLeg1, LEG2_DELTA_MS, LEG2_SETTLE_BUDGET_MS, HOP_DELTA_MS, MIN } from "./clock.ts";
 
 export type State = "Addressed" | "Deferred" | "Dispatching" | "InFlight" | "SettlingUpstream" | "Succeeded" | "Failed";
 export type FailReason = "clock" | "recall" | "unpaid" | "late" | "permanent";
@@ -60,7 +60,7 @@ export interface RelayIO {
   postSettle(hash: Hex, preimage: Hex): Promise<void>;
   postCancel(hash: Hex): Promise<void>;
   postPay(invoice: string, finalTlcExpiryDeltaMs: number, tlcExpiryLimitMs: number): Promise<void>;
-  postPayment(hash: Hex): Promise<{ status: PaymentStatus; preimage?: Hex | null; error?: string | null } | null>;
+  postPayment(hash: Hex): Promise<{ status: PaymentStatus; preimage?: Hex | null; error?: string | null; updatedAt?: number } | null>;
   // the phone's node
   phoneOnline(node: string): Promise<boolean>;
   phoneNewInvoice(node: string, a: { hash: Hex; amount: bigint; finalExpiryDeltaMs: number; description: string }): Promise<string>;
@@ -147,7 +147,10 @@ export class Relay {
         if (!mayDispatch({ lastDispatchAt: d.lastDispatchAt!, returnAt: d.returnAt! }, lateFault ? Number.MAX_SAFE_INTEGER : now)) {
           return this.returnToSender(d, "late", now);
         }
-        return this.put(transition(d, "Dispatching", now, { pendingAction: "leg2-invoice", wokeAt: d.wokeAt ?? now }, "phone is back; addressing leg 2 on the same hash"), "dispatching");
+        const retryAfter = /^retry-after:(\d+)$/.exec(d.pendingAction ?? "");
+        if (retryAfter && now < Number(retryAfter[1])) return d;
+        // Intent first. The timeline only records the dispatch once leg 2 is actually on its way.
+        return this.put({ ...d, state: "Dispatching", pendingAction: "leg2-invoice", wokeAt: d.wokeAt ?? now, updatedAt: now }, "dispatching");
       }
 
       case "Dispatching": {
@@ -161,27 +164,33 @@ export class Relay {
             try {
               leg2 = await io.phoneNewInvoice(d.phoneNode, { hash: d.hash, amount: d.amount, finalExpiryDeltaMs: LEG2_DELTA_MS, description: `restante ${d.id}` });
             } catch (e) {
-              if (!(await io.phoneOnline(d.phoneNode))) return this.put(transition(d, "Deferred", now, { pendingAction: null }, "phone went dark again before leg 2"), "deferred");
+              if (!(await io.phoneOnline(d.phoneNode))) return this.put({ ...d, state: "Deferred", pendingAction: null, updatedAt: now }, "deferred");
               throw e;
             }
           } else if (existing.status === "Received") {
             // leg 2 already arrived (crash after send): move on.
-            return this.put(transition(d, "InFlight", now, { leg2Invoice: existing.invoice, pendingAction: null }), "inflight");
+            return this.put(transition(d, "InFlight", now, { leg2Invoice: existing.invoice, pendingAction: null }, "leg 2 is at the phone"), "inflight");
           }
           if (!leg2) return d;
           d = await this.put({ ...d, leg2Invoice: leg2, pendingAction: "leg2-send", updatedAt: now });
         }
         // 2. Intent first, then send leg 2 from the post office.
         const deadline = Math.min(d.lastDispatchAt! + LEG2_SETTLE_BUDGET_MS, now + LEG2_SETTLE_BUDGET_MS);
-        d = await this.put(transition(d, "InFlight", now, { pendingAction: "leg2-send", leg2DispatchedAt: now, leg2Deadline: deadline }, "post office sending leg 2"), "inflight");
+        d = await this.put({ ...d, pendingAction: "leg2-send", leg2DispatchedAt: now, leg2Deadline: deadline, updatedAt: now });
         try {
-          await io.postPay(d.leg2Invoice!, LEG2_DELTA_MS, LEG2_DELTA_MS + 30 * MIN);
+          // A one-hop payment still needs tlc_expiry_limit >= final delta + the channel's tlc_expiry_delta (FINDINGS F1).
+          await io.postPay(d.leg2Invoice!, LEG2_DELTA_MS, LEG2_DELTA_MS + HOP_DELTA_MS + 30 * MIN);
         } catch (e) {
           if (!isAlready(e, /already exists|session already/i)) {
-            return this.put(transition(d, "Deferred", io.now(), { pendingAction: null, leg2DispatchedAt: null, leg2Deadline: null }, `leg 2 send failed: ${msg(e).slice(0, 160)}`), "deferred");
+            const note = `waiting for a route to the phone: ${msg(e).replace(/^send_payment: /, "").slice(0, 120)}`;
+            const quiet = d.timeline.at(-1)?.note === note;
+            const back = { state: "Deferred" as State, pendingAction: `retry-after:${io.now() + 2000}`, leg2DispatchedAt: null, leg2Deadline: null };
+            return this.put(quiet ? { ...d, ...back, updatedAt: io.now() } : transition(d, "Deferred", io.now(), back, note), "deferred");
           }
         }
-        return this.put({ ...d, pendingAction: null, updatedAt: io.now() });
+        const woke = d.wokeAt ?? now;
+        d = transition(d, "Dispatching", woke, {}, "phone is back; leg 2 addressed on the same hash");
+        return this.put(transition(d, "InFlight", io.now(), { pendingAction: null }, "post office sent leg 2"), "inflight");
       }
 
       case "InFlight": {
@@ -191,7 +200,9 @@ export class Relay {
         }
         if (pay?.status === "Failed") {
           // Leg 2 did not land (phone dropped). Back to waiting if the clock still allows.
-          return this.put(transition(d, "Deferred", now, { pendingAction: null, leg2DispatchedAt: null, leg2Deadline: null }, `leg 2 failed: ${pay.error ?? "unknown"}`), "deferred");
+          // Ignore a failed session that predates this dispatch (an earlier attempt's record).
+          if (d.leg2DispatchedAt && pay.updatedAt && pay.updatedAt < d.leg2DispatchedAt) return d;
+          return this.put(transition(d, "Deferred", now, { pendingAction: null, leg2DispatchedAt: null, leg2Deadline: null }, `leg 2 did not land: ${pay.error ?? "unknown"}`), "deferred");
         }
         if (now >= (d.leg2Deadline ?? Number.MAX_SAFE_INTEGER)) {
           // The phone never opened it in time: cancel leg 2 at the phone, then leg 1. Nobody loses.

@@ -1,0 +1,116 @@
+{
+  "startedAt": "2026-12-18T05:14:01.004Z",
+  "offMs": 218,
+  "delivered": {
+    "record": {
+      "id": "d_2fae1af4faee",
+      "hash": "0x2653993a6c3898301a66f67af5fb9b8ad8e4774d267d8b6d170e302951d79eb7",
+      "phoneId": "p_60c988a8fe2d",
+      "phone": "Mama",
+      "phoneNode": "mama",
+      "sender": "ifeoma",
+      "amountCkb": "1",
+      "feeCkb": "0.005",
+      "feeCharged": true,
+      "state": "Succeeded",
+      "reason": null,
+      "waitMs": 86400000,
+      "waitUntil": 1797657241303,
+      "returnAt": 1797657241303,
+      "lastDispatchAt": 1797675241319,
+      "boundBy": "sender",
+      "leg1TlcExpiry": 1797690541319,
+      "failBackAt": 1797680881319,
+      "leg1Invoice": null,
+      "createdAt": 1797570841303,
+      "wokeAt": 1797570846296,
+      "deliveredAt": 1797570846925,
+      "wakeToLandedMs": 629,
+      "preimage": "0xcf55c364875c82a90aab34baf827b70feb5345e923515520a466359559cdb049",
+      "timeline": [
+        {
+          "state": "Addressed",
+          "at": 1797570841303,
+          "note": "1 CKB for Mama; wait up to 1440 min"
+        },
+        {
+          "state": "Deferred",
+          "at": 1797570841596,
+          "note": "held at the post office; returns 2026-12-19T05:14:01.303Z (sender)"
+        },
+        {
+          "state": "Dispatching",
+          "at": 1797570846296,
+          "note": "phone is back; leg 2 addressed on the same hash"
+        },
+        {
+          "state": "InFlight",
+          "at": 1797570846340,
+          "note": "post office sent leg 2"
+        },
+        {
+          "state": "InFlight",
+          "at": 1797570846404,
+          "note": "phone opened the envelope (leg 2 settled with its secret)"
+        },
+        {
+          "state": "SettlingUpstream",
+          "at": 1797570846657,
+          "note": "phone opened it; settling leg 1 with the same secret"
+        },
+        {
+          "state": "Succeeded",
+          "at": 1797570846925,
+          "note": "delivered; sender holds the secret as the receipt"
+        }
+      ],
+      "lastError": null
+    },
+    "wakeToLandedMs": 5288,
+    "onMs": 4750
+  },
+  "returned": {
+    "id": "d_f8885195116b",
+    "hash": "0xddb7f491fea78a0434bd5ac901358393c9e113a7c4a8f668e7feeb8fa9142a58",
+    "phoneId": "p_60c988a8fe2d",
+    "phone": "Mama",
+    "phoneNode": "mama",
+    "sender": "ifeoma",
+    "amountCkb": "1",
+    "feeCkb": "0.005",
+    "feeCharged": false,
+    "state": "Failed",
+    "reason": "recall",
+    "waitMs": 86400000,
+    "waitUntil": 1797657247227,
+    "returnAt": 1797657247227,
+    "lastDispatchAt": 1797675247241,
+    "boundBy": "sender",
+    "leg1TlcExpiry": 1797690547241,
+    "failBackAt": 1797680887241,
+    "leg1Invoice": null,
+    "createdAt": 1797570847227,
+    "wokeAt": null,
+    "deliveredAt": null,
+    "wakeToLandedMs": null,
+    "preimage": null,
+    "timeline": [
+      {
+        "state": "Addressed",
+        "at": 1797570847227,
+        "note": "1 CKB for Mama; wait up to 1440 min"
+      },
+      {
+        "state": "Deferred",
+        "at": 1797570847558,
+        "note": "held at the post office; returns 2026-12-19T05:14:07.227Z (sender)"
+      },
+      {
+        "state": "Failed",
+        "at": 1797570847585,
+        "note": "recalled by the sender; money back, no fee"
+      }
+    ],
+    "lastError": null
+  }
+}

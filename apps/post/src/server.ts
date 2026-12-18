@@ -38,7 +38,9 @@ const clientIp = (req: IncomingMessage) =>
   (String(req.headers["x-forwarded-for"] ?? "").split(",")[0].trim() || req.socket.remoteAddress || "?");
 const buckets = new Map<string, { n: number; reset: number }>();
 function limit(req: IncomingMessage, key: string, max: number) {
-  const k = `${clientIp(req)}:${key}`; const now = Date.now();
+  const ip = clientIp(req);
+  if (!req.headers["x-forwarded-for"] && /^(::1|127\.|::ffff:127\.)/.test(ip)) return; // the host's own scripts
+  const k = `${ip}:${key}`; const now = Date.now();
   const b = buckets.get(k);
   if (!b || b.reset < now) { buckets.set(k, { n: 1, reset: now + 60_000 }); return; }
   if (++b.n > max) throw new HttpError(429, "slow down: too many requests from this address");

@@ -7,7 +7,8 @@
       "rpc": 8227,
       "p2p": 8228,
       "address": "ckt1qzda0cr08m85hc8jlnfp3zer7xulejywt49kt2rr0vthywaa50xwsqvj72cfy8v5ewqtf0tdcr9ejh589hegqks6ga6r9",
-      "lockArgs": "0x92f2b0921d94cb80b4bd6dc0cb995e872df2805a"
+      "lockArgs": "0x92f2b0921d94cb80b4bd6dc0cb995e872df2805a",
+      "pubkey": "0362739cf4c4c40234146ea6201b7089982de694aaa2984deda1a1c2d58a5bc1fa"
     },
     {
       "name": "ifeoma",
@@ -15,7 +16,8 @@
       "rpc": 8237,
       "p2p": 8238,
       "address": "ckt1qzda0cr08m85hc8jlnfp3zer7xulejywt49kt2rr0vthywaa50xwsqd0y79frr0xkum288j7pffnccqnznpfvhsly55sp",
-      "lockArgs": "0xaf278a918de6b736a39e5e0a533c601314c2965e"
+      "lockArgs": "0xaf278a918de6b736a39e5e0a533c601314c2965e",
+      "pubkey": "03106b70c1876036e9d59d2cc1ed04eb52f8ea337e802f4b18c054b2ee22cfcea0"
     },
     {
       "name": "sender2",
@@ -23,7 +25,8 @@
       "rpc": 8247,
       "p2p": 8248,
       "address": "ckt1qzda0cr08m85hc8jlnfp3zer7xulejywt49kt2rr0vthywaa50xwsqf2jyege99ew96rt5jgrlt0w8auwjyszrs3pq55c",
-      "lockArgs": "0x2a91328c94b9717435d2481fd6f71fbc7489010e"
+      "lockArgs": "0x2a91328c94b9717435d2481fd6f71fbc7489010e",
+      "pubkey": "039ae5e91a20dad2eac0cb8b4e1258c8514345ea82383ebd011f0287a0d8f0887a"
     },
     {
       "name": "mama",
@@ -31,7 +34,8 @@
       "rpc": 8257,
       "p2p": 8258,
       "address": "ckt1qzda0cr08m85hc8jlnfp3zer7xulejywt49kt2rr0vthywaa50xwsqg6pdlxjxqkv4c7z6j2ldn4cxzac220dlqz9v66n",
-      "lockArgs": "0x1a0b7e6918166571e16a4afb675c185dc294f6fc"
+      "lockArgs": "0x1a0b7e6918166571e16a4afb675c185dc294f6fc",
+      "pubkey": "02ce8ae12eeee9c6e9482451aed16edf352db2c3023963c805c94ec7e6c5211024"
     },
     {
       "name": "guest1",
@@ -39,7 +43,8 @@
       "rpc": 8267,
       "p2p": 8268,
       "address": "ckt1qzda0cr08m85hc8jlnfp3zer7xulejywt49kt2rr0vthywaa50xwsq2lxad8aekualcqqjcecavz2q8uar4f83qyxl4a7",
-      "lockArgs": "0x5f375a7ee6dceff0004b19c7582500fce8ea93c4"
+      "lockArgs": "0x5f375a7ee6dceff0004b19c7582500fce8ea93c4",
+      "pubkey": "039dba08db51b31d07f2e9a38c803737e12500d9e67819665093208bee38cafd87"
     },
     {
       "name": "guest2",
@@ -47,7 +52,8 @@
       "rpc": 8277,
       "p2p": 8278,
       "address": "ckt1qzda0cr08m85hc8jlnfp3zer7xulejywt49kt2rr0vthywaa50xwsqdtdw77vefv394ul067q5rfnxvj8y5fzeqd9pjxd",
-      "lockArgs": "0xab6bbde6652c896bcfbf5e050699999239289164"
+      "lockArgs": "0xab6bbde6652c896bcfbf5e050699999239289164",
+      "pubkey": "030623dde5bd0f74ff3717b8ac318aec722fbdfe975a2878debc69a2a8dda1dee5"
     },
     {
       "name": "guest3",
@@ -55,7 +61,8 @@
       "rpc": 8287,
       "p2p": 8288,
       "address": "ckt1qzda0cr08m85hc8jlnfp3zer7xulejywt49kt2rr0vthywaa50xwsq2ugcwkue4t3m5q60u6p78clexshce74jc45w640",
-      "lockArgs": "0x5c461d6e66ab8ee80d3f9a0f8f8fe4d0be33eacb"
+      "lockArgs": "0x5c461d6e66ab8ee80d3f9a0f8f8fe4d0be33eacb",
+      "pubkey": "02f1c3c58b9e505bc010e09e0d907077e9cf15b4c74ad3e8cb7895f638ff919da7"
     }
   ]
 }

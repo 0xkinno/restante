@@ -3,14 +3,20 @@
 import { FiberRpc, heldExpiry, multiaddr, type Hex } from "@restante/fiber";
 import type { RelayIO, Delivery } from "@restante/relay";
 import { recordCall, saveDelivery } from "./db.ts";
-import { spec, rpcAlive, topology } from "./nodes.ts";
+import { spec, rpcAlive, topology, ROOT } from "./nodes.ts";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { bus } from "./bus.ts";
 
 export const rpc = (name: string) => new FiberRpc(name, `http://127.0.0.1:${spec(name).rpc}`, recordCall);
 export const post = rpc("post");
 export const currency = topology.currency;
 
-const pubkeys = new Map<string, string>();
+// Public keys are recorded in infra/fnn/nodes.json so a phone that is switched off can still be recognised.
+const pubkeys = new Map<string, string>(
+  (JSON.parse(readFileSync(join(ROOT, "infra/fnn/nodes.json"), "utf8")).nodes as { name: string; pubkey?: string }[])
+    .filter((n) => n.pubkey).map((n) => [n.name, n.pubkey!]),
+);
 export async function pubkeyOf(name: string): Promise<string> {
   if (!pubkeys.has(name)) pubkeys.set(name, (await rpc(name).nodeInfo()).pubkey);
   return pubkeys.get(name)!;
@@ -69,7 +75,7 @@ export const io: RelayIO = {
   async postPayment(h: Hex) {
     try {
       const p = await post.getPayment(h);
-      return { status: p.status, preimage: p.payment_preimage ?? null, error: p.failed_error ?? null };
+      return { status: p.status, preimage: p.payment_preimage ?? null, error: p.failed_error ?? null, updatedAt: Number(BigInt(p.last_updated_at)) };
     } catch (e) { if (/not found|not exist/i.test((e as Error).message)) return null; throw e; }
   },
   phoneOnline,
